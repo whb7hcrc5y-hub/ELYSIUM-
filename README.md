@@ -71,4 +71,11 @@ e.g. Vercel). On the phone:
 - **iPhone (Safari):** Share → _Add to Home Screen_.
 - **Android (Chrome):** the in-site _Install the app_ button, or menu → _Install app_.
 
+## Stage 2 — immersive experience
+
+- Tonal art direction: graphite, wine and ivory sections with soft hand-overs and slow ambient light.
+- Animated ELYSIUM wordmark (bordeaux → red → muted gold), phoenix/sakura/diamond emblem with full brand set (`docs/BRAND.md`).
+- Product pages for **ELYSIUM Black** and **ELYSIUM White** with a modular viewer: zoom, pan, pinch, embroidery / lining / zip detail focus, fullscreen; 360° sequence, GLB 3D (lazy three.js, studio lighting) and zipper interaction activate as soon as their assets are added (`docs/PRODUCT-ASSETS.md`).
+- Redesigned sakura: realistic crimson/bordeaux petals with depth of field, swaying twigs.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for structure and extension points.

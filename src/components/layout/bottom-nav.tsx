@@ -29,7 +29,7 @@ export function BottomNav({ label, items }: { label: string; items: Dictionary["
     <nav
       aria-label={label}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-[var(--nav-surface)] pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
+        "tone-graphite fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/88 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
         "md:inset-x-auto md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:rounded-full md:border md:p-1.5 md:shadow-[0_18px_50px_-24px_rgb(0_0_0/0.35)]",
       )}
     >

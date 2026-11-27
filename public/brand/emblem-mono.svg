@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<path d="M60 3 L117 60 L60 117 L3 60 Z" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M0 0 C -7.6 -6.38, -8.4 -22.62, -2.72 -29 L 0 -25.23 L 2.72 -29 C 8.4 -22.62, 7.6 -6.38, 0 0 Z" transform="translate(55 69) rotate(-64)" fill="#000" opacity=".7"/>
+<path d="M0 0 C -9.97 -9.24, -11.03 -32.76, -3.57 -42 L 0 -36.54 L 3.57 -42 C 11.03 -32.76, 9.97 -9.24, 0 0 Z" transform="translate(56 64) rotate(-31)" fill="#000"/>
+<path d="M0 0 C -7.6 -6.38, -8.4 -22.62, -2.72 -29 L 0 -25.23 L 2.72 -29 C 8.4 -22.62, 7.6 -6.38, 0 0 Z" transform="translate(65 69) rotate(64)" fill="#000" opacity=".7"/>
+<path d="M0 0 C -9.97 -9.24, -11.03 -32.76, -3.57 -42 L 0 -36.54 L 3.57 -42 C 11.03 -32.76, 9.97 -9.24, 0 0 Z" transform="translate(64 64) rotate(31)" fill="#000"/>
+<path d="M0 0 C -6.17 -4.84, -6.83 -17.16, -2.21 -22 L 0 -19.14 L 2.21 -22 C 6.83 -17.16, 6.17 -4.84, 0 0 Z" transform="translate(60 57)" fill="#000"/>
+<path d="M60 55 L71 70 L60 92 L49 70 Z" fill="#000"/>
+<path d="M57 90 C 54 100, 49 107, 42 112 M63 90 C 66 100, 71 107, 78 112 M60 93 L60 113" fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

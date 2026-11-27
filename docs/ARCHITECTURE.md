@@ -54,6 +54,35 @@ src/
     ui/                    Reveal
 ```
 
+## Stage 2 additions
+
+```
+src/content/products.ts           product registry (views, 360°, GLB, zipper, hotspots, prices)
+src/components/product-viewer/    modular viewer
+  product-viewer.tsx              shell: modes, detail chips, views, zoom/reset, fullscreen
+  image-stage.tsx                 stills + 360° sequence (drag/pinch/wheel/keys)
+  use-pan-zoom.ts                 gesture engine (Motion values, no re-renders)
+  model-stage.tsx                 three.js GLB stage — lazy-loaded on "View in 3D"
+  zipper-control.tsx              zipper pull (drives a GLB clip or a photo sequence)
+src/components/product/           price tag (currency-aware), product card
+src/components/sakura/            sprite petals with depth layers, section sakura
+src/components/brand/             animated wordmark, emblem
+app/[locale]/catalog/[product]    product pages (static per locale × product)
+scripts/generate-brand.mjs        emblem → all brand files and icons
+scripts/retouch-concepts.py       reproducible retouch of the supplied concept renders
+```
+
+- **Tones.** `.tone-graphite` / `.tone-wine` re-map the semantic tokens for a
+  subtree; `<ToneBridge>` blends between sections; `.ambient` adds two slowly
+  drifting light pools (transform-only, off for reduced motion). Header and
+  bottom navigation are graphite on every page.
+- **Viewer modes appear only when assets exist** (`turntable`, `model`,
+  `zipper` in the registry) — nothing pretends to be 360°/3D. three.js is
+  imported dynamically and the GLB is requested only when the customer opens
+  the 3D mode. Asset requirements: `docs/PRODUCT-ASSETS.md`.
+- **Page transitions** use React `<ViewTransition>` (crossfade between routes,
+  product image morph from card to viewer); disabled for reduced motion.
+
 ## Key decisions
 
 - **Static first.** User preferences (theme, intro, currency) are _not_ read on

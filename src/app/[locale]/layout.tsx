@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 import { AppProviders } from "@/components/providers/app-providers";
@@ -61,7 +62,13 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const { locale, dict } = await getDictionary();
 
   return (
-    <html lang={localeMeta[locale].htmlLang} data-theme="light" className={fontVariables} suppressHydrationWarning>
+    <html
+      lang={localeMeta[locale].htmlLang}
+      data-theme="light"
+      data-scroll-behavior="smooth"
+      className={fontVariables}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + introInitScript }} />
       </head>
@@ -78,7 +85,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           <div className="relative z-10 flex min-h-dvh flex-col">
             <SiteHeader labels={dict.header} />
             <main id="main" className="flex-1">
-              {children}
+              {/* Route changes crossfade (View Transitions API, no-op where unsupported). */}
+              <ViewTransition default="page">{children}</ViewTransition>
             </main>
             <SiteFooter dict={dict} locale={locale} />
           </div>

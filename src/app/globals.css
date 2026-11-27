@@ -35,28 +35,36 @@
   --breakpoint-3xl: 112rem;
 }
 
+/*
+ * Semantic tokens. Light theme is warm ivory (not pure white); dark theme is
+ * graphite. Sections can additionally opt into a local tone (see "Tones").
+ */
 :root,
 [data-theme="light"] {
-  --background: #ffffff;
-  --surface: #f7f4f2;
-  --surface-strong: #eee8e4;
-  --foreground: #0b0a0a;
-  --muted-foreground: #6d6563;
-  --subtle-foreground: #9b928f;
-  --border: #e7e1dd;
-  --border-strong: #cfc6c1;
+  --background: #f6f1ec;
+  --surface: #efe7e0;
+  --surface-strong: #e6dcd3;
+  --foreground: #120d0e;
+  --muted-foreground: #6a5f5c;
+  --subtle-foreground: #978b87;
+  --border: #e0d6cf;
+  --border-strong: #c9bcb4;
   --accent: #560f22;
   --accent-strong: #3d0a17;
   --accent-foreground: #ffffff;
-  --accent-soft: #f7e6ea;
-  --accent-text: #6e1630;
-  --nav-surface: rgb(255 255 255 / 0.82);
-  --sakura-petal: #f2c3cf;
-  --sakura-petal-deep: #e19aae;
-  --sakura-blossom: #f4ccd6;
-  --sakura-blossom-core: #b8506c;
-  --sakura-bark: #3a2a2c;
-  --sakura-opacity: 0.95;
+  --accent-soft: #f1dfe2;
+  --accent-text: #7a1530;
+  --gold: #a8885a;
+  --nav-surface: rgb(20 16 17 / 0.86);
+  --sakura-blossom: #c43a52;
+  --sakura-blossom-deep: #7a1530;
+  --sakura-blossom-core: #f2d5a0;
+  --sakura-bark: #2b1f21;
+  --sakura-bark-light: #5a4346;
+  --sakura-opacity: 0.92;
+  /* Ambient light, used by .ambient */
+  --glow-a: rgb(138 35 64 / 0.16);
+  --glow-b: rgb(168 136 90 / 0.12);
 
   --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
   --header-h: 4rem;
@@ -65,27 +73,78 @@
 }
 
 [data-theme="dark"] {
-  --background: #0b0909;
-  --surface: #151112;
-  --surface-strong: #1e1819;
-  --foreground: #f4efec;
-  --muted-foreground: #a69c98;
-  --subtle-foreground: #776e6b;
+  --background: #0d0a0b;
+  --surface: #161112;
+  --surface-strong: #1f1819;
+  --foreground: #f3ece8;
+  --muted-foreground: #a99e9a;
+  --subtle-foreground: #7a706d;
   --border: #2a2224;
-  --border-strong: #3c3234;
+  --border-strong: #3d3335;
   --accent: #8a2340;
   --accent-strong: #a63a57;
   --accent-foreground: #ffffff;
   --accent-soft: #2a0c14;
-  --accent-text: #d88ea1;
-  --nav-surface: rgb(18 14 15 / 0.78);
-  --sakura-petal: #c97f93;
-  --sakura-petal-deep: #9e4a62;
-  --sakura-blossom: #b9768a;
-  --sakura-blossom-core: #f0c6d1;
-  --sakura-bark: #4a3437;
-  --sakura-opacity: 0.55;
+  --accent-text: #dc8a9e;
+  --gold: #c2a575;
+  --nav-surface: rgb(16 12 13 / 0.82);
+  --sakura-blossom: #a8304a;
+  --sakura-blossom-deep: #5a0f24;
+  --sakura-blossom-core: #d9b98a;
+  --sakura-bark: #3e2c2f;
+  --sakura-bark-light: #6a5053;
+  --sakura-opacity: 0.6;
+  --glow-a: rgb(166 58 87 / 0.18);
+  --glow-b: rgb(194 165 117 / 0.08);
   color-scheme: dark;
+}
+
+/*
+ * Tones — a section re-maps the semantic tokens for its subtree, so every
+ * component inside reads correctly without knowing where it is placed.
+ */
+.tone-graphite {
+  --background: #141011;
+  --surface: #1c1617;
+  --surface-strong: #251d1f;
+  --foreground: #f3ece8;
+  --muted-foreground: #b2a7a3;
+  --subtle-foreground: #847976;
+  --border: #2e2527;
+  --border-strong: #463a3d;
+  --accent: #8a2340;
+  --accent-strong: #a63a57;
+  --accent-soft: #2a0c14;
+  --accent-text: #e09aac;
+  --gold: #c2a575;
+  --glow-a: rgb(138 35 64 / 0.32);
+  --glow-b: rgb(194 165 117 / 0.1);
+  color-scheme: dark;
+}
+.tone-wine {
+  --background: #2a0912;
+  --surface: #350c17;
+  --surface-strong: #42101d;
+  --foreground: #f7eef0;
+  --muted-foreground: #d4b9bf;
+  --subtle-foreground: #a8858d;
+  --border: #4a1625;
+  --border-strong: #652236;
+  --accent: #c43a52;
+  --accent-strong: #d8566c;
+  --accent-soft: #3d0f1b;
+  --accent-text: #f2b5c2;
+  --gold: #d2b27c;
+  --glow-a: rgb(196 58 82 / 0.28);
+  --glow-b: rgb(210 178 124 / 0.12);
+  color-scheme: dark;
+}
+@layer base {
+  .tone-graphite,
+  .tone-wine {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
 }
 
 @media (min-width: 768px) {
@@ -108,6 +167,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
   --color-accent-text: var(--accent-text);
+  --color-gold: var(--gold);
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-wordmark: var(--font-bodoni), "Bodoni Moda", Didot, serif;
@@ -302,8 +362,20 @@ html[data-intro="playing"] {
   transform-origin: 100% 0%;
   animation: sakura-sway 14s var(--ease-silk) infinite;
 }
+@keyframes sakura-twig {
+  0% {
+    transform: rotate(-0.9deg);
+  }
+  100% {
+    transform: rotate(1.1deg);
+  }
+}
+.sakura-twig {
+  animation: sakura-twig 11s var(--ease-silk) infinite alternate;
+}
 @media (prefers-reduced-motion: reduce) {
-  .sakura-sway {
+  .sakura-sway,
+  .sakura-twig {
     animation: none;
   }
 }
@@ -317,4 +389,113 @@ html[data-intro="playing"] {
   opacity: 0.18;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ───────────────────────────── Living atmosphere ───────────────────────────── */
+
+/* Two slow, soft light pools drifting behind a section. Purely decorative;
+   composited transforms only, frozen for reduced motion. */
+.ambient {
+  position: relative;
+  isolation: isolate;
+}
+.ambient::before,
+.ambient::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(40px);
+  will-change: transform;
+}
+.ambient::before {
+  top: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(closest-side, var(--glow-a), transparent);
+  animation: ambient-drift-a 38s var(--ease-silk) infinite alternate;
+}
+.ambient::after {
+  right: -25vmax;
+  bottom: -35vmax;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
+  animation: ambient-drift-b 46s var(--ease-silk) infinite alternate;
+}
+.ambient-clip {
+  overflow: hidden;
+}
+@keyframes ambient-drift-a {
+  to {
+    transform: translate3d(18vmax, 10vmax, 0) scale(1.12);
+  }
+}
+@keyframes ambient-drift-b {
+  to {
+    transform: translate3d(-16vmax, -8vmax, 0) scale(0.92);
+  }
+}
+
+/* Soft hand-over between two section tones. */
+.tone-bridge {
+  height: clamp(5rem, 12vw, 10rem);
+  background: linear-gradient(to bottom, var(--bridge-from), var(--bridge-to));
+}
+
+/* Signature wordmark: a slow, continuous wave of bordeaux → red → muted gold. */
+.wordmark-wave {
+  background-image: linear-gradient(
+    100deg,
+    #5a0f24 0%,
+    #9e1530 14%,
+    #c8283f 26%,
+    #b89a64 40%,
+    #d9c08e 46%,
+    #b89a64 52%,
+    #c8283f 66%,
+    #9e1530 78%,
+    #5a0f24 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmark-wave 16s linear infinite;
+}
+@keyframes wordmark-wave {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 300% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before,
+  .ambient::after,
+  .wordmark-wave {
+    animation: none;
+  }
+}
+
+/* ───────────────────────────── Page transitions ───────────────────────────── */
+
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

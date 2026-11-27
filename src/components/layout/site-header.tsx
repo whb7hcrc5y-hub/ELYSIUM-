@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { localizePath } from "@/i18n/paths";
 import { cn } from "@/lib/cn";
+import { Emblem } from "@/components/brand/emblem";
 import { Wordmark } from "@/components/brand/wordmark";
 import { useLocale } from "@/components/providers/locale-context";
 import { CurrencySelect, LocaleSelect, ThemeToggle } from "./preference-controls";
@@ -36,10 +37,9 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-700 ease-[var(--ease-luxe)]",
-        scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+        // Graphite chrome on every page: consistent, and readable over any tone.
+        "tone-graphite sticky top-0 z-40 bg-background/88 pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-[border-color,box-shadow] duration-700 ease-[var(--ease-luxe)]",
+        scrolled ? "border-b border-border shadow-[0_12px_40px_-24px_rgb(0_0_0/0.6)]" : "border-b border-transparent",
       )}
     >
       <div className="container-luxe grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
@@ -53,8 +53,13 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
         </nav>
         <span className="md:hidden" />
 
-        <Link href={localizePath(locale)} aria-label={labels.home} className="justify-self-center">
-          <Wordmark className="text-[1.05rem] md:text-[1.35rem]" />
+        <Link
+          href={localizePath(locale)}
+          aria-label={labels.home}
+          className="group flex items-center gap-2.5 justify-self-center md:gap-3"
+        >
+          <Emblem className="w-6 transition-transform duration-700 ease-[var(--ease-luxe)] group-hover:-translate-y-0.5 md:w-7" />
+          <Wordmark className="text-[1rem] md:text-[1.3rem]" />
         </Link>
 
         <div className="flex items-center justify-end gap-7">

@@ -7,7 +7,7 @@ export function Maison({ dict }: { dict: Dictionary }) {
   const t = dict.home.maison;
 
   return (
-    <section id="maison" className="scroll-mt-[var(--header-h)] bg-surface py-24 md:py-40">
+    <section id="maison" className="scroll-mt-[var(--header-h)] py-24 md:py-40">
       <div className="container-luxe">
         <Reveal>
           <p className="type-eyebrow text-muted-foreground">{t.label}</p>

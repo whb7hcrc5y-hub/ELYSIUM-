@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#0d0a0b"/>
+<rect x="40" y="40" width="920" height="920" fill="none" stroke="#a8885a" stroke-width="2" opacity=".6"/>
+<rect x="56" y="56" width="888" height="888" fill="none" stroke="#a8885a" stroke-width=".8" opacity=".4"/>
+<g transform="translate(320 250) scale(3)"><defs>
+<linearGradient id="pw" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-42"><stop offset="0" stop-color="#3d0a17"/><stop offset=".55" stop-color="#7a1530"/><stop offset="1" stop-color="#b02443"/></linearGradient>
+<linearGradient id="ps" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-29"><stop offset="0" stop-color="#2a0710"/><stop offset="1" stop-color="#6e1630"/></linearGradient>
+<linearGradient id="pc" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-22"><stop offset="0" stop-color="#8a1a2e"/><stop offset="1" stop-color="#d0304a"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c08e"/><stop offset=".5" stop-color="#a8885a"/><stop offset="1" stop-color="#c9ad78"/></linearGradient>
+</defs>
+<path d="M60 3 L117 60 L60 117 L3 60 Z" fill="none" stroke="url(#pg)" stroke-width="1.1"/>
+<path d="M0 0 C -7.6 -6.38, -8.4 -22.62, -2.72 -29 L 0 -25.23 L 2.72 -29 C 8.4 -22.62, 7.6 -6.38, 0 0 Z" transform="translate(55 69) rotate(-64)" fill="url(#ps)"/>
+<path d="M0 0 C -9.97 -9.24, -11.03 -32.76, -3.57 -42 L 0 -36.54 L 3.57 -42 C 11.03 -32.76, 9.97 -9.24, 0 0 Z" transform="translate(56 64) rotate(-31)" fill="url(#pw)"/>
+<path d="M0 -5 C 1.2 -16, 1.2 -27, 0 -36" transform="translate(56 64) rotate(-31)" fill="none" stroke="url(#pg)" stroke-width=".7" stroke-linecap="round" opacity=".9"/>
+<path d="M0 0 C -7.6 -6.38, -8.4 -22.62, -2.72 -29 L 0 -25.23 L 2.72 -29 C 8.4 -22.62, 7.6 -6.38, 0 0 Z" transform="translate(65 69) rotate(64)" fill="url(#ps)"/>
+<path d="M0 0 C -9.97 -9.24, -11.03 -32.76, -3.57 -42 L 0 -36.54 L 3.57 -42 C 11.03 -32.76, 9.97 -9.24, 0 0 Z" transform="translate(64 64) rotate(31)" fill="url(#pw)"/>
+<path d="M0 -5 C 1.2 -16, 1.2 -27, 0 -36" transform="translate(64 64) rotate(31)" fill="none" stroke="url(#pg)" stroke-width=".7" stroke-linecap="round" opacity=".9"/>
+<path d="M0 0 C -6.17 -4.84, -6.83 -17.16, -2.21 -22 L 0 -19.14 L 2.21 -22 C 6.83 -17.16, 6.17 -4.84, 0 0 Z" transform="translate(60 57)" fill="url(#pc)"/>
+<path d="M60 55 L71 70 L60 92 L49 70 Z" fill="#b3142f"/>
+<path d="M60 55 L49 70 L60 70 Z" fill="#d8304a"/>
+<path d="M49 70 L60 92 L60 70 Z" fill="#7d0e22"/>
+<path d="M71 70 L60 92 L60 70 Z" fill="#9a1128"/>
+<path d="M60 55 L71 70 L60 92 L49 70 Z" fill="none" stroke="url(#pg)" stroke-width=".8"/>
+<path d="M57 90 C 54 100, 49 107, 42 112 M63 90 C 66 100, 71 107, 78 112 M60 93 L60 113" fill="none" stroke="url(#pg)" stroke-width="1.1" stroke-linecap="round"/></g>
+<text x="500" y="760" text-anchor="middle" font-family="'Bodoni Moda', Didot, serif" font-size="64" letter-spacing="26" fill="#f4efec">ELYSIUM</text>
+<text x="500" y="820" text-anchor="middle" font-family="'Inter Tight', Arial, sans-serif" font-size="18" letter-spacing="8" fill="#bfa57a">BORN FROM AMBITION</text>
+</svg>

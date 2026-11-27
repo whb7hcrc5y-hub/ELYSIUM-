@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Emblem } from "@/components/brand/emblem";
 import { primaryNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -10,17 +11,18 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
   const t = dict.footer;
 
   return (
-    <footer className="relative border-t border-border bg-background pb-[calc(var(--nav-h)+env(safe-area-inset-bottom)+2.5rem)] md:pb-32">
+    <footer className="tone-graphite ambient ambient-clip relative border-t border-border pb-[calc(var(--nav-h)+env(safe-area-inset-bottom)+2.5rem)] md:pb-32">
       <div className="container-luxe pt-16 md:pt-24">
         <p
           aria-hidden
-          className="font-wordmark text-[clamp(3rem,17.6vw,20rem)] leading-[0.85] tracking-[0.04em] text-foreground select-none"
+          className="wordmark-wave font-wordmark text-[clamp(3rem,17.6vw,20rem)] leading-[0.85] tracking-[0.04em] select-none"
         >
           ELYSIUM
         </p>
 
         <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
+            <Emblem variant="framed" className="mb-6 w-12" />
             <p className="font-display text-2xl leading-snug">{t.tagline}</p>
             <p lang="en" className="type-body mt-4 max-w-[38ch] text-muted-foreground italic">
               “{siteConfig.manifesto}”

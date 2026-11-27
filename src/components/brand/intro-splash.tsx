@@ -104,6 +104,12 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
     return () => {
       active = false;
       window.removeEventListener("keydown", onKey);
+      // If the effect is torn down mid-sequence (e.g. React re-running effects
+      // in development), hand the intro back so the next run starts cleanly.
+      if (!exitingRef.current) {
+        controls.stop();
+        if (root.getAttribute("data-intro") === "playing") root.setAttribute("data-intro", "pending");
+      }
     };
   }, [animate, exit, scope]);
 

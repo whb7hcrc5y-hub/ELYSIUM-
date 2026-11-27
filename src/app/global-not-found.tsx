@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /** Served for URLs that match no route at all (bypasses the locale layout). */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" data-theme="light" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

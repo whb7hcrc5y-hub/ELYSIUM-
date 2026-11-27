@@ -11,7 +11,7 @@ export function intensityForPath(pathname: string): SakuraIntensity {
 }
 
 export const petalBudget: Record<SakuraIntensity, { desktop: number; mobile: number }> = {
-  full: { desktop: 26, mobile: 13 },
-  calm: { desktop: 12, mobile: 7 },
-  subtle: { desktop: 6, mobile: 4 },
+  full: { desktop: 18, mobile: 10 },
+  calm: { desktop: 9, mobile: 6 },
+  subtle: { desktop: 4, mobile: 3 },
 };

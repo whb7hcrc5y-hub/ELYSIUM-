@@ -44,3 +44,4 @@ next-env.d.ts
 /out/
 elysium-static.zip
 src/proxy.ts.static-build
+/public/__fixtures__/
