@@ -1,0 +1,53 @@
+# ELYSIUM
+
+> ELYSIUM was not born in a boardroom. It was born from ambition.
+
+Foundation of the international online maison **ELYSIUM** — phase 1: project
+architecture and visual identity.
+
+## Quick start
+
+Requirements: Node.js ≥ 20.9 (developed on 22), npm.
+
+```bash
+npm install
+npm run dev          # http://localhost:3000  → redirects to /en (or your browser language)
+```
+
+Production:
+
+```bash
+npm run build
+npm run start
+```
+
+Quality checks:
+
+```bash
+npm run typecheck    # next typegen + tsc --noEmit
+npm run lint         # eslint (next core-web-vitals + typescript)
+npm run format:check # prettier (+ tailwind class sorting)
+npm run check        # all of the above
+```
+
+Environment (optional):
+
+| Variable               | Purpose                              | Default                 |
+| ---------------------- | ------------------------------------ | ----------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Absolute URL for metadata / hreflang | `http://localhost:3000` |
+
+Fonts are fetched from Google Fonts at build time by `next/font` and then
+self-hosted — the build machine needs network access to `fonts.googleapis.com`.
+
+## What is in phase 1
+
+- Locales **EN** (primary), **RU**, **FR**, **ES**, **IT** with locale URLs, Accept-Language detection, saved preference, hreflang.
+- Currencies **EUR**, **USD**, **BYN** (extensible), country-based suggestion from CDN headers, manual switch saved in a cookie.
+- Light / dark theme with persistence and no flash on load.
+- Cinematic intro: ELYSIUM wordmark with a pink → bordeaux wave from E to M; skippable, reduced-motion aware, configurable frequency.
+- Sakura signature: SVG branch + canvas petals behind content, non-interactive, lighter in the catalog.
+- Bottom navigation: Catalog · Search · Authenticity · Account (bar on mobile, floating pill on desktop).
+- Home page: header, editorial hero, manifesto, horizontal photo strip, new collections (asymmetric editorial layout), maison texts, footer.
+- Photography registry with labelled placeholders — see `public/media/README.md`.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for structure and extension points.

@@ -1,0 +1,77 @@
+import type { Metadata, Viewport } from "next";
+import { fontVariables } from "../fonts";
+import "../globals.css";
+import { AppProviders } from "@/components/providers/app-providers";
+import { IntroSplash } from "@/components/brand/intro-splash";
+import { SakuraLayer } from "@/components/sakura/sakura-layer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { BottomNav } from "@/components/layout/bottom-nav";
+import { siteConfig } from "@/config/site";
+import { localeMeta, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
+import { introInitScript } from "@/lib/intro/policy";
+import { themeInitScript } from "@/lib/theme/theme";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, dict } = await getDictionary();
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: dict.meta.title, template: `%s — ${siteConfig.name}` },
+    description: dict.meta.description,
+    applicationName: siteConfig.name,
+    openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
+      title: dict.meta.title,
+      description: dict.meta.description,
+      locale: localeMeta[locale].intl.replace("-", "_"),
+    },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0909" },
+  ],
+};
+
+export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
+  const { locale, dict } = await getDictionary();
+
+  return (
+    <html lang={localeMeta[locale].htmlLang} data-theme="light" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + introInitScript }} />
+      </head>
+      <body className="min-h-dvh">
+        <AppProviders locale={locale}>
+          <a
+            href="#main"
+            className="type-eyebrow sr-only z-[100] bg-background px-4 py-3 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          >
+            {dict.header.home}
+          </a>
+          <IntroSplash skipLabel={dict.intro.skip} tagline={dict.intro.tagline} />
+          <SakuraLayer />
+          <div className="relative z-10 flex min-h-dvh flex-col">
+            <SiteHeader labels={dict.header} />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter dict={dict} locale={locale} />
+          </div>
+          <BottomNav label={dict.nav.label} items={dict.nav.items} />
+        </AppProviders>
+      </body>
+    </html>
+  );
+}
