@@ -50,6 +50,17 @@ self-hosted — the build machine needs network access to `fonts.googleapis.com`
 - Home page: header, editorial hero, manifesto, horizontal photo strip, new collections (asymmetric editorial layout), maison texts, footer.
 - Photography registry with labelled placeholders — see `public/media/README.md`.
 
+## Static build (Netlify Drop / any static host)
+
+```bash
+npm run build:static   # → out/ and elysium-static.zip
+```
+
+Drag `elysium-static.zip` (or the `out/` folder) onto https://app.netlify.com/drop.
+In this mode `/` picks the language in the browser (saved choice → browser
+language → English) and currency defaults to EUR (no country suggestion,
+manual switching works).
+
 ## Install as an app (PWA)
 
 ELYSIUM is an installable Progressive Web App: manifest, brand icons, full-screen

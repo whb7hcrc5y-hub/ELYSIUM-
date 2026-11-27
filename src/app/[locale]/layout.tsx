@@ -26,6 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: dict.meta.title, template: `%s — ${siteConfig.name}` },
     description: dict.meta.description,
     applicationName: siteConfig.name,
+    // Static file (public/) so it works for both server and static builds.
+    manifest: "/manifest.webmanifest",
     icons: {
       icon: [
         { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
