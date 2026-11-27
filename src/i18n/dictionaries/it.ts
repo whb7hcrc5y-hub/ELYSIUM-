@@ -143,6 +143,15 @@ const it: Dictionary = {
     title: "Questa pagina non esiste",
     body: "La pagina che cerchi potrebbe essere stata spostata, o non ha mai fatto parte della collezione.",
   },
+  install: {
+    eyebrow: "L’app",
+    title: "ELYSIUM nella schermata Home",
+    iosStep1: "Tocca",
+    iosStep2: "poi",
+    iosAction: "Aggiungi alla schermata Home",
+    install: "Installa l’app",
+    dismiss: "Chiudi",
+  },
   media: {
     placeholder: "Fotografia in arrivo",
   },

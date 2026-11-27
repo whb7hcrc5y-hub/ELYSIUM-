@@ -50,4 +50,14 @@ self-hosted — the build machine needs network access to `fonts.googleapis.com`
 - Home page: header, editorial hero, manifesto, horizontal photo strip, new collections (asymmetric editorial layout), maison texts, footer.
 - Photography registry with labelled placeholders — see `public/media/README.md`.
 
+## Install as an app (PWA)
+
+ELYSIUM is an installable Progressive Web App: manifest, brand icons, full-screen
+standalone mode, offline cache (`public/sw.js`) and an install hint.
+Installation requires the site to be served over **HTTPS** (any real deployment,
+e.g. Vercel). On the phone:
+
+- **iPhone (Safari):** Share → _Add to Home Screen_.
+- **Android (Chrome):** the in-site _Install the app_ button, or menu → _Install app_.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for structure and extension points.

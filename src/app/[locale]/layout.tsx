@@ -7,6 +7,8 @@ import { SakuraLayer } from "@/components/sakura/sakura-layer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { InstallHint } from "@/components/app/install-hint";
+import { ServiceWorkerRegistrar } from "@/components/app/service-worker";
 import { siteConfig } from "@/config/site";
 import { localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -24,6 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: dict.meta.title, template: `%s — ${siteConfig.name}` },
     description: dict.meta.description,
     applicationName: siteConfig.name,
+    icons: {
+      icon: [
+        { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    appleWebApp: { capable: true, title: siteConfig.name, statusBarStyle: "default" },
+    formatDetection: { telephone: false },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
@@ -70,6 +81,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             <SiteFooter dict={dict} locale={locale} />
           </div>
           <BottomNav label={dict.nav.label} items={dict.nav.items} />
+          <InstallHint t={dict.install} />
+          <ServiceWorkerRegistrar />
         </AppProviders>
       </body>
     </html>

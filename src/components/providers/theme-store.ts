@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { storageKeys } from "@/config/site";
-import { isTheme, type Theme } from "@/lib/theme/theme";
+import { isTheme, themeColors, type Theme } from "@/lib/theme/theme";
 
 function read(): Theme {
   const value = document.documentElement.getAttribute("data-theme");
@@ -19,6 +19,9 @@ function apply(theme: Theme) {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
   root.style.colorScheme = theme;
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((meta) => meta.setAttribute("content", themeColors[theme]));
 }
 
 export function setTheme(theme: Theme) {

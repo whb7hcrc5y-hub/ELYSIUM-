@@ -133,6 +133,9 @@
     overflow-x: clip;
   }
   body {
+    /* App-like feel when installed: no rubber-band on the page, no grey tap flash. */
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -146,6 +149,12 @@
   ::selection {
     background: var(--color-burgundy-800);
     color: #fff;
+  }
+  a,
+  button,
+  select,
+  label {
+    touch-action: manipulation;
   }
   :focus-visible {
     outline: 1px solid var(--accent-text);

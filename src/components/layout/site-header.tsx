@@ -36,7 +36,7 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-700 ease-[var(--ease-luxe)]",
+        "sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-700 ease-[var(--ease-luxe)]",
         scrolled
           ? "border-b border-border bg-background/80 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",

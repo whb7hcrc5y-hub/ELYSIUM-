@@ -143,6 +143,15 @@ const fr: Dictionary = {
     title: "Cette page n’existe pas",
     body: "La page que vous cherchez a peut-être été déplacée, ou n’a jamais fait partie de la collection.",
   },
+  install: {
+    eyebrow: "L’application",
+    title: "ELYSIUM sur votre écran d’accueil",
+    iosStep1: "Touchez",
+    iosStep2: "puis",
+    iosAction: "Sur l’écran d’accueil",
+    install: "Installer l’application",
+    dismiss: "Fermer",
+  },
   media: {
     placeholder: "Photographie à venir",
   },

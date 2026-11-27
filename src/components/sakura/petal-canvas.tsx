@@ -19,6 +19,8 @@ interface Petal {
   flipSpeed: number;
   alpha: number;
   deep: boolean;
+  /** 0.35 (far) … 1 (near): scales parallax and gusts. */
+  depth: number;
 }
 
 /** Unit petal (height 1, centred), notched tip like a real sakura petal. */
@@ -36,12 +38,13 @@ function createPetalPath() {
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 function spawn(width: number, height: number, mobile: boolean, initial: boolean): Petal {
+  const size = mobile ? rand(6, 11) : rand(8, 15);
   // Bias petals towards the branch on the right without abandoning the left.
   const x = Math.random() < 0.6 ? rand(width * 0.45, width * 1.05) : rand(-width * 0.05, width * 0.6);
   return {
     x,
     y: initial ? rand(-height * 0.1, height) : rand(-60, -20),
-    size: mobile ? rand(6, 11) : rand(8, 15),
+    size,
     fall: rand(16, 40),
     drift: rand(-14, 4),
     swayAmp: rand(10, 32),
@@ -53,6 +56,7 @@ function spawn(width: number, height: number, mobile: boolean, initial: boolean)
     flipSpeed: rand(0.8, 2.2),
     alpha: rand(0.45, 0.85),
     deep: Math.random() < 0.3,
+    depth: mobile ? ((size - 6) / 5) * 0.65 + 0.35 : ((size - 8) / 7) * 0.65 + 0.35,
   };
 }
 
@@ -106,6 +110,18 @@ export function PetalCanvas({ intensity }: { intensity: SakuraIntensity }) {
     resize();
     window.addEventListener("resize", resize);
 
+    // Scrolling / swiping stirs the air: petals shift with a little parallax
+    // and a gust carries them sideways, then settles.
+    let lastScroll = window.scrollY;
+    let pendingScroll = 0;
+    let gust = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      pendingScroll += y - lastScroll;
+      lastScroll = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     let frame = 0;
     let last = performance.now();
     let elapsed = 0;
@@ -114,16 +130,24 @@ export function PetalCanvas({ intensity }: { intensity: SakuraIntensity }) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       elapsed += dt;
+      const scrollDelta = Math.max(-160, Math.min(160, pendingScroll));
+      pendingScroll = 0;
+      gust = Math.max(-90, Math.min(90, gust + scrollDelta * 0.9)) * Math.exp(-dt * 1.8);
       const wind = Math.sin(elapsed * 0.12) * 10 + Math.sin(elapsed * 0.31) * 4;
 
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
-        p.y += p.fall * dt;
-        p.x += (p.drift + wind + Math.cos(elapsed * p.swayFreq + p.phase) * p.swayAmp) * dt;
-        p.rot += p.spin * dt;
-        p.flip += p.flipSpeed * dt;
+        p.y += p.fall * dt - scrollDelta * 0.22 * p.depth;
+        p.x += (p.drift + wind - gust * p.depth + Math.cos(elapsed * p.swayFreq + p.phase) * p.swayAmp) * dt;
+        const stir = 1 + Math.abs(gust) * 0.02 * p.depth;
+        p.rot += p.spin * stir * dt;
+        p.flip += p.flipSpeed * stir * dt;
 
+        if (p.y < -120) {
+          // Swiped up past the top: let it re-enter from below the fold.
+          p.y = height + 30;
+        }
         if (p.y > height + 40 || p.x < -80 || p.x > width + 80) {
           petals[i] = spawn(width, height, mobile, false);
           continue;
@@ -154,6 +178,7 @@ export function PetalCanvas({ intensity }: { intensity: SakuraIntensity }) {
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
       themeObserver.disconnect();
       ctx.clearRect(0, 0, width, height);

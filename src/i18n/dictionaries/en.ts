@@ -141,6 +141,15 @@ const en = {
     title: "This page does not exist",
     body: "The page you are looking for may have moved, or was never part of the collection.",
   },
+  install: {
+    eyebrow: "The app",
+    title: "ELYSIUM on your home screen",
+    iosStep1: "Tap",
+    iosStep2: "then",
+    iosAction: "Add to Home Screen",
+    install: "Install the app",
+    dismiss: "Close",
+  },
   media: {
     placeholder: "Photograph forthcoming",
   },
