@@ -78,4 +78,12 @@ e.g. Vercel). On the phone:
 - Product pages for **ELYSIUM Black** and **ELYSIUM White** with a modular viewer: zoom, pan, pinch, embroidery / lining / zip detail focus, fullscreen; 360° sequence, GLB 3D (lazy three.js, studio lighting) and zipper interaction activate as soon as their assets are added (`docs/PRODUCT-ASSETS.md`).
 - Redesigned sakura: realistic crimson/bordeaux petals with depth of field, swaying twigs.
 
+## Stage 3 — premium digital experience
+
+- Image pipeline (`npm run images`): originals preserved, native crops, AVIF/WebP sizes, typed manifest.
+- Full-screen gallery with deep zoom (pinch, wheel, double-tap, drag, swipe, keys), honest resolution limits.
+- Product page: colour switch, wishlist, delivery note, details explorer, related pieces; quick view in the catalogue.
+- Editorial gallery, brand story, back-to-top, desktop cursor companion.
+- Living sakura: pink/scarlet petals that react to cursor, finger and scroll, petals drifting towards the viewer, branch parallax and rustle; petals in the opening moment.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for structure and extension points.

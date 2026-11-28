@@ -5,6 +5,7 @@ import { Maison } from "@/components/home/maison";
 import { Manifesto } from "@/components/home/manifesto";
 import { PhotoStrip } from "@/components/home/photo-strip";
 import { ProductsShowcase } from "@/components/home/products-showcase";
+import { Story } from "@/components/home/story";
 import { SectionSakura } from "@/components/sakura/section-sakura";
 import { ToneBridge } from "@/components/ui/tone-bridge";
 import { stripFrames } from "@/content/collections";
@@ -39,6 +40,7 @@ export default async function HomePage() {
       </div>
       <ToneBridge from={WINE} to={BASE} />
       <ProductsShowcase dict={dict} locale={locale} />
+      <Story dict={dict} />
       <PhotoStrip
         frames={stripFrames}
         captions={dict.home.strip.frames}

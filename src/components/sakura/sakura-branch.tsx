@@ -110,14 +110,17 @@ const STAMENS = Array.from({ length: 10 }, (_, i) => {
 });
 
 function Flower({ x, y, r, rot, open = 1 }: Blossom) {
+  const shade = Math.round(x + y) % 3;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      {/* soft contact shadow: depth without an SVG filter */}
+      <circle r={r * 0.95} cx={r * 0.08} cy={r * 0.12} fill="var(--sakura-bark)" opacity={0.08} />
       {PETAL_SCALE.map((k, i) => (
         <path
           key={i}
           d={petalPath(r * k, open)}
           transform={`rotate(${i * 72 + PETAL_TWIST[i]})`}
-          fill="url(#sakura-petal)"
+          fill={`url(#sakura-petal-${shade})`}
           stroke="var(--sakura-blossom-deep)"
           strokeOpacity={0.35}
           strokeWidth={0.6}
@@ -186,12 +189,31 @@ export function SakuraBranch() {
           {stop("var(--sakura-bark-light)", "0.55")}
           {stop("var(--sakura-bark)", "1")}
         </linearGradient>
-        <radialGradient id="sakura-petal" cx="0.5" cy="1" r="1.05">
-          {stop("var(--sakura-blossom-deep)", "0")}
-          {stop("var(--sakura-blossom)", "0.55")}
-          {stop("var(--sakura-blossom)", "0.85", 0.92)}
-          {stop("var(--sakura-blossom)", "1", 0.75)}
-        </radialGradient>
+        {/* Three shades so no two blossoms look stamped from the same mould */}
+        {[
+          [
+            "var(--sakura-blossom-deep)",
+            "var(--sakura-blossom)",
+            "color-mix(in oklab, var(--sakura-blossom) 70%, white)",
+          ],
+          [
+            "var(--sakura-blossom-deep)",
+            "color-mix(in oklab, var(--sakura-blossom) 85%, var(--sakura-blossom-deep))",
+            "var(--sakura-blossom)",
+          ],
+          [
+            "color-mix(in oklab, var(--sakura-blossom-deep) 70%, #7a1530)",
+            "var(--sakura-blossom)",
+            "color-mix(in oklab, var(--sakura-blossom) 55%, white)",
+          ],
+        ].map(([a, b, c], i) => (
+          <radialGradient key={i} id={`sakura-petal-${i}`} cx="0.5" cy="1" r="1.05">
+            {stop(a, "0")}
+            {stop(b, "0.5")}
+            {stop(c, "0.88", 0.95)}
+            {stop(c, "1", 0.8)}
+          </radialGradient>
+        ))}
         <radialGradient id="sakura-heart">
           {stop("var(--sakura-blossom-deep)", "0")}
           {stop("var(--sakura-blossom-deep)", "1", 0.6)}

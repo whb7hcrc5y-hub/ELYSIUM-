@@ -2,13 +2,12 @@
 Concept-render retouch for ELYSIUM Black / ELYSIUM White (stage 2).
 
 The design team supplied concept renders (design/source/). Per the brief:
-  - ELYSIUM Black: add the sakura-pink lining (visible inside collar and neckline).
   - ELYSIUM White: add the bordeaux lining; recolour the sakura embroidery from
     pink to crimson / bordeaux (no pink).
+(ELYSIUM Black now uses the studio image supplied in stage 3, untouched.)
 The lining is painted only inside a hand-traced interior region and takes its
-shading from the original pixels (white) or from a depth/occlusion model
-(black, whose interior is near-black in the source). Output is upscaled 2x
-for smoother zooming — this does NOT add real detail.
+shading from the original pixels. Output is saved at native resolution, lossless;
+scripts/process-images.mjs then builds the AVIF/WebP sizes.
 
 These are retouched CONCEPT RENDERS, labelled as such on the site; they must be
 replaced by photography (see docs/PRODUCT-ASSETS.md).
@@ -18,7 +17,7 @@ Usage:  python3 scripts/retouch-concepts.py     (needs numpy + Pillow)
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "design", "source")
-OUT = os.path.join(ROOT, "public", "media", "products")
+OUT = os.path.join(ROOT, "public", "images", "products")
 os.chdir(SRC)
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -65,42 +64,10 @@ out = Image.fromarray(a.clip(0,255).astype(np.uint8))
 white = out.crop((88,0,540,466))
 white_raw = white
 
-# ---------- BLACK: pink lining ----------
-srcb = Image.open('elysium-black-concept.jpg').convert('RGB'); b = np.asarray(srcb).astype(float)
-B = [(295,128),(330,108),(400,98),(470,106),(500,125),(500,135),(490,190),(470,235),(440,260),(425,290),(410,330),(400,370),(392,410),(387,450),(382,450),(375,400),(365,360),(350,320),(330,280),(315,230),(300,190),(292,140)]
-mb = poly_mask(srcb.size, B); rect_exclude(mb, (367,202,428,221))
-Lb = lum(b)
-thr = (Lb < 13).astype(np.uint8)*255
-mb = Image.fromarray(np.minimum(np.asarray(mb), thr))
-mb = mb.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))  # close tiny holes
-mkb = np.asarray(mb.filter(ImageFilter.GaussianBlur(1.8))).astype(float)/255
-ao = np.asarray(mb.filter(ImageFilter.GaussianBlur(9))).astype(float)/255
-yy = np.arange(b.shape[0])[:, None].astype(float)
-depth = np.clip((yy-100)/350, 0, 1)                    # deeper into the garment = darker
-rng = np.random.default_rng(7)
-knit = np.asarray(Image.fromarray((rng.normal(128, 10, Lb.shape)).clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(float)/255 - 0.5
-xx = np.arange(b.shape[1])[None, :].astype(float)
-radial = np.exp(-(((xx-398)**2)/(2*75**2) + ((yy-150)**2)/(2*150**2)))
-shade = 0.12 + 0.78*radial*(ao**1.4) + (Lb/13)*0.08 + knit*0.08
-shade = np.clip(shade, 0, 1)[..., None]
-pdark, plight = hex2('#1f0b10'), hex2('#e3abb8')
-lin = pdark + (plight-pdark)*shade
-seam_y = 194 + ((xx-398)/100)**2*7
-seam = np.exp(-((yy-seam_y)**2)/(2*0.9**2))
-hl = np.exp(-((yy-seam_y-2.2)**2)/(2*0.9**2))
-lin = lin*(1-0.45*seam[...,None]) + 18*hl[...,None]
-b = b*(1-mkb[...,None]) + lin*mkb[...,None]
-outb = Image.fromarray(b.clip(0,255).astype(np.uint8))
-black_raw = outb.crop((50,80,790,985))
-fabric_raw = srcb.crop((86,998,712,1262))
-
-def export(im, dst, scale=2):
-    im = im.convert('RGB').resize((im.width*scale, im.height*scale), Image.LANCZOS)
-    im = im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
+def export(im, dst):
+    # Native resolution, lossless: no upscaling (it would only invent pixels).
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    im.save(dst, 'JPEG', quality=88, optimize=True, progressive=True)
+    im.convert('RGB').save(dst, 'PNG', optimize=True)
     print('wrote', os.path.relpath(dst, ROOT), im.size)
 
-export(black_raw, os.path.join(OUT, 'elysium-black', 'front.jpg'))
-export(fabric_raw, os.path.join(OUT, 'elysium-black', 'fabric.jpg'))
-export(white_raw, os.path.join(OUT, 'elysium-white', 'front.jpg'))
+export(white_raw, os.path.join(OUT, 'elysium-white', 'views', 'front.png'))

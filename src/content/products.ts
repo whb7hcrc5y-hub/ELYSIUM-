@@ -1,29 +1,41 @@
 import type { CurrencyCode } from "@/lib/currency/config";
+import type { ImageId } from "./images.generated";
 
 /**
  * Product registry. Everything the product page and the viewer need is
  * declared here, so new photography or a 3D model is a data change only.
  *
  * Asset status (see docs/PRODUCT-ASSETS.md):
- * - `front` images are retouched CONCEPT RENDERS supplied by the design team
- *   (lining and embroidery colours corrected to specification). They are
- *   labelled as such in the UI and must be replaced by photography.
- * - All other views, the 360° sequence, the GLB model and the zipper
- *   sequence are still to be produced; their slots are `null`.
+ * - ELYSIUM Black: studio image supplied by the design team (stage 3) —
+ *   two collar presentations; views and details are native-resolution crops
+ *   of it (scripts/process-images.mjs). The source is a generated image, so
+ *   it is labelled "Studio render" until photography replaces it.
+ * - ELYSIUM White: retouched concept render (scripts/retouch-concepts.py).
+ * - Back/side views, editorial campaign, 360°, GLB and zipper states are
+ *   still to be produced; their slots are absent / `null`.
  */
 
 export const productSlugs = ["elysium-black", "elysium-white"] as const;
 export type ProductSlug = (typeof productSlugs)[number];
 
-export const viewIds = ["front", "back", "left", "right", "embroidery", "lining", "fabric"] as const;
+export const viewIds = [
+  "front",
+  "collar",
+  "back",
+  "left",
+  "right",
+  "embroidery",
+  "zipper",
+  "lining",
+  "fabric",
+] as const;
 export type ViewId = (typeof viewIds)[number];
 
 export interface ProductImage {
-  src: string;
-  width: number;
-  height: number;
+  /** Image in the generated manifest (sizes, AVIF/WebP, lossless source). */
+  image: ImageId;
   /** Honest provenance, shown to customers when not a photograph. */
-  kind: "photograph" | "concept-render";
+  kind: "photograph" | "studio-render" | "concept-render";
 }
 
 /** Normalised point of interest on a view image (0–1), plus target zoom. */
@@ -67,12 +79,16 @@ export interface ZipperSequence {
 export interface Product {
   slug: ProductSlug;
   views: Partial<Record<ViewId, ProductImage>>;
+  /** Shown on hover in product cards (a second angle), when available. */
+  hoverView?: ViewId;
   turntable: TurntableSequence | null;
   model: ProductModel | null;
   zipper: ZipperSequence | null;
   hotspots: Hotspot[];
   /** Price lists in minor units per currency; absent = not yet announced. */
   prices: Partial<Record<CurrencyCode, number>>;
+  /** Background of the product images, so frames blend seamlessly. */
+  backdrop: string;
   /** Swatch colours for UI accents. */
   swatch: { exterior: string; lining: string; embroidery: string };
 }
@@ -81,34 +97,41 @@ export const products: Record<ProductSlug, Product> = {
   "elysium-black": {
     slug: "elysium-black",
     views: {
-      front: { src: "/media/products/elysium-black/front.jpg", width: 1480, height: 1810, kind: "concept-render" },
-      fabric: { src: "/media/products/elysium-black/fabric.jpg", width: 1252, height: 528, kind: "concept-render" },
+      front: { image: "elysium-black/front", kind: "studio-render" },
+      collar: { image: "elysium-black/collar", kind: "studio-render" },
+      embroidery: { image: "elysium-black/embroidery", kind: "studio-render" },
+      zipper: { image: "elysium-black/zipper", kind: "studio-render" },
+      lining: { image: "elysium-black/lining", kind: "studio-render" },
+      fabric: { image: "elysium-black/fabric", kind: "studio-render" },
     },
+    hoverView: "collar",
     turntable: null,
     model: null,
     zipper: null,
     hotspots: [
-      { id: "embroidery", view: "front", x: 0.77, y: 0.215, zoom: 3.2 },
-      { id: "lining", view: "front", x: 0.47, y: 0.17, zoom: 2.6 },
-      { id: "zipper", view: "front", x: 0.455, y: 0.43, zoom: 2.4 },
+      { id: "embroidery", view: "front", x: 0.73, y: 0.2, zoom: 2.6 },
+      { id: "zipper", view: "front", x: 0.5, y: 0.1, zoom: 2.6 },
+      { id: "lining", view: "collar", x: 0.51, y: 0.15, zoom: 2.6 },
     ],
     prices: {},
-    swatch: { exterior: "#0d0b0c", lining: "#e0a9b6", embroidery: "#e7a6b5" },
+    backdrop: "#ffffff",
+    swatch: { exterior: "#0d0b0c", lining: "#c48e9c", embroidery: "#ec8fac" },
   },
   "elysium-white": {
     slug: "elysium-white",
     views: {
-      front: { src: "/media/products/elysium-white/front.jpg", width: 904, height: 932, kind: "concept-render" },
+      front: { image: "elysium-white/front", kind: "concept-render" },
     },
     turntable: null,
     model: null,
     zipper: null,
     hotspots: [
-      { id: "embroidery", view: "front", x: 0.78, y: 0.22, zoom: 3.2 },
-      { id: "lining", view: "front", x: 0.495, y: 0.1, zoom: 2.6 },
-      { id: "zipper", view: "front", x: 0.495, y: 0.45, zoom: 2.4 },
+      { id: "embroidery", view: "front", x: 0.78, y: 0.22, zoom: 2.4 },
+      { id: "lining", view: "front", x: 0.495, y: 0.1, zoom: 2.2 },
+      { id: "zipper", view: "front", x: 0.495, y: 0.45, zoom: 2.2 },
     ],
     prices: {},
+    backdrop: "#2a2a2a",
     swatch: { exterior: "#f3f1ee", lining: "#6e1228", embroidery: "#b3142f" },
   },
 };

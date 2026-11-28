@@ -11,6 +11,7 @@ const it: Dictionary = {
     tagline: "Nata dall’ambizione",
   },
   header: {
+    gallery: "Galleria",
     home: "ELYSIUM — home",
     collections: "Collezioni",
     maison: "La Maison",
@@ -33,6 +34,24 @@ const it: Dictionary = {
     },
   },
   home: {
+    story: {
+      label: "La storia",
+      title: "Una maison scritta in tre capitoli",
+      chapters: [
+        {
+          title: "Ambizione",
+          text: "ELYSIUM è nata dal rifiuto di aspettare un permesso. Ogni capo è tagliato per chi decide prima e spiega dopo.",
+        },
+        {
+          title: "Mestiere",
+          text: "Un punto vita scolpito, una spalla precisa, una zip metallica a doppio cursore: una costruzione che si vede e si sente, senza mai gridare.",
+        },
+        {
+          title: "Sakura",
+          text: "Il fiore di ciliegio dura pochi giorni. Lo ricamiamo perché resti: la nostra firma silenziosa su ogni capo.",
+        },
+      ],
+    },
     hero: {
       issue: "N°01",
       season: "Autunno — Inverno 2026",
@@ -144,6 +163,19 @@ const it: Dictionary = {
     body: "La pagina che cerchi potrebbe essere stata spostata, o non ha mai fatto parte della collezione.",
   },
   products: {
+    colour: "Colore",
+    colours: {
+      black: "Nero",
+      white: "Bianco",
+    },
+    save: "Salva nei preferiti",
+    saved: "Nei preferiti",
+    quickView: "Anteprima",
+    viewPiece: "Vedi il capo",
+    deliveryTitle: "Spedizione e resi",
+    deliveryText:
+      "La spedizione internazionale e i resi apriranno insieme alla boutique. I capi salvati ti aspetteranno.",
+    related: "Anche dalla maison",
     label: "I primi capi",
     title: "Due capi, una firma",
     intro:
@@ -163,7 +195,7 @@ const it: Dictionary = {
           { label: "Esterno", value: "Nero" },
           { label: "Fodera", value: "Rosa sakura" },
           { label: "Ricamo", value: "Sakura, rosa" },
-          { label: "Collo", value: "Collo alto" },
+          { label: "Collo", value: "Collo alto, si porta anche risvoltato" },
           { label: "Chiusura", value: "Zip metallica a doppio cursore" },
         ],
       },
@@ -183,6 +215,15 @@ const it: Dictionary = {
     },
   },
   viewer: {
+    studio: "Render in studio",
+    expand: "Apri la galleria",
+    close: "Chiudi",
+    previous: "Immagine precedente",
+    next: "Immagine successiva",
+    counter: "{current} / {total}",
+    loading: "Caricamento dell’immagine…",
+    maxDetail: "Risoluzione piena di questa immagine",
+    gallery: "Galleria",
     photos: "Foto",
     turntable: "360°",
     model: "3D",
@@ -198,12 +239,14 @@ const it: Dictionary = {
     details: "Dettagli",
     forthcoming: "In arrivo",
     views: {
+      collar: "Collo alternativo",
+      zipper: "Zip",
       front: "Fronte",
       back: "Retro",
       left: "Lato sinistro",
       right: "Lato destro",
       embroidery: "Ricamo",
-      lining: "Zip e fodera",
+      lining: "Fodera",
       fabric: "Tessuto",
     },
     hotspots: {
@@ -217,6 +260,25 @@ const it: Dictionary = {
     rotateHint: "Trascina per ruotare",
     zipperLabel: "Apri la zip",
     zipperHint: "Trascina il cursore verso il basso per aprire, verso l’alto per chiudere",
+  },
+  gallery: {
+    eyebrow: "Galleria",
+    title: "Studio e campagna",
+    intro:
+      "I capi così come sono, immagine per immagine. La campagna fotografica è in preparazione; ogni immagine si apre a schermo intero.",
+    studio: "Studio",
+    details: "Dettagli",
+    campaign: "Campagna",
+    forthcoming: "Campagna fotografica in preparazione",
+  },
+  wishlist: {
+    title: "Capi salvati",
+    empty: "Ancora nulla di salvato. Tocca il cuore di un capo per conservarlo qui — su questo dispositivo.",
+    remove: "Rimuovi",
+    browse: "Sfoglia il catalogo",
+  },
+  ui: {
+    backToTop: "Torna su",
   },
   install: {
     eyebrow: "L’app",

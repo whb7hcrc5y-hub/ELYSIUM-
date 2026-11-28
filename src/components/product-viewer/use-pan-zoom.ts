@@ -10,6 +10,12 @@ export interface PanZoomOptions {
   aspect: number;
   maxScale?: number;
   /**
+   * Native pixel width of the content. When given, zoom stops where one image
+   * pixel would cover more than ~1.25 CSS pixels — beyond that, enlarging a
+   * raster only invents blur, so we don't pretend it adds detail.
+   */
+  nativeWidth?: number;
+  /**
    * Single-pointer drag while not zoomed in. Return true to consume it
    * (e.g. a turntable turns instead of panning). Called with cumulative
    * deltas since the drag started.
@@ -25,6 +31,8 @@ export interface PanZoom {
   x: MotionValue<number>;
   y: MotionValue<number>;
   scale: MotionValue<number>;
+  /** Effective maximum zoom (resolution-capped when `nativeWidth` is set). */
+  maxScale: number;
   /** Centre a normalised point (0–1) of the content at the given scale. */
   focus: (nx: number, ny: number, scale: number) => void;
   zoomBy: (factor: number) => void;
@@ -49,7 +57,13 @@ type Gesture =
  * ("contain") inside a container. Values live in Motion values, so gestures
  * never re-render React.
  */
-export function usePanZoom({ aspect, maxScale = 6, onUnzoomedDrag, onScaleChange }: PanZoomOptions): PanZoom {
+export function usePanZoom({
+  aspect,
+  maxScale: maxScaleOption = 6,
+  nativeWidth,
+  onUnzoomedDrag,
+  onScaleChange,
+}: PanZoomOptions): PanZoom {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const scale = useMotionValue(1);
@@ -68,12 +82,19 @@ export function usePanZoom({ aspect, maxScale = 6, onUnzoomedDrag, onScaleChange
   });
 
   // Fitted content size.
-  const fitted =
+  const contained =
     box.cw && box.ch
       ? box.cw / box.ch > aspect
         ? { width: box.ch * aspect, height: box.ch }
         : { width: box.cw, height: box.cw / aspect }
       : { width: 0, height: 0 };
+  // Never display a raster larger than ~1.25 CSS px per image pixel.
+  const cap = nativeWidth ? Math.min(1, (nativeWidth * 1.25) / (contained.width || 1)) : 1;
+  const fitted = { width: contained.width * cap, height: contained.height * cap };
+  const maxScale =
+    nativeWidth && fitted.width
+      ? Math.min(maxScaleOption, Math.max(1, (nativeWidth * 1.25) / fitted.width))
+      : maxScaleOption;
   const fittedRef = useRef(fitted);
   const boxRef = useRef(box);
   useEffect(() => {
@@ -288,6 +309,7 @@ export function usePanZoom({ aspect, maxScale = 6, onUnzoomedDrag, onScaleChange
     x,
     y,
     scale,
+    maxScale,
     focus,
     zoomBy,
     reset,

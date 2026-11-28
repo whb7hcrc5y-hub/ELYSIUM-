@@ -4,6 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { PriceTag } from "@/components/product/price-tag";
+import { ProductCard } from "@/components/product/product-card";
+import { WishlistButton } from "@/components/product/wishlist-button";
+import { images } from "@/content/images.generated";
 import { ProductViewer } from "@/components/product-viewer/product-viewer";
 import { isProductSlug, products, productSlugs } from "@/content/products";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -28,7 +31,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/catalog/
     title: copy.name,
     description: copy.description,
     alternates: localizedAlternates(locale, `/catalog/${product.slug}`),
-    openGraph: product.views.front ? { images: [{ url: product.views.front.src }] } : undefined,
+    openGraph: product.views.front
+      ? { images: [{ url: images[product.views.front.image].webp.at(-1)!.src }] }
+      : undefined,
   };
 }
 
@@ -92,9 +97,53 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
                 {dict.products.availability}
               </span>
             </div>
-            <p className="type-lead mt-8 max-w-[34rem] text-muted-foreground">{copy.description}</p>
 
-            <h2 className="type-eyebrow mt-12 text-subtle-foreground">{dict.products.detailsTitle}</h2>
+            {/* Colour: the two pieces share one silhouette */}
+            <div className="mt-10">
+              <p className="type-eyebrow text-subtle-foreground">
+                {dict.products.colour}:{" "}
+                <span className="text-foreground">
+                  {dict.products.colours[product.slug === "elysium-black" ? "black" : "white"]}
+                </span>
+              </p>
+              <ul className="mt-4 flex gap-3">
+                {productSlugs.map((slug) => {
+                  const current = slug === product.slug;
+                  const label = dict.products.colours[slug === "elysium-black" ? "black" : "white"];
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={localizePath(locale, `/catalog/${slug}`)}
+                        aria-current={current ? "page" : undefined}
+                        aria-label={`${dict.products.colour}: ${label}`}
+                        title={label}
+                        className={`flex size-11 items-center justify-center rounded-full border transition-colors duration-500 ${current ? "border-foreground" : "border-border hover:border-border-strong"}`}
+                      >
+                        <span
+                          className="size-7 rounded-full ring-1 ring-white/20"
+                          style={{
+                            background: `linear-gradient(135deg, ${products[slug].swatch.exterior} 0 60%, ${products[slug].swatch.lining} 60% 100%)`,
+                          }}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <p className="type-lead mt-10 max-w-[34rem] text-muted-foreground">{copy.description}</p>
+
+            <div className="mt-8">
+              <WishlistButton slug={product.slug} labels={dict.products} variant="full" />
+            </div>
+
+            <div className="mt-10 border-t border-border pt-6">
+              <h2 className="type-eyebrow text-subtle-foreground">{dict.products.deliveryTitle}</h2>
+              <p className="type-body mt-3 text-muted-foreground">{dict.products.deliveryText}</p>
+            </div>
+
+            <h2 className="type-eyebrow mt-10 text-subtle-foreground">{dict.products.detailsTitle}</h2>
             <dl className="mt-4 divide-y divide-border border-y border-border">
               {copy.details.map((d) => (
                 <div key={d.label} className="flex items-baseline justify-between gap-6 py-3.5">
@@ -103,18 +152,24 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
                 </div>
               ))}
             </dl>
-            <div aria-hidden className="mt-8 flex gap-2">
-              {(["exterior", "lining", "embroidery"] as const).map((k) => (
-                <span
-                  key={k}
-                  className="size-4 rounded-full ring-1 ring-white/25"
-                  style={{ background: product.swatch[k] }}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>
+
+      <section className="container-luxe border-t border-border pt-16 pb-28" aria-labelledby="related-title">
+        <h2 id="related-title" className="type-eyebrow text-subtle-foreground">
+          {dict.products.related}
+        </h2>
+        <ul className="mt-10 grid gap-16 md:grid-cols-2 lg:grid-cols-3">
+          {productSlugs
+            .filter((slug) => slug !== product.slug)
+            .map((slug) => (
+              <li key={slug}>
+                <ProductCard product={products[slug]} dict={dict} locale={locale} index={productSlugs.indexOf(slug)} />
+              </li>
+            ))}
+        </ul>
+      </section>
     </>
   );
 }

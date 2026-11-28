@@ -1,20 +1,23 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatedWordmark } from "@/components/brand/animated-wordmark";
 import { Emblem } from "@/components/brand/emblem";
+import { ResponsiveImage } from "@/components/media/responsive-image";
 import { SectionSakura } from "@/components/sakura/section-sakura";
+import { Parallax } from "@/components/ui/parallax";
 import { Reveal } from "@/components/ui/reveal";
-import { products } from "@/content/products";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { localizePath } from "@/i18n/paths";
 
-/** Opening composition on graphite: emblem + living wordmark, then the two pieces. */
+/**
+ * Opening composition on graphite: emblem + living wordmark, then the studio
+ * image as a large framed print (both collar presentations on desktop, the
+ * front view on phones), then the editorial text.
+ */
 export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const t = dict.home.hero;
-  const black = products["elysium-black"];
-  const white = products["elysium-white"];
+  const black = dict.products.items["elysium-black"];
 
   return (
     <section className="tone-graphite ambient ambient-clip">
@@ -32,14 +35,56 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
           </div>
         </Reveal>
 
-        <div className="mt-16 grid gap-y-14 md:mt-24 lg:grid-cols-12 lg:gap-x-10">
-          <Reveal className="lg:col-span-5 lg:pt-10">
+        <Reveal delay={0.15} className="mt-14 md:mt-20">
+          <Link
+            href={localizePath(locale, "/catalog/elysium-black")}
+            className="group relative -mx-[var(--gutter)] block bg-white sm:mx-0"
+            aria-label={black.name}
+          >
+            {/* Phone: the front view, cropped for a portrait screen */}
+            <Parallax className="aspect-[4/5] md:hidden" strength={16} scale={1}>
+              <ResponsiveImage
+                id="elysium-black/front"
+                alt={`${black.name} — ${dict.viewer.views.front}`}
+                fill
+                fit="contain"
+                priority
+                sizes="(min-width: 768px) 1px, 100vw"
+              />
+            </Parallax>
+            {/* Larger screens: both collar presentations, as a landscape print */}
+            <Parallax className="hidden aspect-[3/2] md:block" strength={24} scale={1}>
+              <ResponsiveImage
+                id="elysium-black/studio-pair"
+                alt={`${black.name} — ${dict.viewer.views.front}, ${dict.viewer.views.collar}`}
+                fill
+                fit="contain"
+                priority
+                sizes="(min-width: 768px) 92vw, 1px"
+              />
+            </Parallax>
+            <span className="type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full bg-black/45 px-3 py-1.5 text-[0.5625rem] text-white/80 backdrop-blur-md">
+              {dict.viewer.studio}
+            </span>
+          </Link>
+          <p className="type-caption mt-3 flex justify-between gap-4 text-muted-foreground">
+            <span>{black.name}</span>
+            <span className="hidden text-subtle-foreground md:inline">
+              {dict.viewer.views.front} · {dict.viewer.views.collar}
+            </span>
+          </p>
+        </Reveal>
+
+        <div className="mt-16 grid gap-y-10 md:mt-24 lg:grid-cols-12 lg:gap-x-10">
+          <Reveal className="lg:col-span-7">
             <h1 className="type-display-xl">
               <span className="block">{t.titleLine1}</span>
               <span className="block pl-[0.6em] text-accent-text italic">{t.titleLine2}</span>
             </h1>
-            <p className="type-lead mt-10 max-w-[30rem] text-muted-foreground">{t.lead}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 md:mt-12">
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p className="type-lead text-muted-foreground">{t.lead}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
               <Link
                 href={localizePath(locale, "/catalog")}
                 className="type-eyebrow group inline-flex items-center gap-4 bg-foreground px-7 py-4 text-background transition-colors duration-500 hover:bg-accent hover:text-white"
@@ -56,52 +101,6 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               </Link>
             </div>
           </Reveal>
-
-          <div className="relative lg:col-span-7">
-            {black.views.front && (
-              <Reveal delay={0.15} className="-mx-[var(--gutter)] sm:mx-0 lg:ml-[14%]">
-                <Link
-                  href={localizePath(locale, "/catalog/elysium-black")}
-                  className="group relative block overflow-hidden bg-[#1a1516]"
-                  style={{ aspectRatio: "4 / 5" }}
-                >
-                  <Image
-                    src={black.views.front.src}
-                    alt={dict.products.items["elysium-black"].name}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 48vw, 100vw"
-                    className="object-contain transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]"
-                  />
-                </Link>
-                <p className="type-caption mt-3 flex justify-between px-[var(--gutter)] text-muted-foreground sm:px-0">
-                  <span>{dict.products.items["elysium-black"].name}</span>
-                  <span className="text-subtle-foreground">{dict.viewer.concept}</span>
-                </p>
-              </Reveal>
-            )}
-            {white.views.front && (
-              <Reveal
-                delay={0.35}
-                className="relative z-10 -mt-28 ml-auto w-[52%] sm:w-[40%] lg:absolute lg:bottom-[10%] lg:left-0 lg:mt-0 lg:w-[38%]"
-              >
-                <Link
-                  href={localizePath(locale, "/catalog/elysium-white")}
-                  className="group relative block overflow-hidden bg-[#1a1516] ring-[10px] ring-background lg:ring-[14px]"
-                  style={{ aspectRatio: "904 / 932" }}
-                >
-                  <Image
-                    src={white.views.front.src}
-                    alt={dict.products.items["elysium-white"].name}
-                    fill
-                    sizes="(min-width: 1024px) 26vw, 52vw"
-                    className="object-contain transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]"
-                  />
-                </Link>
-                <p className="type-caption mt-3 text-muted-foreground">{dict.products.items["elysium-white"].name}</p>
-              </Reveal>
-            )}
-          </div>
         </div>
       </div>
     </section>

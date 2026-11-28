@@ -10,7 +10,10 @@ import { petalBudget, type SakuraIntensity } from "./intensity";
  *   base-to-edge gradient, a soft side highlight and faint veins;
  * - three depth layers (far / mid / near) give a shallow depth of field:
  *   far petals are small and softly blurred, near ones larger and out of focus;
- * - the palette is crimson, bordeaux and wine — no candy pink.
+ * - palette: soft sakura pinks with controlled scarlet and bordeaux accents;
+ * - the air reacts: petals part around the cursor / finger, scrolling sends a
+ *   gust, and now and then a single petal drifts towards the viewer, growing
+ *   and slipping out of focus before it fades.
  * Blur is baked into the sprites once (shadow trick, works in every browser),
  * so the per-frame cost is a handful of drawImage calls.
  */
@@ -33,15 +36,26 @@ interface Petal {
   alpha: number;
   tone: number;
   layer: Layer;
+  /** Impulse velocity from the pointer, decays over time. */
+  vx: number;
+  vy: number;
+  /** Progress (0–1) of a drift towards the viewer; -1 when not approaching. */
+  approach: number;
 }
 
 const PALETTE: Array<[string, string, string]> = [
   // base, body, edge
-  ["#5a0f24", "#a8203a", "#d9566c"], // crimson
-  ["#3d0a17", "#7a1530", "#b33a55"], // bordeaux
-  ["#2a0710", "#5a0f24", "#8a2340"], // wine
-  ["#7a1530", "#c8283f", "#e8788c"], // rich red, lighter edge
+  ["#c4456c", "#ee9ab0", "#fbd6df"], // soft sakura pink
+  ["#a8304f", "#e47a96", "#f6bccb"], // rose
+  ["#7a1530", "#c8283f", "#e8788c"], // scarlet accent
+  ["#3d0a17", "#7a1530", "#b33a55"], // bordeaux accent
 ];
+/** Cumulative weights: mostly pink, controlled red accents. */
+const TONE_WEIGHTS = [0.42, 0.74, 0.9, 1];
+const pickTone = () => {
+  const r = Math.random();
+  return TONE_WEIGHTS.findIndex((w) => r <= w);
+};
 
 const LAYERS: Record<
   Layer,
@@ -161,8 +175,11 @@ function spawn(width: number, height: number, mobile: boolean, initial: boolean)
     flip: rand(0, Math.PI * 2),
     flipSpeed: rand(0.7, 1.9),
     alpha: rand(conf.alpha[0], conf.alpha[1]),
-    tone: Math.floor(Math.random() * PALETTE.length),
+    tone: pickTone(),
     layer,
+    vx: 0,
+    vy: 0,
+    approach: -1,
   };
 }
 
@@ -236,6 +253,25 @@ export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) 
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // The pointer (mouse or finger) moves the air around it.
+    const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+    const onPointer = (event: PointerEvent) => {
+      const now = performance.now();
+      const dt = Math.max(16, now - pointer.t);
+      if (pointer.t) {
+        pointer.vx = ((event.clientX - pointer.x) / dt) * 1000;
+        pointer.vy = ((event.clientY - pointer.y) / dt) * 1000;
+      }
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.t = now;
+    };
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+
+    // Every so often one petal floats towards the viewer.
+    let nextApproach = intensity === "subtle" ? Infinity : 4 + Math.random() * 5;
+
     let frame = 0;
     let last = performance.now();
     let elapsed = 0;
@@ -252,18 +288,65 @@ export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) 
       const wind = Math.sin(elapsed * 0.12) * 9 + Math.sin(elapsed * 0.31) * 4;
 
       ctx.clearRect(0, 0, width, height);
+
+      if (elapsed > nextApproach) {
+        const candidates = petals.filter((p) => p.layer === 1 && p.approach < 0 && p.y > 0 && p.y < height * 0.6);
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        if (chosen) chosen.approach = 0;
+        nextApproach = elapsed + 7 + Math.random() * 6;
+      }
+
+      // Pointer in canvas coordinates (contained canvases move with the page).
+      const rect = contained ? canvas.getBoundingClientRect() : null;
+      const px = pointer.x - (rect?.left ?? 0);
+      const py = pointer.y - (rect?.top ?? 0);
+      const pointerFresh = now - pointer.t < 1200;
+      const radius = mobile ? 110 : 150;
+      const decay = Math.exp(-dt * 2.2);
+
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i];
         const depth = LAYERS[p.layer].speed;
-        p.y += p.fall * dt - scrollDelta * 0.18 * depth;
+
+        if (pointerFresh) {
+          const dx = p.x - px;
+          const dy = p.y - py;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < radius * radius) {
+            const d = Math.sqrt(d2) || 1;
+            const force = (1 - d / radius) * 520 * depth * dt;
+            p.vx += (dx / d) * force + pointer.vx * 0.04 * depth * dt * 10;
+            p.vy += (dy / d) * force + pointer.vy * 0.04 * depth * dt * 10;
+          }
+        }
+        p.vx *= decay;
+        p.vy *= decay;
+
+        p.y += (p.fall + p.vy) * dt - scrollDelta * 0.18 * depth;
         p.x +=
-          (p.drift + wind * depth - gust * depth * 0.8 + Math.cos(elapsed * p.swayFreq + p.phase) * p.swayAmp) * dt;
+          (p.drift + p.vx + wind * depth - gust * depth * 0.8 + Math.cos(elapsed * p.swayFreq + p.phase) * p.swayAmp) *
+          dt;
         const stir = 1 + Math.abs(gust) * 0.015 * depth;
         p.rot += p.spin * stir * dt;
         p.flip += p.flipSpeed * stir * dt;
 
+        let grow = 1;
+        let fade = 1;
+        let layer: Layer = p.layer;
+        if (p.approach >= 0) {
+          p.approach += dt / 4.8;
+          const t = p.approach;
+          const ease = t * t * (3 - 2 * t);
+          grow = 1 + ease * 2.6;
+          fade = t > 0.65 ? Math.max(0, 1 - (t - 0.65) / 0.35) : 1;
+          layer = t < 0.4 ? 1 : 2; // slips out of focus as it nears the lens
+          // Perspective: drift outwards from the centre while approaching.
+          p.x += (p.x - width / 2) * 0.12 * dt;
+          p.y += (p.y - height / 2) * 0.06 * dt;
+        }
+
         if (p.y < -140) p.y = height + 30;
-        if (p.y > height + 60 || p.x < -100 || p.x > width + 100) {
+        if (p.approach >= 1 || p.y > height + 60 || p.x < -100 || p.x > width + 100) {
           const next = spawn(width, height, mobile, false);
           next.layer = p.layer; // keep the depth distribution stable
           petals[i] = next;
@@ -271,13 +354,13 @@ export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) 
         }
 
         const tilt = Math.cos(p.flip);
-        const k = p.size / PETAL_H;
+        const k = (p.size * grow) / PETAL_H;
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
         ctx.scale(k * (0.8 + 0.2 * Math.abs(Math.sin(p.flip))), k * tilt);
-        ctx.globalAlpha = p.alpha * opacity * (0.6 + 0.4 * Math.abs(tilt));
-        ctx.drawImage(sprites[p.tone][p.layer], -SPRITE / 2, -SPRITE / 2);
+        ctx.globalAlpha = p.alpha * opacity * fade * (0.6 + 0.4 * Math.abs(tilt));
+        ctx.drawImage(sprites[p.tone][layer], -SPRITE / 2, -SPRITE / 2);
         ctx.restore();
       }
       frame = requestAnimationFrame(tick);
@@ -304,6 +387,8 @@ export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) 
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
       themeObserver.disconnect();
       sizeObserver?.disconnect();

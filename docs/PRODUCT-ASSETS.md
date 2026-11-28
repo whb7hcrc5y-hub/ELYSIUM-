@@ -6,21 +6,22 @@ The product page grows the matching mode (360°, 3D, zip) automatically.
 
 ## Current state
 
-| Product       | Asset                 | Status                                                                                                      |
-| ------------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| ELYSIUM Black | Front                 | **Concept render**, retouched to spec (pink lining added). Labelled "Concept render" on site.               |
-| ELYSIUM Black | Fabric                | Crop of the concept render's fabric swatch.                                                                 |
-| ELYSIUM White | Front                 | **Concept render**, retouched (bordeaux lining added, sakura recoloured pink → crimson/bordeaux). Labelled. |
-| both          | Back, left, right     | Missing — shown as "Coming soon" thumbnails.                                                                |
-| both          | Embroidery close-up   | Missing — the embroidery zoom currently magnifies the front image (resolution-limited).                     |
-| both          | Zip & lining close-up | Missing.                                                                                                    |
-| both          | 360° sequence         | Missing — 360° mode hidden.                                                                                 |
-| both          | 3D model (GLB)        | Missing — 3D mode hidden.                                                                                   |
-| both          | Zipper states         | Missing — zip interaction hidden.                                                                           |
-| both          | Prices                | Not set — "Price to be announced" in every currency.                                                        |
+| Product       | Asset                              | Status                                                                        |
+| ------------- | ---------------------------------- | ----------------------------------------------------------------------------- |
+| ELYSIUM Black | Front (stand collar)               | Crop of the supplied studio image, native 800×1000. Labelled "Studio render". |
+| ELYSIUM Black | Alternative collar                 | Crop of the same image (collar folded, pink lining), 800×1000.                |
+| ELYSIUM Black | Embroidery / zip / lining / fabric | Native crops (112–220 px wide) — shown no larger than their resolution.       |
+| ELYSIUM Black | Studio pair (both collars)         | The supplied image, 1536×1024 — used in the hero and gallery.                 |
+| ELYSIUM White | Front                              | Retouched concept render, native 452×466 (no longer upscaled).                |
+| both          | Back, left, right                  | Missing — "Coming soon" thumbnails.                                           |
+| both          | Editorial campaign                 | Missing — labelled slots in the gallery.                                      |
+| both          | 360° / GLB / zipper states         | Missing — modes hidden until added.                                           |
+| both          | Prices, sizes                      | Not set — "Price to be announced"; no size selector shown.                    |
 
-Source renders are kept in `design/source/`; the retouch is reproducible with
-`python3 scripts/retouch-concepts.py`.
+Originals live in `public/images/products/<slug>/original/` and are never
+modified; `npm run images` rebuilds crops, AVIF/WebP sizes and the manifest
+(`src/content/images.generated.ts`). Prompts for generating the missing
+images: `docs/IMAGE-GENERATION-PROMPTS.md`.
 
 ## Photography brief (per product)
 

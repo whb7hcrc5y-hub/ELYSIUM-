@@ -83,6 +83,30 @@ scripts/retouch-concepts.py       reproducible retouch of the supplied concept r
 - **Page transitions** use React `<ViewTransition>` (crossfade between routes,
   product image morph from card to viewer); disabled for reduced motion.
 
+## Stage 3 additions
+
+```
+scripts/process-images.mjs        originals → lossless crops → AVIF/WebP sizes → typed manifest
+src/content/images.generated.ts   generated manifest (sizes, variants, lossless, blur preview)
+src/components/media/responsive-image.tsx   <picture> AVIF/WebP, intrinsic size, blur preview, lazy
+src/components/gallery/           lightbox (deep zoom, swipe, keys), editorial gallery grid
+src/components/product/           quick view, wishlist button + list, provenance badge
+src/components/providers/wishlist-store.ts  device wishlist (localStorage, cross-tab)
+src/components/sakura/living-branch.tsx     pointer parallax + proximity rustle
+src/components/ui/                parallax, back-to-top, desktop cursor companion
+app/[locale]/gallery              editorial gallery page
+```
+
+- **Honest zoom.** `usePanZoom({ nativeWidth })` never displays a raster
+  larger than ~1.25 CSS px per image pixel and stops zooming there (with a
+  "full resolution" notice). Past the first zoom level the lossless native
+  file fades in over the responsive variant.
+- **Image delivery** is identical for the Node server and the static export:
+  pre-encoded AVIF/WebP via `<picture>`, explicit width/height (no CLS),
+  `fetchpriority=high` only for the hero.
+- **Wishlist** is client-side by design (no fake backend); accounts will
+  merge it on sign-in.
+
 ## Key decisions
 
 - **Static first.** User preferences (theme, intro, currency) are _not_ read on

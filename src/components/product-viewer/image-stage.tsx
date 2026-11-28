@@ -1,21 +1,28 @@
 "use client";
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform } from "framer-motion";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- turntable frames and the lossless
+   deep-zoom layer are plain images swapped frame by frame */
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { images, type ImageId } from "@/content/images.generated";
 import type { Hotspot, TurntableSequence } from "@/content/products";
+import { ResponsiveImage } from "@/components/media/responsive-image";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { usePanZoom } from "./use-pan-zoom";
 import type { StageHandle } from "./types";
 
 interface ImageStageProps {
   /** A single still, or a turntable sequence (36–72 frames per row). */
-  source:
-    { kind: "still"; src: string; width: number; height: number } | { kind: "turntable"; sequence: TurntableSequence };
+  source: { kind: "still"; image: ImageId } | { kind: "turntable"; sequence: TurntableSequence };
   alt: string;
   hotspots: Hotspot[];
   labels: Dictionary["viewer"];
   onScaleChange: (scale: number) => void;
+  /** Horizontal swipe while not zoomed (stills only) — e.g. gallery paging. */
+  onSwipe?: (direction: 1 | -1) => void;
+  /** Above-the-fold image: eager, high-priority load. */
+  priority?: boolean;
+  onImageLoad?: () => void;
   ref?: Ref<StageHandle>;
 }
 
@@ -26,9 +33,20 @@ const mod = (n: number, m: number) => ((n % m) + m) % m;
  * multi-angle photo sequence. Hotspots are anchored to the image and stay
  * the same size while zooming.
  */
-export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }: ImageStageProps) {
+export function ImageStage({
+  source,
+  alt,
+  hotspots,
+  labels,
+  onScaleChange,
+  onSwipe,
+  priority,
+  onImageLoad,
+  ref,
+}: ImageStageProps) {
   const seq = source.kind === "turntable" ? source.sequence : null;
-  const aspect = seq ? seq.width / seq.height : source.kind === "still" ? source.width / source.height : 1;
+  const still = source.kind === "still" ? images[source.image] : null;
+  const aspect = seq ? seq.width / seq.height : still ? still.width / still.height : 1;
 
   // ── Turntable state ────────────────────────────────────────────────
   const frame = useMotionValue(0);
@@ -40,9 +58,17 @@ export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }
   });
 
   const pxPerFrame = useRef(10);
+  const swipeDx = useRef(0);
   const onUnzoomedDrag = useCallback(
     (phase: "start" | "move" | "end", dx: number, dy: number, vx: number) => {
-      if (!seq) return false;
+      if (!seq) {
+        if (!onSwipe) return false;
+        if (phase === "start") swipeDx.current = 0;
+        else if (phase === "move") swipeDx.current = dx;
+        else if (Math.abs(swipeDx.current) > 60 || Math.abs(vx) > 600)
+          onSwipe(swipeDx.current < 0 || vx < -600 ? 1 : -1);
+        return true;
+      }
       if (phase === "start") {
         frame.stop();
         dragStart.current = { frame: frame.get(), row };
@@ -61,13 +87,24 @@ export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }
       }
       return true;
     },
-    [frame, row, seq],
+    [frame, onSwipe, row, seq],
   );
 
-  const { attach, size, x, y, scale, focus, zoomBy, reset, bind } = usePanZoom({
+  const { attach, size, x, y, scale, maxScale, focus, zoomBy, reset, bind } = usePanZoom({
     aspect,
+    nativeWidth: still?.width,
     onUnzoomedDrag,
     onScaleChange,
+  });
+
+  // Deep zoom: past the first level, the lossless native file fades in over
+  // the responsive variant (loaded only then). At the resolution cap we say so.
+  const [deep, setDeep] = useState(false);
+  const [deepReady, setDeepReady] = useState(false);
+  const [atMax, setAtMax] = useState(false);
+  useMotionValueEvent(scale, "change", (s) => {
+    if (s > 1.15) setDeep(true);
+    setAtMax(maxScale > 1.02 && s >= maxScale - 0.02);
   });
   useEffect(() => {
     if (seq && size.width) pxPerFrame.current = Math.max(4, (size.width * 1.3) / seq.framesPerRow);
@@ -99,7 +136,7 @@ export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }
   );
 
   const inverse = useTransform(scale, (s) => 1 / s);
-  const src = seq ? seq.frames[row * seq.framesPerRow + index] : source.kind === "still" ? source.src : "";
+  const frameSrc = seq ? seq.frames[row * seq.framesPerRow + index] : null;
 
   return (
     <div
@@ -131,17 +168,39 @@ export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }
           scale,
         }}
       >
-        {src && size.width > 0 && (
-          <Image
-            src={src}
+        {size.width > 0 && frameSrc && (
+          <img
+            src={frameSrc}
             alt={alt}
-            fill
-            unoptimized
-            priority
             draggable={false}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="pointer-events-none object-contain"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
           />
+        )}
+        {size.width > 0 && still && source.kind === "still" && (
+          <>
+            <ResponsiveImage
+              id={source.image}
+              alt={alt}
+              fill
+              fit="contain"
+              priority={priority}
+              onLoad={onImageLoad}
+              draggable={false}
+              sizes={`${Math.round(size.width)}px`}
+              imgClassName="pointer-events-none"
+            />
+            {deep && (
+              <img
+                src={still.lossless}
+                alt=""
+                aria-hidden
+                draggable={false}
+                decoding="async"
+                onLoad={() => setDeepReady(true)}
+                className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-700 ${deepReady ? "opacity-100" : "opacity-0"}`}
+              />
+            )}
+          </>
         )}
         {!seq &&
           hotspots.map((h) => (
@@ -160,6 +219,11 @@ export function ImageStage({ source, alt, hotspots, labels, onScaleChange, ref }
             </motion.button>
           ))}
       </motion.div>
+      {atMax && (
+        <p className="type-caption pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 whitespace-nowrap text-white/75 backdrop-blur-md">
+          {labels.maxDetail}
+        </p>
+      )}
     </div>
   );
 }

@@ -50,6 +50,9 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
           <Link href={`${localizePath(locale)}#maison`} className="type-eyebrow link-luxe">
             {labels.maison}
           </Link>
+          <Link href={localizePath(locale, "/gallery")} className="type-eyebrow link-luxe">
+            {labels.gallery}
+          </Link>
         </nav>
         <span className="md:hidden" />
 

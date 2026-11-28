@@ -3,7 +3,7 @@
 import { cn } from "@/lib/cn";
 import type { SakuraIntensity } from "./intensity";
 import { PetalCanvas } from "./petal-canvas";
-import { SakuraBranch } from "./sakura-branch";
+import { LivingBranch } from "./living-branch";
 
 /**
  * Sakura inside a toned section: sits above the section background and below
@@ -22,7 +22,7 @@ export function SectionSakura({
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 z-0 overflow-hidden select-none", className)}>
       {branch && (
         <div className="absolute top-0 right-0 w-[min(44vw,20rem)] translate-x-[34%] -translate-y-[6%] opacity-75 md:w-[min(30vw,28rem)] md:translate-x-[30%] md:-translate-y-[10%]">
-          <SakuraBranch />
+          <LivingBranch />
         </div>
       )}
       <PetalCanvas intensity={intensity} contained />

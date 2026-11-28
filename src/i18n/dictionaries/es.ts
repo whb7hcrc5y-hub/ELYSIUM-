@@ -11,6 +11,7 @@ const es: Dictionary = {
     tagline: "Nacida de la ambición",
   },
   header: {
+    gallery: "Galería",
     home: "ELYSIUM — inicio",
     collections: "Colecciones",
     maison: "La Maison",
@@ -33,6 +34,24 @@ const es: Dictionary = {
     },
   },
   home: {
+    story: {
+      label: "La historia",
+      title: "Una maison escrita en tres capítulos",
+      chapters: [
+        {
+          title: "Ambición",
+          text: "ELYSIUM nació de negarse a esperar permiso. Cada pieza está cortada para quienes deciden primero y explican después.",
+        },
+        {
+          title: "Oficio",
+          text: "Una cintura esculpida, un hombro preciso, una cremallera metálica de doble cursor: una construcción que se ve y se siente, sin gritar nunca.",
+        },
+        {
+          title: "Sakura",
+          text: "La flor del cerezo dura apenas unos días. La bordamos para que permanezca: nuestra firma silenciosa en cada prenda.",
+        },
+      ],
+    },
     hero: {
       issue: "N°01",
       season: "Otoño — Invierno 2026",
@@ -144,6 +163,19 @@ const es: Dictionary = {
     body: "Puede que la página que busca se haya movido o que nunca formara parte de la colección.",
   },
   products: {
+    colour: "Color",
+    colours: {
+      black: "Negro",
+      white: "Blanco",
+    },
+    save: "Guardar en favoritos",
+    saved: "Guardado en favoritos",
+    quickView: "Vista rápida",
+    viewPiece: "Ver la pieza",
+    deliveryTitle: "Envío y devoluciones",
+    deliveryText:
+      "El envío internacional y las devoluciones se abrirán junto con la boutique. Sus piezas guardadas le esperarán.",
+    related: "También de la maison",
     label: "Las primeras piezas",
     title: "Dos piezas, una firma",
     intro:
@@ -163,7 +195,7 @@ const es: Dictionary = {
           { label: "Exterior", value: "Negro" },
           { label: "Forro", value: "Rosa sakura" },
           { label: "Bordado", value: "Sakura, rosa" },
-          { label: "Cuello", value: "Cuello alto" },
+          { label: "Cuello", value: "Cuello alto, también se lleva doblado" },
           { label: "Cierre", value: "Cremallera metálica de doble cursor" },
         ],
       },
@@ -183,6 +215,15 @@ const es: Dictionary = {
     },
   },
   viewer: {
+    studio: "Render de estudio",
+    expand: "Abrir la galería",
+    close: "Cerrar",
+    previous: "Imagen anterior",
+    next: "Imagen siguiente",
+    counter: "{current} / {total}",
+    loading: "Cargando la imagen…",
+    maxDetail: "Resolución completa de esta imagen",
+    gallery: "Galería",
     photos: "Fotos",
     turntable: "360°",
     model: "3D",
@@ -198,12 +239,14 @@ const es: Dictionary = {
     details: "Detalles",
     forthcoming: "Próximamente",
     views: {
+      collar: "Otro cuello",
+      zipper: "Cremallera",
       front: "Frente",
       back: "Espalda",
       left: "Lado izquierdo",
       right: "Lado derecho",
       embroidery: "Bordado",
-      lining: "Cremallera y forro",
+      lining: "Forro",
       fabric: "Tejido",
     },
     hotspots: {
@@ -217,6 +260,25 @@ const es: Dictionary = {
     rotateHint: "Arrastre para girar",
     zipperLabel: "Abrir la cremallera",
     zipperHint: "Arrastre el tirador hacia abajo para abrir, hacia arriba para cerrar",
+  },
+  gallery: {
+    eyebrow: "Galería",
+    title: "Estudio y campaña",
+    intro:
+      "Las piezas tal como son, imagen a imagen. La fotografía de campaña está en preparación; cada imagen se abre a pantalla completa.",
+    studio: "Estudio",
+    details: "Detalles",
+    campaign: "Campaña",
+    forthcoming: "Fotografía de campaña en preparación",
+  },
+  wishlist: {
+    title: "Piezas guardadas",
+    empty: "Aún no ha guardado nada. Toque el corazón de una pieza para conservarla aquí, en este dispositivo.",
+    remove: "Quitar",
+    browse: "Ver el catálogo",
+  },
+  ui: {
+    backToTop: "Volver arriba",
   },
   install: {
     eyebrow: "La aplicación",

@@ -8,6 +8,24 @@ import { markIntroSeen } from "@/lib/intro/policy";
 const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
 
+/** A handful of petals that drift through the opening (start %, drift px, size px, delay s). */
+const INTRO_PETALS: Array<{
+  left: number;
+  top: number;
+  dx: number;
+  dy: number;
+  size: number;
+  at: number;
+  rot: number;
+}> = [
+  { left: 72, top: 8, dx: -140, dy: 420, size: 18, at: 0.2, rot: 220 },
+  { left: 86, top: 22, dx: -220, dy: 360, size: 12, at: 0.55, rot: -180 },
+  { left: 18, top: 4, dx: 90, dy: 460, size: 14, at: 0.9, rot: 260 },
+  { left: 58, top: -4, dx: -60, dy: 520, size: 24, at: 1.25, rot: -240 },
+  { left: 34, top: 12, dx: 120, dy: 380, size: 10, at: 1.6, rot: 200 },
+  { left: 92, top: 48, dx: -260, dy: 260, size: 16, at: 1.9, rot: -160 },
+];
+
 /*
  * The wave: a white field with a band that runs pink → rose → deep bordeaux.
  * On a 300%-wide background, moving the position from 100% to 0% carries the
@@ -88,6 +106,11 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
             { duration: 2.3, ease: [0.42, 0, 0.3, 1], at: 0.5 },
           ],
           ["[data-intro-tagline]", { opacity: [0, 1], y: [10, 0] }, { duration: 0.9, ease: EASE_LUXE, at: 1.1 }],
+          ...INTRO_PETALS.map((p, i): AnimationSequence[number] => [
+            `[data-intro-petal="${i}"]`,
+            { opacity: [0, 0.9, 0.9, 0], x: [0, p.dx], y: [0, p.dy], rotate: [0, p.rot] },
+            { duration: 2.6, ease: "linear", at: p.at },
+          ]),
         ];
 
     const controls = animate(sequence);
@@ -121,7 +144,30 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
       aria-modal="true"
       aria-label={siteConfig.name}
     >
-      <div data-intro-content className="flex flex-col items-center px-6">
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        {INTRO_PETALS.map((p, i) => (
+          <svg
+            key={i}
+            data-intro-petal={i}
+            viewBox="-10 -12 20 24"
+            className="absolute"
+            style={{ left: `${p.left}%`, top: `${p.top}%`, width: p.size, height: p.size * 1.2, opacity: 0 }}
+          >
+            <defs>
+              <linearGradient id={`intro-petal-${i}`} x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stopColor="#c4456c" />
+                <stop offset="0.5" stopColor="#ee9ab0" />
+                <stop offset="1" stopColor="#fbd6df" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 11 C -7 5, -7 -7, -2.5 -11 Q -1 -10.5 0 -8.6 Q 1 -10.5 2.5 -11 C 7 -7, 7 5, 0 11 Z"
+              fill={`url(#intro-petal-${i})`}
+            />
+          </svg>
+        ))}
+      </div>
+      <div data-intro-content className="relative flex flex-col items-center px-6">
         <h2
           data-intro-word
           className="font-wordmark text-[clamp(2.5rem,11.5vw,8.75rem)] leading-none font-normal uppercase select-none"

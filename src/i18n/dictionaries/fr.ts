@@ -11,6 +11,7 @@ const fr: Dictionary = {
     tagline: "Née de l’ambition",
   },
   header: {
+    gallery: "Galerie",
     home: "ELYSIUM — accueil",
     collections: "Collections",
     maison: "La Maison",
@@ -33,6 +34,24 @@ const fr: Dictionary = {
     },
   },
   home: {
+    story: {
+      label: "L’histoire",
+      title: "Une maison écrite en trois chapitres",
+      chapters: [
+        {
+          title: "Ambition",
+          text: "ELYSIUM est né d’un refus d’attendre la permission. Chaque pièce est coupée pour celles et ceux qui décident d’abord et expliquent ensuite.",
+        },
+        {
+          title: "Savoir-faire",
+          text: "Une taille sculptée, une épaule précise, un zip métallique double curseur : une construction qui se voit et se ressent, sans jamais crier.",
+        },
+        {
+          title: "Sakura",
+          text: "La fleur de cerisier ne dure que quelques jours. Nous la brodons pour qu’elle reste — notre signature discrète sur chaque vêtement.",
+        },
+      ],
+    },
     hero: {
       issue: "N°01",
       season: "Automne — Hiver 2026",
@@ -144,6 +163,19 @@ const fr: Dictionary = {
     body: "La page que vous cherchez a peut-être été déplacée, ou n’a jamais fait partie de la collection.",
   },
   products: {
+    colour: "Couleur",
+    colours: {
+      black: "Noir",
+      white: "Blanc",
+    },
+    save: "Ajouter à la liste d’envies",
+    saved: "Dans la liste d’envies",
+    quickView: "Aperçu rapide",
+    viewPiece: "Voir la pièce",
+    deliveryTitle: "Livraison et retours",
+    deliveryText:
+      "La livraison internationale et les retours ouvriront avec la boutique. Vos pièces enregistrées vous attendront.",
+    related: "Également à la maison",
     label: "Les premières pièces",
     title: "Deux pièces, une signature",
     intro:
@@ -163,7 +195,7 @@ const fr: Dictionary = {
           { label: "Extérieur", value: "Noir" },
           { label: "Doublure", value: "Rose sakura" },
           { label: "Broderie", value: "Sakura, rose" },
-          { label: "Col", value: "Col montant" },
+          { label: "Col", value: "Col montant, se porte aussi rabattu" },
           { label: "Fermeture", value: "Zip métallique double curseur" },
         ],
       },
@@ -183,6 +215,15 @@ const fr: Dictionary = {
     },
   },
   viewer: {
+    studio: "Rendu studio",
+    expand: "Ouvrir la galerie",
+    close: "Fermer",
+    previous: "Image précédente",
+    next: "Image suivante",
+    counter: "{current} / {total}",
+    loading: "Chargement de l’image…",
+    maxDetail: "Pleine résolution de cette image",
+    gallery: "Galerie",
     photos: "Photos",
     turntable: "360°",
     model: "3D",
@@ -198,12 +239,14 @@ const fr: Dictionary = {
     details: "Détails",
     forthcoming: "Bientôt",
     views: {
+      collar: "Autre col",
+      zipper: "Zip",
       front: "Face",
       back: "Dos",
       left: "Côté gauche",
       right: "Côté droit",
       embroidery: "Broderie",
-      lining: "Zip et doublure",
+      lining: "Doublure",
       fabric: "Matière",
     },
     hotspots: {
@@ -217,6 +260,25 @@ const fr: Dictionary = {
     rotateHint: "Glissez pour tourner",
     zipperLabel: "Ouvrir le zip",
     zipperHint: "Faites glisser le curseur vers le bas pour ouvrir, vers le haut pour fermer",
+  },
+  gallery: {
+    eyebrow: "Galerie",
+    title: "Studio et campagne",
+    intro:
+      "Les pièces telles qu’elles sont, image par image. La campagne photo est en préparation ; chaque image s’ouvre en plein écran.",
+    studio: "Studio",
+    details: "Détails",
+    campaign: "Campagne",
+    forthcoming: "Campagne photo en préparation",
+  },
+  wishlist: {
+    title: "Pièces enregistrées",
+    empty: "Rien d’enregistré pour l’instant. Touchez le cœur d’une pièce pour la garder ici — sur cet appareil.",
+    remove: "Retirer",
+    browse: "Parcourir le catalogue",
+  },
+  ui: {
+    backToTop: "Haut de page",
   },
   install: {
     eyebrow: "L’application",

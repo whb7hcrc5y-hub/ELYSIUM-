@@ -42,6 +42,11 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
                   {dict.header.maison}
                 </Link>
               </li>
+              <li>
+                <Link href={localizePath(locale, "/gallery")} className="type-body link-luxe">
+                  {dict.header.gallery}
+                </Link>
+              </li>
             </ul>
           </nav>
 

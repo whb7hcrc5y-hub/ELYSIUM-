@@ -5,7 +5,7 @@
  *   the app still opens without a connection.
  * - RSC/data requests and other origins pass straight through.
  */
-const VERSION = "elysium-v2";
+const VERSION = "elysium-v3";
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 
@@ -37,7 +37,11 @@ self.addEventListener("message", (event) => {
 });
 
 const isStaticAsset = (url) =>
-  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/media/");
+  url.pathname.startsWith("/_next/static/") ||
+  url.pathname.startsWith("/icons/") ||
+  url.pathname.startsWith("/media/") ||
+  url.pathname.startsWith("/images/") ||
+  url.pathname.startsWith("/brand/");
 
 async function cacheFirst(request) {
   const cache = await caches.open(STATIC_CACHE);

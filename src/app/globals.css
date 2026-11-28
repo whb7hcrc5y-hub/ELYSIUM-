@@ -56,9 +56,9 @@
   --accent-text: #7a1530;
   --gold: #a8885a;
   --nav-surface: rgb(20 16 17 / 0.86);
-  --sakura-blossom: #c43a52;
-  --sakura-blossom-deep: #7a1530;
-  --sakura-blossom-core: #f2d5a0;
+  --sakura-blossom: #f0a3b8;
+  --sakura-blossom-deep: #c0436a;
+  --sakura-blossom-core: #b8862f;
   --sakura-bark: #2b1f21;
   --sakura-bark-light: #5a4346;
   --sakura-opacity: 0.92;
@@ -88,8 +88,8 @@
   --accent-text: #dc8a9e;
   --gold: #c2a575;
   --nav-surface: rgb(16 12 13 / 0.82);
-  --sakura-blossom: #a8304a;
-  --sakura-blossom-deep: #5a0f24;
+  --sakura-blossom: #d98aa1;
+  --sakura-blossom-deep: #8e2a4a;
   --sakura-blossom-core: #d9b98a;
   --sakura-bark: #3e2c2f;
   --sakura-bark-light: #6a5053;
@@ -362,6 +362,28 @@ html[data-intro="playing"] {
   transform-origin: 100% 0%;
   animation: sakura-sway 14s var(--ease-silk) infinite;
 }
+/* A brief rustle when the pointer passes near the branch. */
+@keyframes sakura-ruffle {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(1.4deg);
+  }
+  45% {
+    transform: rotate(-1deg);
+  }
+  70% {
+    transform: rotate(0.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.sakura-ruffle {
+  transform-origin: 100% 0%;
+  animation: sakura-ruffle 1.4s var(--ease-silk);
+}
 @keyframes sakura-twig {
   0% {
     transform: rotate(-0.9deg);
@@ -375,7 +397,8 @@ html[data-intro="playing"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .sakura-sway,
-  .sakura-twig {
+  .sakura-twig,
+  .sakura-ruffle {
     animation: none;
   }
 }

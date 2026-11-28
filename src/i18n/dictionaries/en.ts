@@ -9,6 +9,7 @@ const en = {
     tagline: "Born from ambition",
   },
   header: {
+    gallery: "Gallery",
     home: "ELYSIUM — home",
     collections: "Collections",
     maison: "The Maison",
@@ -31,6 +32,24 @@ const en = {
     },
   },
   home: {
+    story: {
+      label: "The story",
+      title: "A maison written in three chapters",
+      chapters: [
+        {
+          title: "Ambition",
+          text: "ELYSIUM began as a refusal to wait for permission. Every piece is cut for people who decide first and explain later.",
+        },
+        {
+          title: "Craft",
+          text: "A sculpted waist, a precise shoulder, a two-way metal zip: construction that is seen and felt, never shouted.",
+        },
+        {
+          title: "Sakura",
+          text: "The cherry blossom lasts a few days. We embroider it so that it stays — our quiet signature on every garment.",
+        },
+      ],
+    },
     hero: {
       issue: "N°01",
       season: "Autumn — Winter 2026",
@@ -142,6 +161,19 @@ const en = {
     body: "The page you are looking for may have moved, or was never part of the collection.",
   },
   products: {
+    colour: "Colour",
+    colours: {
+      black: "Black",
+      white: "White",
+    },
+    save: "Save to wishlist",
+    saved: "Saved to wishlist",
+    quickView: "Quick view",
+    viewPiece: "View the piece",
+    deliveryTitle: "Delivery & returns",
+    deliveryText:
+      "International delivery and returns open together with the boutique. Saved pieces will be waiting for you.",
+    related: "Also from the maison",
     label: "The first pieces",
     title: "Two pieces, one signature",
     intro:
@@ -161,7 +193,7 @@ const en = {
           { label: "Exterior", value: "Black" },
           { label: "Lining", value: "Sakura pink" },
           { label: "Embroidery", value: "Sakura, pink" },
-          { label: "Collar", value: "Stand collar" },
+          { label: "Collar", value: "Stand collar, also worn folded" },
           { label: "Closure", value: "Two-way metal zip" },
         ],
       },
@@ -181,6 +213,15 @@ const en = {
     },
   },
   viewer: {
+    studio: "Studio render",
+    expand: "Open gallery",
+    close: "Close",
+    previous: "Previous image",
+    next: "Next image",
+    counter: "{current} / {total}",
+    loading: "Loading image…",
+    maxDetail: "Full resolution of this image",
+    gallery: "Gallery",
     photos: "Photos",
     turntable: "360°",
     model: "3D",
@@ -196,12 +237,14 @@ const en = {
     details: "Details",
     forthcoming: "Coming soon",
     views: {
+      collar: "Alternative collar",
+      zipper: "Zip",
       front: "Front",
       back: "Back",
       left: "Left side",
       right: "Right side",
       embroidery: "Embroidery",
-      lining: "Zip & lining",
+      lining: "Lining",
       fabric: "Fabric",
     },
     hotspots: {
@@ -215,6 +258,25 @@ const en = {
     rotateHint: "Drag to turn",
     zipperLabel: "Open the zip",
     zipperHint: "Drag the zip pull down to open it, up to close it",
+  },
+  gallery: {
+    eyebrow: "Gallery",
+    title: "Studio & campaign",
+    intro:
+      "The pieces as they are, image by image. Campaign photography is in preparation; every image here opens in full screen.",
+    studio: "Studio",
+    details: "Details",
+    campaign: "Campaign",
+    forthcoming: "Campaign photography in preparation",
+  },
+  wishlist: {
+    title: "Saved pieces",
+    empty: "Nothing saved yet. Use the heart on any piece to keep it here — on this device.",
+    remove: "Remove",
+    browse: "Browse the catalog",
+  },
+  ui: {
+    backToTop: "Back to top",
   },
   install: {
     eyebrow: "The app",

@@ -1,13 +1,15 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Maximize2, Minimize2, Minus, Plus, RotateCcw } from "lucide-react";
+import { Expand, Maximize2, Minimize2, Minus, Plus, RotateCcw } from "lucide-react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { viewIds, type Hotspot, type Product, type ViewId } from "@/content/products";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cn } from "@/lib/cn";
+import { Lightbox, type LightboxItem } from "@/components/gallery/lightbox";
+import { ResponsiveImage } from "@/components/media/responsive-image";
+import { provenanceLabel } from "@/components/product/provenance";
 import { ImageStage } from "./image-stage";
 import type { ModelStageHandle, StageHandle } from "./types";
 import { ZipperSequenceStage, ZipperTrack } from "./zipper-control";
@@ -86,9 +88,18 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
   const [zipperOnModel, setZipperOnModel] = useState(false);
   const [zipperT, setZipperT] = useState(0);
   const pendingFocus = useRef<Hotspot | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [detail, setDetail] = useState<ViewId | null>(null);
 
   const image = product.views[view];
-  const onScaleChange = useCallback((s: number) => setZoomed(s > 1.05), []);
+  const lightboxItems: LightboxItem[] = availableViews.map((id) => ({
+    image: product.views[id]!.image,
+    alt: `${name} — ${labels.views[id]}`,
+    caption: labels.views[id],
+    badge: provenanceLabel(product.views[id]!.kind, labels),
+  }));
+  const openLightbox = (id: ViewId) => setLightboxIndex(Math.max(0, availableViews.indexOf(id)));
+  const onScaleChange = (s: number) => setZoomed(s > 1.05);
 
   // Apply a hotspot after the stage for its view has mounted.
   useEffect(() => {
@@ -100,6 +111,8 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
   }, [mode, view]);
 
   const focusHotspot = (h: Hotspot) => {
+    // Detail explorer: when a dedicated detail image exists, offer it too.
+    setDetail(product.views[h.id as ViewId] ? (h.id as ViewId) : null);
     if (mode === "model" && h.position3d) {
       modelRef.current?.focus(h);
       return;
@@ -157,11 +170,15 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
           <ImageStage
             key={view}
             ref={stageRef}
-            source={{ kind: "still", src: image.src, width: image.width, height: image.height }}
+            source={{ kind: "still", image: image.image }}
             alt={`${name} — ${labels.views[view]}`}
             hotspots={product.hotspots.filter((h) => h.view === view)}
             labels={labels}
-            onScaleChange={onScaleChange}
+            priority={view === availableViews[0]}
+            onScaleChange={(s) => {
+              onScaleChange(s);
+              if (s <= 1.01) setDetail(null);
+            }}
           />
         ) : null}
 
@@ -178,11 +195,40 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
           />
         )}
 
-        {mode === "photos" && image?.kind === "concept-render" && (
+        {mode === "photos" && image && provenanceLabel(image.kind, labels) && (
           <span className="type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[0.625rem] text-white/70 backdrop-blur-md">
-            {labels.concept}
+            {provenanceLabel(image.kind, labels)}
           </span>
         )}
+
+        {/* Detail explorer: the dedicated detail image for the chosen marker */}
+        <AnimatePresence>
+          {mode === "photos" && detail && product.views[detail] && (
+            <motion.button
+              key={detail}
+              type="button"
+              onClick={() => openLightbox(detail)}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="group absolute bottom-16 left-4 flex items-center gap-3 border border-white/15 bg-black/55 p-2 pr-4 text-left backdrop-blur-md sm:bottom-4"
+              aria-label={`${labels.expand}: ${labels.views[detail]}`}
+            >
+              <span className="relative block h-20 w-16 overflow-hidden">
+                <ResponsiveImage id={product.views[detail]!.image} alt="" fill sizes="64px" />
+              </span>
+              <span className="flex flex-col gap-1">
+                <span className="type-eyebrow text-[0.5625rem] text-white/55">{labels.details}</span>
+                <span className="type-caption text-white">{labels.views[detail]}</span>
+                <span className="type-eyebrow flex items-center gap-1.5 text-[0.5625rem] text-white/70 group-hover:text-white">
+                  <Expand className="size-3" strokeWidth={1.25} aria-hidden />
+                  {labels.expand}
+                </span>
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
 
         <div className="absolute top-3 right-3 flex flex-col gap-2">
           {mode !== "zipper" && (
@@ -216,19 +262,31 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
               </button>
             </>
           )}
-          <button
-            type="button"
-            className={toolButton}
-            onClick={() => void toggleFullscreen()}
-            aria-label={fullscreen ? labels.exitFullscreen : labels.fullscreen}
-            title={fullscreen ? labels.exitFullscreen : labels.fullscreen}
-          >
-            {fullscreen ? (
-              <Minimize2 className="size-4" strokeWidth={1.25} aria-hidden />
-            ) : (
-              <Maximize2 className="size-4" strokeWidth={1.25} aria-hidden />
-            )}
-          </button>
+          {mode === "photos" && image ? (
+            <button
+              type="button"
+              className={toolButton}
+              onClick={() => openLightbox(view)}
+              aria-label={labels.expand}
+              title={labels.expand}
+            >
+              <Expand className="size-4" strokeWidth={1.25} aria-hidden />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={toolButton}
+              onClick={() => void toggleFullscreen()}
+              aria-label={fullscreen ? labels.exitFullscreen : labels.fullscreen}
+              title={fullscreen ? labels.exitFullscreen : labels.fullscreen}
+            >
+              {fullscreen ? (
+                <Minimize2 className="size-4" strokeWidth={1.25} aria-hidden />
+              ) : (
+                <Maximize2 className="size-4" strokeWidth={1.25} aria-hidden />
+              )}
+            </button>
+          )}
         </div>
 
         <AnimatePresence>
@@ -330,7 +388,7 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
                     )}
                   >
                     {img ? (
-                      <Image src={img.src} alt="" fill unoptimized sizes="80px" className="object-cover" />
+                      <ResponsiveImage id={img.image} alt="" fill sizes="80px" />
                     ) : (
                       <span className="absolute inset-0 flex items-center justify-center px-1 text-center text-[0.5625rem] leading-tight tracking-[0.12em] text-subtle-foreground uppercase">
                         {labels.forthcoming}
@@ -344,6 +402,7 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
           })}
         </ul>
       </div>
+      <Lightbox items={lightboxItems} index={lightboxIndex} onClose={() => setLightboxIndex(null)} labels={labels} />
     </div>
   );
 }

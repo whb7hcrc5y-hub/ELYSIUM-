@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { intensityForPath } from "./intensity";
 import { PetalCanvas } from "./petal-canvas";
-import { SakuraBranch } from "./sakura-branch";
+import { LivingBranch } from "./living-branch";
 
 /**
  * Decorative signature layer for base-tone (ivory / graphite theme) areas.
@@ -24,12 +24,12 @@ export function SakuraLayer() {
             className={cn(
               "absolute top-0 right-0 transition-[opacity,transform] duration-1000 ease-[var(--ease-luxe)]",
               intensity === "calm" &&
-                "w-[min(40vw,20rem)] translate-x-[28%] opacity-60 md:w-[min(34vw,30rem)] md:translate-x-[12%]",
+                "w-[min(36vw,16rem)] translate-x-[30%] -translate-y-[12%] opacity-60 md:w-[min(22vw,20rem)] md:translate-x-[22%] md:-translate-y-[14%]",
               intensity === "subtle" &&
-                "w-[min(32vw,15rem)] translate-x-[34%] opacity-35 md:w-[min(24vw,22rem)] md:translate-x-[16%]",
+                "w-[min(30vw,13rem)] translate-x-[34%] -translate-y-[14%] opacity-35 md:w-[min(18vw,16rem)] md:translate-x-[26%] md:-translate-y-[16%]",
             )}
           >
-            <SakuraBranch />
+            <LivingBranch />
           </div>
         </div>
       )}
