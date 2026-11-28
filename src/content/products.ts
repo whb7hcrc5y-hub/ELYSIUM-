@@ -1,4 +1,4 @@
-import type { CurrencyCode } from "@/lib/currency/config";
+import type { Money } from "@/lib/currency/money";
 import type { ImageId } from "./images.generated";
 
 /**
@@ -85,13 +85,16 @@ export interface Product {
   model: ProductModel | null;
   zipper: ZipperSequence | null;
   hotspots: Hotspot[];
-  /** Price lists in minor units per currency; absent = not yet announced. */
-  prices: Partial<Record<CurrencyCode, number>>;
+  /** Approved retail price in the base currency (BYN); null = not announced. */
+  price: Money | null;
   /** Background of the product images, so frames blend seamlessly. */
   backdrop: string;
   /** Swatch colours for UI accents. */
   swatch: { exterior: string; lining: string; embroidery: string };
 }
+
+/** Approved retail price, both colourways: 297,40 BYN. */
+const RETAIL_PRICE: Money = { amountMinor: 29740, currency: "BYN" };
 
 export const products: Record<ProductSlug, Product> = {
   "elysium-black": {
@@ -113,7 +116,7 @@ export const products: Record<ProductSlug, Product> = {
       { id: "zipper", view: "front", x: 0.5, y: 0.1, zoom: 2.6 },
       { id: "lining", view: "collar", x: 0.51, y: 0.15, zoom: 2.6 },
     ],
-    prices: {},
+    price: RETAIL_PRICE,
     backdrop: "#ffffff",
     swatch: { exterior: "#0d0b0c", lining: "#c48e9c", embroidery: "#ec8fac" },
   },
@@ -130,9 +133,9 @@ export const products: Record<ProductSlug, Product> = {
       { id: "lining", view: "front", x: 0.495, y: 0.1, zoom: 2.2 },
       { id: "zipper", view: "front", x: 0.495, y: 0.45, zoom: 2.2 },
     ],
-    prices: {},
+    price: RETAIL_PRICE,
     backdrop: "#2a2a2a",
-    swatch: { exterior: "#f3f1ee", lining: "#6e1228", embroidery: "#b3142f" },
+    swatch: { exterior: "#f3f1ee", lining: "#d41f30", embroidery: "#c8202f" },
   },
 };
 

@@ -1,22 +1,25 @@
 /**
- * Currency registry. Prices will be stored per currency in integer minor units
- * (price lists), not converted on the fly — the standard approach for luxury
- * retail where each market has curated, rounded prices.
+ * Currency registry. BYN is the base currency: approved retail prices are
+ * stored in BYN (integer minor units) and shown in EUR / USD by converting at
+ * the current official rate (see ./rates.ts). Without a rate, BYN is shown.
  *
- * To add a currency: append it to `currencies` and (optionally) map countries
- * to it in `countryCurrency`.
+ * To add a currency: append it here, map countries to it in
+ * `countryCurrency`, and make sure the rate sources in ./rates.ts provide it.
  */
 export const currencies = {
+  BYN: { code: "BYN", minorUnits: 2, label: "Belarusian Ruble" },
   EUR: { code: "EUR", minorUnits: 2, label: "Euro" },
   USD: { code: "USD", minorUnits: 2, label: "US Dollar" },
-  BYN: { code: "BYN", minorUnits: 2, label: "Belarusian Ruble" },
 } as const;
+
+/** Currency in which prices are approved and stored. */
+export const baseCurrency = "BYN" as const;
 
 export type CurrencyCode = keyof typeof currencies;
 
 export const currencyCodes = Object.keys(currencies) as CurrencyCode[];
 
-export const defaultCurrency: CurrencyCode = "EUR";
+export const defaultCurrency: CurrencyCode = "BYN";
 
 export function isCurrency(value: string | undefined | null): value is CurrencyCode {
   return !!value && Object.hasOwn(currencies, value);

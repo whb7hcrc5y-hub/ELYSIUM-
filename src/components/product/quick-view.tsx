@@ -151,7 +151,7 @@ export function QuickView({ product, copy, labels, viewer, href, className }: Qu
                     </div>
                     <h2 className="type-display-m mt-3">{copy.name}</h2>
                     <div className="mt-4 flex items-center gap-3">
-                      <PriceTag prices={product.prices} tbaLabel={labels.priceTba} className="type-body" />
+                      <PriceTag price={product.price} tbaLabel={labels.priceTba} className="type-body" />
                       <span aria-hidden className="h-px w-6 bg-border-strong" />
                       <span className="type-eyebrow text-[0.625rem] text-muted-foreground">{labels.availability}</span>
                     </div>
@@ -160,7 +160,7 @@ export function QuickView({ product, copy, labels, viewer, href, className }: Qu
                       <WishlistButton slug={product.slug} labels={labels} variant="full" />
                       <Link
                         href={href}
-                        className="type-eyebrow inline-flex items-center justify-center gap-3 bg-foreground px-6 py-4 text-background transition-colors duration-500 hover:bg-accent hover:text-white"
+                        className="type-eyebrow press inline-flex items-center justify-center gap-3 bg-foreground px-6 py-4 text-background transition-colors duration-500 hover:bg-accent hover:text-white"
                       >
                         {labels.viewPiece}
                         <ArrowUpRight className="size-3.5" strokeWidth={1.25} aria-hidden />

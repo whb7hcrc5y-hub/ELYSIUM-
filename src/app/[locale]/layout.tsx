@@ -10,12 +10,14 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { InstallHint } from "@/components/app/install-hint";
 import { ServiceWorkerRegistrar } from "@/components/app/service-worker";
+import { Soundscape } from "@/components/app/soundscape";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { LuxeCursor } from "@/components/ui/luxe-cursor";
 import { siteConfig } from "@/config/site";
 import { localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { introInitScript } from "@/lib/intro/policy";
+import { quietInitScript } from "@/lib/modes/modes";
 import { themeInitScript } from "@/lib/theme/theme";
 
 export function generateStaticParams() {
@@ -72,7 +74,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript + introInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + quietInitScript + introInitScript }} />
       </head>
       <body className="min-h-dvh">
         <AppProviders locale={locale}>
@@ -85,7 +87,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           <IntroSplash skipLabel={dict.intro.skip} tagline={dict.intro.tagline} />
           <SakuraLayer />
           <div className="relative z-10 flex min-h-dvh flex-col">
-            <SiteHeader labels={dict.header} />
+            <SiteHeader labels={dict.header} modes={dict.modes} bag={dict.bag} />
             <main id="main" className="flex-1">
               {/* Route changes crossfade (View Transitions API, no-op where unsupported). */}
               <ViewTransition default="page">{children}</ViewTransition>
@@ -94,7 +96,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           </div>
           <BottomNav label={dict.nav.label} items={dict.nav.items} />
           <BackToTop label={dict.ui.backToTop} />
-          <LuxeCursor />
+          <LuxeCursor labels={dict.cursor} />
+          <Soundscape />
           <InstallHint t={dict.install} />
           <ServiceWorkerRegistrar />
         </AppProviders>

@@ -102,6 +102,9 @@ export function ImageStage({
   const [deep, setDeep] = useState(false);
   const [deepReady, setDeepReady] = useState(false);
   const [atMax, setAtMax] = useState(false);
+  const [highlight, setHighlight] = useState<Hotspot["id"] | null>(null);
+  const highlightTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(highlightTimer.current), []);
   useMotionValueEvent(scale, "change", (s) => {
     if (s > 1.15) setDeep(true);
     setAtMax(maxScale > 1.02 && s >= maxScale - 0.02);
@@ -125,14 +128,21 @@ export function ImageStage({
   useImperativeHandle(
     ref,
     () => ({
-      focus: (h) => focus(h.x, h.y, h.zoom),
+      focus: (h) => {
+        // Always answer visibly: zoom where the resolution allows it, and
+        // highlight the marker with its name in every case.
+        if (maxScale > 1.05) focus(h.x, h.y, Math.min(h.zoom, maxScale));
+        setHighlight(h.id);
+        window.clearTimeout(highlightTimer.current);
+        highlightTimer.current = window.setTimeout(() => setHighlight(null), 3200);
+      },
       reset: () => {
         reset();
         if (seq) animate(frame, Math.round(frame.get() / seq.framesPerRow) * seq.framesPerRow, { duration: 0.8 });
       },
       zoomBy,
     }),
-    [focus, frame, reset, seq, zoomBy],
+    [focus, frame, maxScale, reset, seq, zoomBy],
   );
 
   const inverse = useTransform(scale, (s) => 1 / s);
@@ -151,6 +161,7 @@ export function ImageStage({
         bind.onKeyDown(event);
       }}
       tabIndex={0}
+      data-cursor={seq ? "drag" : "zoom"}
       role="application"
       aria-roledescription={labels.label}
       aria-label={`${alt}. ${seq ? labels.rotateHint : labels.hint}`}
@@ -210,12 +221,22 @@ export function ImageStage({
               aria-label={labels.hotspots[h.id]}
               title={labels.hotspots[h.id]}
               onPointerDown={(event) => event.stopPropagation()}
-              onClick={() => focus(h.x, h.y, h.zoom)}
+              onClick={() => {
+                if (maxScale > 1.05) focus(h.x, h.y, Math.min(h.zoom, maxScale));
+                setHighlight(h.id);
+              }}
               className="group absolute -mt-3.5 -ml-3.5 flex size-7 items-center justify-center"
               style={{ left: `${h.x * 100}%`, top: `${h.y * 100}%`, scale: inverse }}
             >
               <span className="absolute inset-0 animate-ping rounded-full bg-white/30 [animation-duration:2.4s] motion-reduce:animate-none" />
-              <span className="relative size-2.5 rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.45),0_0_0_5px_rgb(255_255_255/0.22),0_2px_10px_rgb(0_0_0/0.5)] transition-transform duration-500 group-hover:scale-125" />
+              <span
+                className={`relative size-2.5 rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.45),0_0_0_5px_rgb(255_255_255/0.22),0_2px_10px_rgb(0_0_0/0.5)] transition-transform duration-500 group-hover:scale-125 ${highlight === h.id ? "scale-150" : ""}`}
+              />
+              {highlight === h.id && (
+                <span className="type-eyebrow absolute top-1/2 left-full ml-3 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1.5 text-[0.5625rem] whitespace-nowrap text-white backdrop-blur-md">
+                  {labels.hotspots[h.id]}
+                </span>
+              )}
             </motion.button>
           ))}
       </motion.div>

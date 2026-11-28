@@ -11,6 +11,7 @@ const fr: Dictionary = {
     tagline: "Née de l’ambition",
   },
   header: {
+    journal: "Journal",
     gallery: "Galerie",
     home: "ELYSIUM — accueil",
     collections: "Collections",
@@ -163,10 +164,57 @@ const fr: Dictionary = {
     body: "La page que vous cherchez a peut-être été déplacée, ou n’a jamais fait partie de la collection.",
   },
   products: {
+    construction: {
+      title: "Construction",
+      show: "Voir sur la pièce",
+      items: {
+        collar: {
+          title: "Un col, deux façons",
+          text: "Une seule construction de col, portée relevée comme un col montant ou rabattue pour révéler la doublure.",
+        },
+        embroidery: {
+          title: "Broderie sakura",
+          text: "La branche signature naît à l’épaule gauche et descend le long de la manche.",
+        },
+        lining: {
+          title: "Doublure contrastée",
+          text: "Rose sakura dans ELYSIUM Black, écarlate dans White / Scarlet — visible col rabattu.",
+        },
+        zip: {
+          title: "Zip métallique",
+          text: "Un zip métallique pleine longueur ferme le devant, de l’ourlet au col.",
+        },
+        waist: {
+          title: "Taille sculptée",
+          text: "Une silhouette ajustée, resserrée à la taille et libérée sur les hanches.",
+        },
+      },
+    },
+    productCard: {
+      title: "Fiche produit",
+      copy: "Copier le lien",
+      copied: "Lien copié",
+      share: "Partager",
+      collar: "Col",
+      base: "Prix de base",
+    },
+    priceNote: {
+      sourceOfficial: "BNRB",
+      sourceMarket: "de marché",
+      converted: "Approximatif — converti depuis {base} au taux {source} du {date}.",
+      unavailable: "Taux de change indisponible — prix affiché en BYN.",
+    },
+    collar: {
+      title: "Un col, deux façons",
+      raised: "Relevé",
+      folded: "Rabattu",
+      text: "Une seule construction de col : porté relevé comme un col montant, ou rabattu pour révéler la doublure.",
+      illustration: "Illustration — photographie à venir",
+    },
     colour: "Couleur",
     colours: {
       black: "Noir",
-      white: "Blanc",
+      white: "Blanc / écarlate",
     },
     save: "Ajouter à la liste d’envies",
     saved: "Dans la liste d’envies",
@@ -188,27 +236,27 @@ const fr: Dictionary = {
     items: {
       "elysium-black": {
         name: "ELYSIUM Black",
-        line: "Cardigan zippé ajusté",
+        line: "Veste zippée ajustée",
         description:
-          "Un cardigan zippé ajusté pour femme, en noir. La broderie sakura signature descend de l’épaule le long de la manche ; à l’intérieur, une douce doublure rose sakura.",
+          "Une veste zippée ajustée pour femme, en noir, à la taille sculptée. La broderie sakura signature descend de l’épaule gauche le long de la manche. Un seul col, deux façons de le porter : relevé, ou rabattu pour révéler la doublure rose sakura.",
         details: [
-          { label: "Extérieur", value: "Noir" },
+          { label: "Couleur", value: "Noir" },
           { label: "Doublure", value: "Rose sakura" },
           { label: "Broderie", value: "Sakura, rose" },
-          { label: "Col", value: "Col montant, se porte aussi rabattu" },
+          { label: "Col", value: "Un seul col, relevé ou rabattu" },
           { label: "Fermeture", value: "Zip métallique double curseur" },
         ],
       },
       "elysium-white": {
-        name: "ELYSIUM White",
-        line: "Cardigan zippé ajusté",
+        name: "ELYSIUM White / Scarlet",
+        line: "Veste zippée ajustée",
         description:
-          "Un cardigan zippé ajusté pour femme, en blanc, aux manches côtelées. Une broderie sakura rouge profond court de l’épaule au poignet ; à l’intérieur, une doublure bordeaux.",
+          "La même silhouette ajustée en blanc, avec une broderie sakura écarlate de l’épaule le long de la manche et une doublure écarlate. Un seul col, deux façons de le porter : relevé, ou rabattu pour révéler la doublure.",
         details: [
-          { label: "Extérieur", value: "Blanc, manches côtelées" },
-          { label: "Doublure", value: "Bordeaux" },
-          { label: "Broderie", value: "Sakura, rouge" },
-          { label: "Matière", value: "Viscose–nylon, maille dense" },
+          { label: "Couleur", value: "Blanc / écarlate" },
+          { label: "Doublure", value: "Écarlate" },
+          { label: "Broderie", value: "Sakura, écarlate" },
+          { label: "Col", value: "Un seul col, relevé ou rabattu" },
           { label: "Fermeture", value: "Zip métallique" },
         ],
       },
@@ -239,7 +287,7 @@ const fr: Dictionary = {
     details: "Détails",
     forthcoming: "Bientôt",
     views: {
-      collar: "Autre col",
+      collar: "Col rabattu",
       zipper: "Zip",
       front: "Face",
       back: "Dos",
@@ -279,6 +327,76 @@ const fr: Dictionary = {
   },
   ui: {
     backToTop: "Haut de page",
+  },
+  bag: {
+    title: "Panier",
+    add: "Ajouter au panier",
+    added: "Dans votre panier — voir",
+    empty: "Votre panier est vide.",
+    quantity: "Quantité",
+    increase: "Ajouter un",
+    decrease: "Retirer un",
+    remove: "Retirer",
+    subtotal: "Sous-total",
+    note: "Les commandes ouvriront bientôt. Votre panier est conservé sur cet appareil — rien n’est réservé ni débité.",
+    open: "Panier",
+    count: "{n} dans le panier",
+  },
+  client: {
+    title: "Private Client",
+    preferences: "Préférences enregistrées",
+    preferencesText: "Langue, devise, apparence et mode d’affichage sont mémorisés sur cet appareil.",
+    orders: "Commandes",
+    ordersEmpty: "Vos commandes et leur suivi apparaîtront ici à l’ouverture des commandes.",
+    saved: "Pièces enregistrées",
+  },
+  journal: {
+    eyebrow: "Journal",
+    title: "Le Journal ELYSIUM",
+    intro: "La maison en ses propres mots : philosophie, histoires de collection, inspiration et, bientôt, campagnes.",
+    read: "Lire l’histoire",
+    minutes: "{n} min de lecture",
+    back: "Toutes les histoires",
+    campaignSoon: "Les histoires de campagne apparaîtront ici avec la première campagne.",
+    categories: {
+      philosophy: "Philosophie",
+      collection: "Collection",
+      inspiration: "Inspiration",
+      campaign: "Campagnes",
+    },
+    timelineTitle: "Chronologie des collections",
+    timeline: [
+      {
+        when: "2026",
+        title: "Fondation de la maison",
+        text: "ELYSIUM commence — non pas dans une salle de conseil, mais avec une ambition.",
+      },
+      {
+        when: "Automne — Hiver 2026",
+        title: "Chapitre I — Ambition",
+        text: "Une silhouette ajustée, deux signatures : Black et White / Scarlet.",
+      },
+      {
+        when: "Ensuite",
+        title: "Chapitre II",
+        text: "En préparation.",
+      },
+    ],
+  },
+  modes: {
+    quiet: "Quiet Luxury",
+    quietOn: "Mode Quiet Luxury activé",
+    quietOff: "Mode Quiet Luxury désactivé",
+    quietHint: "Un affichage apaisé : ni pétales, ni mouvement d’ambiance, ni effets de curseur.",
+    sound: "Ambiance sonore",
+    soundOn: "Ambiance sonore activée",
+    soundOff: "Ambiance sonore désactivée",
+    soundHint: "Un son d’ambiance doux, désactivé par défaut.",
+  },
+  cursor: {
+    view: "Voir",
+    zoom: "Zoomer",
+    drag: "Glisser",
   },
   install: {
     eyebrow: "L’application",

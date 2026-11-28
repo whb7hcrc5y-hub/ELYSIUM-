@@ -39,6 +39,7 @@ export function GalleryGrid({ sections, labels }: { sections: GallerySection[]; 
                       type="button"
                       onClick={() => setOpen(start + i)}
                       className="group relative block w-full cursor-zoom-in text-left"
+                      data-cursor="view"
                       aria-label={`${labels.expand}: ${item.caption ?? item.alt}`}
                     >
                       <span

@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useQuiet } from "@/components/providers/modes-store";
 import { petalBudget, type SakuraIntensity } from "./intensity";
 
 /*
@@ -196,10 +197,11 @@ interface PetalCanvasProps {
 export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
+  const quiet = useQuiet();
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || reduceMotion) return;
+    if (!canvas || reduceMotion || quiet) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -395,7 +397,7 @@ export function PetalCanvas({ intensity, contained = false }: PetalCanvasProps) 
       viewObserver?.disconnect();
       ctx.clearRect(0, 0, width, height);
     };
-  }, [contained, intensity, reduceMotion]);
+  }, [contained, intensity, quiet, reduceMotion]);
 
   return (
     <canvas

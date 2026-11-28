@@ -9,6 +9,7 @@ const en = {
     tagline: "Born from ambition",
   },
   header: {
+    journal: "Journal",
     gallery: "Gallery",
     home: "ELYSIUM — home",
     collections: "Collections",
@@ -161,10 +162,57 @@ const en = {
     body: "The page you are looking for may have moved, or was never part of the collection.",
   },
   products: {
+    construction: {
+      title: "Construction",
+      show: "Show on the garment",
+      items: {
+        collar: {
+          title: "One collar, two ways",
+          text: "A single collar construction, worn raised as a stand collar or folded down to reveal the lining.",
+        },
+        embroidery: {
+          title: "Sakura embroidery",
+          text: "The signature branch starts at the left shoulder and falls down the outer sleeve.",
+        },
+        lining: {
+          title: "Contrast lining",
+          text: "Sakura pink inside ELYSIUM Black, scarlet inside White / Scarlet — visible when the collar is folded.",
+        },
+        zip: {
+          title: "Metal zip",
+          text: "A full-length metal zip closes the front from hem to collar.",
+        },
+        waist: {
+          title: "Sculpted waist",
+          text: "A fitted silhouette drawn in at the waist and released over the hips.",
+        },
+      },
+    },
+    productCard: {
+      title: "Product card",
+      copy: "Copy link",
+      copied: "Link copied",
+      share: "Share",
+      collar: "Collar",
+      base: "Base price",
+    },
+    priceNote: {
+      sourceOfficial: "NBRB",
+      sourceMarket: "market",
+      converted: "Approximate — converted from {base} at the {source} rate of {date}.",
+      unavailable: "Exchange rate unavailable — price shown in BYN.",
+    },
+    collar: {
+      title: "One collar, two ways",
+      raised: "Raised",
+      folded: "Folded",
+      text: "A single collar construction: worn up as a stand collar, or folded down to reveal the lining.",
+      illustration: "Illustration — photograph to follow",
+    },
     colour: "Colour",
     colours: {
       black: "Black",
-      white: "White",
+      white: "White / Scarlet",
     },
     save: "Save to wishlist",
     saved: "Saved to wishlist",
@@ -186,27 +234,27 @@ const en = {
     items: {
       "elysium-black": {
         name: "ELYSIUM Black",
-        line: "Fitted zip cardigan",
+        line: "Fitted zip jacket",
         description:
-          "A fitted women’s zip cardigan in black. The signature sakura embroidery climbs from the shoulder down the sleeve; inside, a soft sakura-pink lining.",
+          "A fitted women’s zip jacket in black with a sculpted waist. The signature sakura embroidery climbs from the left shoulder down the sleeve. One collar, worn two ways: raised, or folded to reveal the sakura-pink lining.",
         details: [
-          { label: "Exterior", value: "Black" },
+          { label: "Colour", value: "Black" },
           { label: "Lining", value: "Sakura pink" },
           { label: "Embroidery", value: "Sakura, pink" },
-          { label: "Collar", value: "Stand collar, also worn folded" },
+          { label: "Collar", value: "One collar, worn raised or folded" },
           { label: "Closure", value: "Two-way metal zip" },
         ],
       },
       "elysium-white": {
-        name: "ELYSIUM White",
-        line: "Fitted zip cardigan",
+        name: "ELYSIUM White / Scarlet",
+        line: "Fitted zip jacket",
         description:
-          "A fitted women’s zip cardigan in white with ribbed sleeves. Rich red sakura embroidery runs from shoulder to cuff; inside, a deep bordeaux lining.",
+          "The same fitted silhouette in white, with scarlet sakura embroidery from the shoulder down the sleeve and a scarlet lining. One collar, worn two ways: raised, or folded to reveal the lining.",
         details: [
-          { label: "Exterior", value: "White, ribbed sleeves" },
-          { label: "Lining", value: "Bordeaux" },
-          { label: "Embroidery", value: "Sakura, red" },
-          { label: "Material", value: "Viscose–nylon, dense knit" },
+          { label: "Colour", value: "White / Scarlet" },
+          { label: "Lining", value: "Scarlet" },
+          { label: "Embroidery", value: "Sakura, scarlet" },
+          { label: "Collar", value: "One collar, worn raised or folded" },
           { label: "Closure", value: "Metal zip" },
         ],
       },
@@ -237,7 +285,7 @@ const en = {
     details: "Details",
     forthcoming: "Coming soon",
     views: {
-      collar: "Alternative collar",
+      collar: "Collar folded",
       zipper: "Zip",
       front: "Front",
       back: "Back",
@@ -277,6 +325,76 @@ const en = {
   },
   ui: {
     backToTop: "Back to top",
+  },
+  bag: {
+    title: "Shopping bag",
+    add: "Add to bag",
+    added: "In your bag — view",
+    empty: "Your bag is empty.",
+    quantity: "Quantity",
+    increase: "Add one",
+    decrease: "Remove one",
+    remove: "Remove",
+    subtotal: "Subtotal",
+    note: "Ordering opens soon. Your bag is kept on this device — nothing is reserved, priced for checkout or charged.",
+    open: "Bag",
+    count: "{n} in bag",
+  },
+  client: {
+    title: "Private Client",
+    preferences: "Saved preferences",
+    preferencesText: "Language, currency, appearance and viewing mode are remembered on this device.",
+    orders: "Orders",
+    ordersEmpty: "Your orders and their tracking will appear here once ordering opens.",
+    saved: "Saved pieces",
+  },
+  journal: {
+    eyebrow: "Journal",
+    title: "The ELYSIUM Journal",
+    intro: "The maison in its own words: philosophy, collection stories, inspiration and, soon, campaigns.",
+    read: "Read the story",
+    minutes: "{n} min read",
+    back: "All stories",
+    campaignSoon: "Campaign stories will appear here with the first campaign.",
+    categories: {
+      philosophy: "Philosophy",
+      collection: "Collection",
+      inspiration: "Inspiration",
+      campaign: "Campaigns",
+    },
+    timelineTitle: "Collection timeline",
+    timeline: [
+      {
+        when: "2026",
+        title: "The maison is founded",
+        text: "ELYSIUM begins — not in a boardroom, but with an ambition.",
+      },
+      {
+        when: "Autumn — Winter 2026",
+        title: "Chapter I — Ambition",
+        text: "One fitted silhouette, two signatures: Black and White / Scarlet.",
+      },
+      {
+        when: "Next",
+        title: "Chapter II",
+        text: "In preparation.",
+      },
+    ],
+  },
+  modes: {
+    quiet: "Quiet Luxury",
+    quietOn: "Quiet Luxury mode on",
+    quietOff: "Quiet Luxury mode off",
+    quietHint: "A calmer view: no petals, no ambient motion, no cursor effects.",
+    sound: "Soundscape",
+    soundOn: "Soundscape on",
+    soundOff: "Soundscape off",
+    soundHint: "A soft ambient sound, off by default.",
+  },
+  cursor: {
+    view: "View",
+    zoom: "Zoom",
+    drag: "Drag",
   },
   install: {
     eyebrow: "The app",

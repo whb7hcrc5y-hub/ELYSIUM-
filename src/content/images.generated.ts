@@ -200,7 +200,7 @@ export const images = {
         src: "/images/products/elysium-white/optimized/front-452.webp",
       },
     ],
-    blur: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQAgCdASoQABAAA4BaJZQAD5UPS1mtqkKSVQAA/t4uL3c25lrtnTJeG5zyqpWUXp2pDqJgMHynvD1HXxC/VrTq+aTf9lrAnFGjsTzH2bxs04hqrEvL0Ux3n4+HNDJfgZPVba2l+ZJT112wceOo3gpsxCTY7vjMoHieUkgnAAA=",
+    blur: "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQAgCdASoQABAAA4BaJYwAD5UPPLg0xp6I3IAA/t4uL3c25lrtmviKUuel19TZ4rQH8cTpAJa/0+W3K1hA17fmZnzbMDM1Cl7s7Y2zoQfM8YaIh2P5eimO8/Hw5mFyymT1W2tpfmSU9ddez3J2zIWavyKGM9viFBP5jrQwGrJwAAAA",
   },
 } as const satisfies Record<string, ManifestImage>;
 

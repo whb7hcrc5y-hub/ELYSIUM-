@@ -30,7 +30,7 @@ export function WishlistButton({
         "group/heart inline-flex items-center justify-center gap-3 transition-colors duration-500",
         variant === "icon"
           ? "size-10 rounded-full bg-white/80 text-[#120d0e] backdrop-blur-md hover:bg-white"
-          : "type-eyebrow w-full border border-border-strong px-6 py-4 hover:border-foreground",
+          : "type-eyebrow press w-full border border-border-strong px-6 py-4 hover:border-foreground",
         className,
       )}
     >

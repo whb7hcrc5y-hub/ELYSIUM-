@@ -9,6 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries/en";
 import { cn } from "@/lib/cn";
 import { Lightbox, type LightboxItem } from "@/components/gallery/lightbox";
 import { ResponsiveImage } from "@/components/media/responsive-image";
+import { INSPECT_EVENT, type InspectDetail } from "@/components/product/construction";
 import { provenanceLabel } from "@/components/product/provenance";
 import { ImageStage } from "./image-stage";
 import type { ModelStageHandle, StageHandle } from "./types";
@@ -126,6 +127,29 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
     stageRef.current?.focus(h);
   };
 
+  // Construction notes elsewhere on the page can ask the viewer to show a detail.
+  const inspectRef = useRef<(detail: InspectDetail) => void>(() => {});
+  useEffect(() => {
+    inspectRef.current = (detail) => {
+      rootRef.current?.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
+      const hotspot = detail.hotspot && product.hotspots.find((h) => h.id === detail.hotspot);
+      if (hotspot) focusHotspot(hotspot);
+      else if (detail.view && product.views[detail.view]) {
+        setDetail(null);
+        setMode("photos");
+        setView(detail.view);
+      }
+    };
+  });
+  useEffect(() => {
+    const onInspect = (event: Event) => inspectRef.current((event as CustomEvent<InspectDetail>).detail);
+    window.addEventListener(INSPECT_EVENT, onInspect);
+    return () => window.removeEventListener(INSPECT_EVENT, onInspect);
+  }, []);
+
   const active = mode === "model" ? modelRef : stageRef;
   const toolButton =
     "inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white/85 backdrop-blur-md transition-colors duration-500 hover:border-white/50 hover:text-white";
@@ -143,9 +167,11 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
     >
       <div
         className={cn(
-          "relative overflow-hidden bg-[radial-gradient(120%_90%_at_50%_30%,#2b2224_0%,#151112_55%,#0d0a0b_100%)]",
+          "relative overflow-hidden",
+          mode !== "photos" && "bg-[radial-gradient(120%_90%_at_50%_30%,#2b2224_0%,#151112_55%,#0d0a0b_100%)]",
           fullscreen ? "flex-1" : "h-[min(64svh,44rem)] lg:h-[min(66vh,52rem)]",
         )}
+        style={mode === "photos" ? { background: product.backdrop } : undefined}
       >
         {mode === "model" && product.model ? (
           <ModelStage ref={modelRef} model={product.model} labels={labels} onZipperAvailable={setZipperOnModel} />
@@ -306,7 +332,7 @@ export function ProductViewer({ product, name, labels }: ProductViewerProps) {
         </AnimatePresence>
 
         {!zoomed && (
-          <p className="type-caption pointer-events-none absolute bottom-4 left-4 hidden text-white/45 sm:block">
+          <p className="type-caption pointer-events-none absolute bottom-4 left-4 hidden rounded-full bg-black/45 px-3 py-1 text-white/70 backdrop-blur-md sm:block">
             {mode === "turntable" || mode === "model"
               ? labels.rotateHint
               : mode === "zipper"

@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
+import { AddToBag } from "@/components/product/add-to-bag";
+import { CollarDemo } from "@/components/product/collar-demo";
+import { Construction } from "@/components/product/construction";
+import { ProductInfoCard } from "@/components/product/product-info-card";
 import { PriceTag } from "@/components/product/price-tag";
 import { ProductCard } from "@/components/product/product-card";
 import { WishlistButton } from "@/components/product/wishlist-button";
@@ -74,10 +78,14 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
     <>
       <div className="container-luxe grid gap-10 pt-6 pb-24 lg:grid-cols-12 lg:gap-12 lg:pt-10 lg:pb-32">
         <div className="-mx-[var(--gutter)] min-w-0 sm:mx-0 lg:col-span-7">
-          <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
-            <div>
-              <ProductViewer product={product} name={copy.name} labels={dict.viewer} />
-            </div>
+          {/* Outer name is shared by both colourways: switching colour crossfades
+              the stage in place; the inner name morphs from catalogue cards. */}
+          <ViewTransition name="pdp-stage" share="auto" default="none">
+            <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
+              <div>
+                <ProductViewer product={product} name={copy.name} labels={dict.viewer} />
+              </div>
+            </ViewTransition>
           </ViewTransition>
         </div>
 
@@ -89,13 +97,17 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
             </Link>
             <p className="type-eyebrow mt-10 text-accent-text">{copy.line}</p>
             <h1 className="type-display-l mt-4">{copy.name}</h1>
-            <div className="mt-6 flex items-center gap-4">
-              <PriceTag prices={product.prices} tbaLabel={dict.products.priceTba} className="type-lead" />
-              <span aria-hidden className="h-px w-8 bg-border-strong" />
-              <span className="type-eyebrow inline-flex items-center gap-2 text-muted-foreground">
+            <div className="mt-6">
+              <PriceTag
+                price={product.price}
+                tbaLabel={dict.products.priceTba}
+                className="type-lead"
+                noteLabels={dict.products.priceNote}
+              />
+              <p className="type-eyebrow mt-4 inline-flex items-center gap-2 text-muted-foreground">
                 <span aria-hidden className="size-1.5 rounded-full bg-[color:var(--gold)]" />
                 {dict.products.availability}
-              </span>
+              </p>
             </div>
 
             {/* Colour: the two pieces share one silhouette */}
@@ -114,6 +126,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
                     <li key={slug}>
                       <Link
                         href={localizePath(locale, `/catalog/${slug}`)}
+                        scroll={false}
                         aria-current={current ? "page" : undefined}
                         aria-label={`${dict.products.colour}: ${label}`}
                         title={label}
@@ -134,8 +147,12 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
 
             <p className="type-lead mt-10 max-w-[34rem] text-muted-foreground">{copy.description}</p>
 
-            <div className="mt-8">
+            <CollarDemo product={product} labels={dict.products.collar} />
+
+            <div className="mt-8 flex flex-col gap-3">
+              <AddToBag slug={product.slug} labels={dict.bag} bagHref={localizePath(locale, "/account/bag")} />
               <WishlistButton slug={product.slug} labels={dict.products} variant="full" />
+              <p className="type-caption text-subtle-foreground">{dict.bag.note}</p>
             </div>
 
             <div className="mt-10 border-t border-border pt-6">
@@ -152,9 +169,14 @@ async function ProductDetails({ params }: Pick<PageProps<"/[locale]/catalog/[pro
                 </div>
               ))}
             </dl>
+            <div className="mt-10">
+              <ProductInfoCard product={product} copy={copy} dict={dict} />
+            </div>
           </div>
         </div>
       </div>
+
+      <Construction product={product} labels={dict.products.construction} />
 
       <section className="container-luxe border-t border-border pt-16 pb-28" aria-labelledby="related-title">
         <h2 id="related-title" className="type-eyebrow text-subtle-foreground">

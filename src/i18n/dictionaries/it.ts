@@ -11,6 +11,7 @@ const it: Dictionary = {
     tagline: "Nata dall’ambizione",
   },
   header: {
+    journal: "Journal",
     gallery: "Galleria",
     home: "ELYSIUM — home",
     collections: "Collezioni",
@@ -163,10 +164,57 @@ const it: Dictionary = {
     body: "La pagina che cerchi potrebbe essere stata spostata, o non ha mai fatto parte della collezione.",
   },
   products: {
+    construction: {
+      title: "Costruzione",
+      show: "Mostra sul capo",
+      items: {
+        collar: {
+          title: "Un collo, due modi",
+          text: "Un’unica costruzione del collo, portato alzato come collo alto o risvoltato per mostrare la fodera.",
+        },
+        embroidery: {
+          title: "Ricamo sakura",
+          text: "Il ramo distintivo nasce sulla spalla sinistra e scende lungo la manica.",
+        },
+        lining: {
+          title: "Fodera a contrasto",
+          text: "Rosa sakura in ELYSIUM Black, scarlatta in White / Scarlet — visibile con il collo risvoltato.",
+        },
+        zip: {
+          title: "Zip metallica",
+          text: "Una zip metallica a tutta lunghezza chiude il davanti dall’orlo al collo.",
+        },
+        waist: {
+          title: "Punto vita scolpito",
+          text: "Una silhouette sciancrata, stretta in vita e più libera sui fianchi.",
+        },
+      },
+    },
+    productCard: {
+      title: "Scheda prodotto",
+      copy: "Copia link",
+      copied: "Link copiato",
+      share: "Condividi",
+      collar: "Collo",
+      base: "Prezzo base",
+    },
+    priceNote: {
+      sourceOfficial: "BNRB",
+      sourceMarket: "di mercato",
+      converted: "Indicativo — convertito da {base} al cambio {source} del {date}.",
+      unavailable: "Cambio non disponibile — prezzo mostrato in BYN.",
+    },
+    collar: {
+      title: "Un collo, due modi",
+      raised: "Alzato",
+      folded: "Risvoltato",
+      text: "Un’unica costruzione del collo: alzato come collo alto, oppure risvoltato per mostrare la fodera.",
+      illustration: "Illustrazione — fotografia in arrivo",
+    },
     colour: "Colore",
     colours: {
       black: "Nero",
-      white: "Bianco",
+      white: "Bianco / scarlatto",
     },
     save: "Salva nei preferiti",
     saved: "Nei preferiti",
@@ -188,27 +236,27 @@ const it: Dictionary = {
     items: {
       "elysium-black": {
         name: "ELYSIUM Black",
-        line: "Cardigan con zip sciancrato",
+        line: "Giacca sciancrata con zip",
         description:
-          "Un cardigan da donna sciancrato con zip, in nero. Il ricamo sakura distintivo scende dalla spalla lungo la manica; all’interno, una morbida fodera rosa sakura.",
+          "Una giacca da donna sciancrata con zip, in nero, dal punto vita scolpito. Il ricamo sakura distintivo scende dalla spalla sinistra lungo la manica. Un solo collo, due modi di portarlo: alzato o risvoltato, per mostrare la fodera rosa sakura.",
         details: [
-          { label: "Esterno", value: "Nero" },
+          { label: "Colore", value: "Nero" },
           { label: "Fodera", value: "Rosa sakura" },
           { label: "Ricamo", value: "Sakura, rosa" },
-          { label: "Collo", value: "Collo alto, si porta anche risvoltato" },
+          { label: "Collo", value: "Un solo collo, alzato o risvoltato" },
           { label: "Chiusura", value: "Zip metallica a doppio cursore" },
         ],
       },
       "elysium-white": {
-        name: "ELYSIUM White",
-        line: "Cardigan con zip sciancrato",
+        name: "ELYSIUM White / Scarlet",
+        line: "Giacca sciancrata con zip",
         description:
-          "Un cardigan da donna sciancrato con zip, in bianco, con maniche a coste. Un ricamo sakura rosso intenso corre dalla spalla al polsino; all’interno, una fodera bordeaux.",
+          "La stessa silhouette sciancrata in bianco, con ricamo sakura scarlatto dalla spalla lungo la manica e fodera scarlatta. Un solo collo, due modi di portarlo: alzato o risvoltato, per mostrare la fodera.",
         details: [
-          { label: "Esterno", value: "Bianco, maniche a coste" },
-          { label: "Fodera", value: "Bordeaux" },
-          { label: "Ricamo", value: "Sakura, rosso" },
-          { label: "Materiale", value: "Viscosa–nylon, maglia compatta" },
+          { label: "Colore", value: "Bianco / scarlatto" },
+          { label: "Fodera", value: "Scarlatta" },
+          { label: "Ricamo", value: "Sakura, scarlatto" },
+          { label: "Collo", value: "Un solo collo, alzato o risvoltato" },
           { label: "Chiusura", value: "Zip metallica" },
         ],
       },
@@ -239,7 +287,7 @@ const it: Dictionary = {
     details: "Dettagli",
     forthcoming: "In arrivo",
     views: {
-      collar: "Collo alternativo",
+      collar: "Collo risvoltato",
       zipper: "Zip",
       front: "Fronte",
       back: "Retro",
@@ -279,6 +327,76 @@ const it: Dictionary = {
   },
   ui: {
     backToTop: "Torna su",
+  },
+  bag: {
+    title: "Borsa",
+    add: "Aggiungi alla borsa",
+    added: "Nella borsa — vedi",
+    empty: "La tua borsa è vuota.",
+    quantity: "Quantità",
+    increase: "Aggiungi uno",
+    decrease: "Togli uno",
+    remove: "Rimuovi",
+    subtotal: "Subtotale",
+    note: "Gli ordini apriranno a breve. La borsa è conservata su questo dispositivo: nulla viene riservato o addebitato.",
+    open: "Borsa",
+    count: "{n} nella borsa",
+  },
+  client: {
+    title: "Private Client",
+    preferences: "Preferenze salvate",
+    preferencesText: "Lingua, valuta, aspetto e modalità di visualizzazione sono ricordati su questo dispositivo.",
+    orders: "Ordini",
+    ordersEmpty: "I tuoi ordini e il loro tracciamento compariranno qui all’apertura degli ordini.",
+    saved: "Capi salvati",
+  },
+  journal: {
+    eyebrow: "Journal",
+    title: "Il Journal ELYSIUM",
+    intro: "La maison con parole proprie: filosofia, storie di collezione, ispirazione e, presto, campagne.",
+    read: "Leggi la storia",
+    minutes: "{n} min di lettura",
+    back: "Tutte le storie",
+    campaignSoon: "Le storie delle campagne compariranno qui con la prima campagna.",
+    categories: {
+      philosophy: "Filosofia",
+      collection: "Collezione",
+      inspiration: "Ispirazione",
+      campaign: "Campagne",
+    },
+    timelineTitle: "Cronologia delle collezioni",
+    timeline: [
+      {
+        when: "2026",
+        title: "Nasce la maison",
+        text: "ELYSIUM comincia — non in una sala riunioni, ma con un’ambizione.",
+      },
+      {
+        when: "Autunno — Inverno 2026",
+        title: "Capitolo I — Ambizione",
+        text: "Una silhouette sciancrata, due firme: Black e White / Scarlet.",
+      },
+      {
+        when: "Poi",
+        title: "Capitolo II",
+        text: "In preparazione.",
+      },
+    ],
+  },
+  modes: {
+    quiet: "Quiet Luxury",
+    quietOn: "Modalità Quiet Luxury attiva",
+    quietOff: "Modalità Quiet Luxury disattiva",
+    quietHint: "Una vista più calma: niente petali, niente movimento ambientale, niente effetti del cursore.",
+    sound: "Paesaggio sonoro",
+    soundOn: "Paesaggio sonoro attivo",
+    soundOff: "Paesaggio sonoro disattivo",
+    soundHint: "Un suono ambientale morbido, disattivato per impostazione predefinita.",
+  },
+  cursor: {
+    view: "Vedi",
+    zoom: "Zoom",
+    drag: "Trascina",
   },
   install: {
     eyebrow: "L’app",

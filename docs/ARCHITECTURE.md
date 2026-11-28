@@ -107,6 +107,31 @@ app/[locale]/gallery              editorial gallery page
 - **Wishlist** is client-side by design (no fake backend); accounts will
   merge it on sign-in.
 
+## Stage 4 additions
+
+```
+src/lib/currency/rates.ts                 NBRB → ER-API → BYN fallback; conversion helper
+src/components/providers/rates-store.ts   cached rate state (useSyncExternalStore)
+src/components/product/collar-demo.tsx    one collar, two ways (photo or labelled sketch)
+src/components/product/construction.tsx   construction story; drives the viewer ("elysium:inspect")
+src/components/product/product-info-card.tsx  digital product card (copy link / share)
+src/components/providers/bag-store.ts     device bag (no reservation, no checkout)
+src/lib/commerce/types.ts                 Private Client domain model for the backend phase
+app/[locale]/account, account/bag         Private Client hub, bag
+src/content/journal.ts, app/[locale]/journal  Journal (3 stories × 5 languages), timeline
+src/lib/modes, providers/modes-store.ts   Quiet Luxury (pre-paint) and Soundscape preferences
+src/components/app/soundscape.tsx         Web Audio ambient sound, off by default
+```
+
+- **Motion language**: one easing family (`--ease-luxe`, `--ease-silk`),
+  `.press` feedback on primary actions, page transitions via
+  `<ViewTransition>` (`page` class), everything off under reduced motion;
+  Quiet Luxury additionally removes petals, ambient light, cursor effects and
+  the opening Reveal.
+- **Private Client today** = wishlist + bag + preferences on the device.
+  Accounts, orders and tracking are typed (`lib/commerce/types.ts`) but not
+  simulated; the account page says so.
+
 ## Key decisions
 
 - **Static first.** User preferences (theme, intro, currency) are _not_ read on
@@ -128,9 +153,12 @@ app/[locale]/gallery              editorial gallery page
   dictionaries (`Dictionary = typeof en`, so a missing key in any language is
   a type error), hreflang alternates + `x-default`. The manifesto line stays in
   English as the brand signature, with a localized translation beneath it.
-- **Currency.** EUR / USD / BYN registry with integer minor units. Resolution:
-  explicit choice → geo suggestion → EUR. Prices will be per-currency price
-  lists (no live FX conversion), formatted with `formatMoney`.
+- **Currency.** BYN is the base currency: the approved retail price
+  (297,40 BYN) is stored in BYN minor units. EUR / USD are shown as "≈"
+  conversions at the current rate — NBRB official rate first, open.er-api.com
+  as fallback, cached on the device for 6 h (never shown if older than 72 h);
+  without a rate the BYN price is shown (`src/lib/currency/rates.ts`).
+  Visitor currency: explicit choice → geo suggestion → BYN.
 
 ## Extension points for next phases
 

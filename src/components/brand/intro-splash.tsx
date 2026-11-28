@@ -60,13 +60,16 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
         if (reduce) {
           await animate(scope.current, { opacity: 0 }, { duration: 0.35 });
         } else {
+          // The Reveal: content dissolves, then the curtain parts from the centre.
+          const curtain = { duration: fast ? 0.65 : 1.05, ease: EASE_CURTAIN, delay: fast ? 0.05 : 0.25 };
           await Promise.all([
-            animate("[data-intro-content]", { opacity: 0, y: -24 }, { duration: fast ? 0.35 : 0.6, ease: EASE_LUXE }),
             animate(
-              scope.current,
-              { clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 100% 0%)"] },
-              { duration: fast ? 0.6 : 0.95, ease: EASE_CURTAIN, delay: fast ? 0.05 : 0.15 },
+              "[data-intro-content]",
+              { opacity: 0, scale: 0.97 },
+              { duration: fast ? 0.35 : 0.6, ease: EASE_LUXE },
             ),
+            animate("[data-intro-curtain='top']", { y: "-100%" }, curtain),
+            animate("[data-intro-curtain='bottom']", { y: "100%" }, curtain),
           ]);
         }
       } finally {
@@ -100,6 +103,11 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
             { duration: 1.3, ease: EASE_LUXE },
           ],
           ["[data-intro-line]", { scaleX: [0, 1], opacity: [0, 1] }, { duration: 1.1, ease: EASE_LUXE, at: 0.45 }],
+          [
+            "[data-intro-frame]",
+            { strokeDashoffset: [1, 0], opacity: [0, 0.55] },
+            { duration: 2.2, ease: EASE_LUXE, at: 0.2 },
+          ],
           [
             "[data-intro-word]",
             { backgroundPosition: ["100% 0%", "0% 0%"] },
@@ -139,11 +147,14 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
   return (
     <div
       ref={scope}
-      className="intro-root fixed inset-0 z-[200] flex-col items-center justify-center bg-[#070606] text-white"
+      className="intro-root fixed inset-0 z-[200] flex-col items-center justify-center text-white"
       role="dialog"
       aria-modal="true"
       aria-label={siteConfig.name}
     >
+      {/* Two curtain halves: they part at the end of the Reveal */}
+      <div data-intro-curtain="top" aria-hidden className="absolute inset-x-0 top-0 h-[50.5%] bg-[#070606]" />
+      <div data-intro-curtain="bottom" aria-hidden className="absolute inset-x-0 bottom-0 h-[50.5%] bg-[#070606]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         {INTRO_PETALS.map((p, i) => (
           <svg
@@ -168,6 +179,24 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
         ))}
       </div>
       <div data-intro-content className="relative flex flex-col items-center px-6">
+        {/* Gold rhombus drawn around the wordmark */}
+        <svg
+          aria-hidden
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute -inset-x-[12%] -inset-y-[60%] h-[220%] w-[124%]"
+        >
+          <path
+            data-intro-frame
+            d="M50 1 L99 50 L50 99 L1 50 Z"
+            pathLength={1}
+            fill="none"
+            stroke="#c2a575"
+            strokeWidth="0.6"
+            vectorEffect="non-scaling-stroke"
+            style={{ strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }}
+          />
+        </svg>
         <h2
           data-intro-word
           className="font-wordmark text-[clamp(2.5rem,11.5vw,8.75rem)] leading-none font-normal uppercase select-none"

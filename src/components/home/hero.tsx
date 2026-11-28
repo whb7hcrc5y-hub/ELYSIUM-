@@ -87,7 +87,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
             <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6">
               <Link
                 href={localizePath(locale, "/catalog")}
-                className="type-eyebrow group inline-flex items-center gap-4 bg-foreground px-7 py-4 text-background transition-colors duration-500 hover:bg-accent hover:text-white"
+                className="type-eyebrow press group inline-flex items-center gap-4 bg-foreground px-7 py-4 text-background transition-colors duration-500 hover:bg-accent hover:text-white"
               >
                 {t.ctaPrimary}
                 <ArrowRight

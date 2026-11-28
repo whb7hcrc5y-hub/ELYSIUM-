@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useQuiet } from "@/components/providers/modes-store";
 import { SakuraBranch } from "./sakura-branch";
 
 /**
@@ -13,7 +14,9 @@ import { SakuraBranch } from "./sakura-branch";
  */
 export function LivingBranch({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reducedMotion = useReducedMotion();
+  const quiet = useQuiet();
+  const reduce = reducedMotion || quiet;
   const tx = useMotionValue(0);
   const ty = useMotionValue(0);
   const x = useSpring(tx, { stiffness: 40, damping: 18 });

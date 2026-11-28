@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { localizePath } from "@/i18n/paths";
+import { QuietToggle, SoundToggle } from "./mode-toggles";
 import { CurrencySelect, LocaleSelect, ThemeToggle } from "./preference-controls";
 
 export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale }) {
@@ -47,6 +48,11 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
                   {dict.header.gallery}
                 </Link>
               </li>
+              <li>
+                <Link href={localizePath(locale, "/journal")} className="type-body link-luxe">
+                  {dict.header.journal}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -71,6 +77,14 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
               <div className="flex items-center justify-between py-1">
                 <span className="type-eyebrow text-subtle-foreground">{dict.header.theme}</span>
                 <ThemeToggle labels={dict.header} showLabel className="py-2" />
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="type-eyebrow text-subtle-foreground">{dict.modes.quiet}</span>
+                <QuietToggle labels={dict.modes} showLabel className="py-2" />
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="type-eyebrow text-subtle-foreground">{dict.modes.sound}</span>
+                <SoundToggle labels={dict.modes} showLabel className="py-2" />
               </div>
             </div>
           </div>

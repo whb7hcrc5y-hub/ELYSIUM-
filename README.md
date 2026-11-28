@@ -86,4 +86,12 @@ e.g. Vercel). On the phone:
 - Editorial gallery, brand story, back-to-top, desktop cursor companion.
 - Living sakura: pink/scarlet petals that react to cursor, finger and scroll, petals drifting towards the viewer, branch parallax and rustle; petals in the opening moment.
 
+## Stage 4 — next-generation fashion house
+
+- Approved price 297,40 BYN; EUR / USD shown at the current NBRB rate (fallback: BYN).
+- Colourways Black and White / Scarlet; one collar worn two ways, demonstrated on the product page.
+- Construction story linked to the viewer, digital product card, smooth colour switching.
+- Private Client: wishlist, device bag, preferences, honest empty order history; typed commerce model.
+- ELYSIUM Journal with collection timeline; Reveal opening; Quiet Luxury mode; optional Soundscape (off by default); labelled desktop cursor.
+
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for structure and extension points.

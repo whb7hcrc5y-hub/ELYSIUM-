@@ -10,9 +10,19 @@ import { cn } from "@/lib/cn";
 import { Emblem } from "@/components/brand/emblem";
 import { Wordmark } from "@/components/brand/wordmark";
 import { useLocale } from "@/components/providers/locale-context";
+import { BagLink } from "./bag-link";
+import { QuietToggle, SoundToggle } from "./mode-toggles";
 import { CurrencySelect, LocaleSelect, ThemeToggle } from "./preference-controls";
 
-export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
+export function SiteHeader({
+  labels,
+  modes,
+  bag,
+}: {
+  labels: Dictionary["header"];
+  modes: Dictionary["modes"];
+  bag: Dictionary["bag"];
+}) {
   const locale = useLocale();
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
@@ -53,6 +63,9 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
           <Link href={localizePath(locale, "/gallery")} className="type-eyebrow link-luxe">
             {labels.gallery}
           </Link>
+          <Link href={localizePath(locale, "/journal")} className="type-eyebrow link-luxe">
+            {labels.journal}
+          </Link>
         </nav>
         <span className="md:hidden" />
 
@@ -65,12 +78,17 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
           <Wordmark className="text-[1rem] md:text-[1.3rem]" />
         </Link>
 
-        <div className="flex items-center justify-end gap-7">
+        <div className="flex items-center justify-end gap-3 lg:gap-5">
           <div className="hidden items-center gap-7 lg:flex">
             <LocaleSelect label={labels.language} hideLabel />
             <CurrencySelect label={labels.currency} hideLabel />
           </div>
+          <div className="hidden items-center lg:flex">
+            <QuietToggle labels={modes} />
+            <SoundToggle labels={modes} />
+          </div>
           <ThemeToggle labels={labels} className="-mr-2" />
+          <BagLink href={localizePath(locale, "/account/bag")} label={bag.open} countLabel={bag.count} />
           <button
             ref={triggerRef}
             type="button"
@@ -127,6 +145,14 @@ export function SiteHeader({ labels }: { labels: Dictionary["header"] }) {
                 <div className="flex items-center justify-between py-3">
                   <span className="type-eyebrow text-subtle-foreground">{labels.theme}</span>
                   <ThemeToggle labels={labels} showLabel className="py-2" />
+                </div>
+                <div className="flex items-center justify-between py-3">
+                  <span className="type-eyebrow text-subtle-foreground">{modes.quiet}</span>
+                  <QuietToggle labels={modes} showLabel className="py-2" />
+                </div>
+                <div className="flex items-center justify-between py-3">
+                  <span className="type-eyebrow text-subtle-foreground">{modes.sound}</span>
+                  <SoundToggle labels={modes} showLabel className="py-2" />
                 </div>
               </div>
             </motion.div>

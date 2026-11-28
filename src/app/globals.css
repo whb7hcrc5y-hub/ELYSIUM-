@@ -522,3 +522,54 @@ html[data-intro="playing"] {
     animation-delay: 0s !important;
   }
 }
+
+/* ───────────────────────────── Quiet Luxury mode ───────────────────────────── */
+
+html[data-quiet="on"] [data-sakura] {
+  display: none;
+}
+html[data-quiet="on"] .ambient::before,
+html[data-quiet="on"] .ambient::after,
+html[data-quiet="on"] .wordmark-wave,
+html[data-quiet="on"] .sakura-sway,
+html[data-quiet="on"] .sakura-twig {
+  animation: none;
+}
+
+/* ───────────────────────────── Motion language ───────────────────────────── */
+
+/* Press feedback shared by every primary action. */
+.press {
+  transition:
+    transform 0.35s var(--ease-luxe),
+    background-color 0.5s var(--ease-luxe),
+    color 0.5s var(--ease-luxe),
+    border-color 0.5s var(--ease-luxe);
+}
+.press:active {
+  transform: scale(0.98);
+}
+
+/* Route change: the new page settles in with a short rise, the old one fades. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-new(.page) {
+  animation: page-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-old(.page) {
+  animation: page-out 260ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+}

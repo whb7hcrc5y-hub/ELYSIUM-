@@ -17,7 +17,7 @@ export function SakuraLayer() {
   const intensity = intensityForPath(usePathname());
 
   return (
-    <div aria-hidden className="pointer-events-none select-none">
+    <div aria-hidden data-sakura className="pointer-events-none select-none">
       {intensity !== "full" && (
         <div className="absolute inset-x-0 top-0 z-0 h-[120vh] overflow-hidden">
           <div

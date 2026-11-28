@@ -11,6 +11,7 @@ const es: Dictionary = {
     tagline: "Nacida de la ambición",
   },
   header: {
+    journal: "Diario",
     gallery: "Galería",
     home: "ELYSIUM — inicio",
     collections: "Colecciones",
@@ -163,10 +164,57 @@ const es: Dictionary = {
     body: "Puede que la página que busca se haya movido o que nunca formara parte de la colección.",
   },
   products: {
+    construction: {
+      title: "Construcción",
+      show: "Ver en la prenda",
+      items: {
+        collar: {
+          title: "Un cuello, dos formas",
+          text: "Una sola construcción de cuello, alzado como cuello alto o doblado para mostrar el forro.",
+        },
+        embroidery: {
+          title: "Bordado sakura",
+          text: "La rama insignia nace en el hombro izquierdo y desciende por la manga.",
+        },
+        lining: {
+          title: "Forro en contraste",
+          text: "Rosa sakura en ELYSIUM Black, escarlata en White / Scarlet; visible con el cuello doblado.",
+        },
+        zip: {
+          title: "Cremallera metálica",
+          text: "Una cremallera metálica de largo completo cierra el delantero del bajo al cuello.",
+        },
+        waist: {
+          title: "Cintura esculpida",
+          text: "Una silueta entallada, ceñida en la cintura y más libre en la cadera.",
+        },
+      },
+    },
+    productCard: {
+      title: "Ficha del producto",
+      copy: "Copiar enlace",
+      copied: "Enlace copiado",
+      share: "Compartir",
+      collar: "Cuello",
+      base: "Precio base",
+    },
+    priceNote: {
+      sourceOfficial: "BNRB",
+      sourceMarket: "de mercado",
+      converted: "Aproximado: convertido desde {base} al tipo {source} del {date}.",
+      unavailable: "Tipo de cambio no disponible: precio mostrado en BYN.",
+    },
+    collar: {
+      title: "Un cuello, dos formas",
+      raised: "Alzado",
+      folded: "Doblado",
+      text: "Una sola construcción de cuello: alzado como cuello alto o doblado para mostrar el forro.",
+      illustration: "Ilustración: la fotografía llegará más adelante",
+    },
     colour: "Color",
     colours: {
       black: "Negro",
-      white: "Blanco",
+      white: "Blanco / escarlata",
     },
     save: "Guardar en favoritos",
     saved: "Guardado en favoritos",
@@ -188,27 +236,27 @@ const es: Dictionary = {
     items: {
       "elysium-black": {
         name: "ELYSIUM Black",
-        line: "Cárdigan entallado con cremallera",
+        line: "Chaqueta entallada con cremallera",
         description:
-          "Un cárdigan entallado de mujer con cremallera, en negro. El bordado sakura insignia desciende del hombro por la manga; dentro, un suave forro rosa sakura.",
+          "Una chaqueta entallada de mujer con cremallera, en negro, de cintura esculpida. El bordado sakura insignia desciende del hombro izquierdo por la manga. Un solo cuello, dos formas de llevarlo: alzado o doblado, mostrando el forro rosa sakura.",
         details: [
-          { label: "Exterior", value: "Negro" },
+          { label: "Color", value: "Negro" },
           { label: "Forro", value: "Rosa sakura" },
           { label: "Bordado", value: "Sakura, rosa" },
-          { label: "Cuello", value: "Cuello alto, también se lleva doblado" },
+          { label: "Cuello", value: "Un solo cuello, alzado o doblado" },
           { label: "Cierre", value: "Cremallera metálica de doble cursor" },
         ],
       },
       "elysium-white": {
-        name: "ELYSIUM White",
-        line: "Cárdigan entallado con cremallera",
+        name: "ELYSIUM White / Scarlet",
+        line: "Chaqueta entallada con cremallera",
         description:
-          "Un cárdigan entallado de mujer con cremallera, en blanco, con mangas acanaladas. Un bordado sakura rojo intenso recorre del hombro al puño; dentro, un forro burdeos.",
+          "La misma silueta entallada en blanco, con bordado sakura escarlata del hombro a lo largo de la manga y forro escarlata. Un solo cuello, dos formas de llevarlo: alzado o doblado, mostrando el forro.",
         details: [
-          { label: "Exterior", value: "Blanco, mangas acanaladas" },
-          { label: "Forro", value: "Burdeos" },
-          { label: "Bordado", value: "Sakura, rojo" },
-          { label: "Material", value: "Viscosa–nailon, punto denso" },
+          { label: "Color", value: "Blanco / escarlata" },
+          { label: "Forro", value: "Escarlata" },
+          { label: "Bordado", value: "Sakura, escarlata" },
+          { label: "Cuello", value: "Un solo cuello, alzado o doblado" },
           { label: "Cierre", value: "Cremallera metálica" },
         ],
       },
@@ -239,7 +287,7 @@ const es: Dictionary = {
     details: "Detalles",
     forthcoming: "Próximamente",
     views: {
-      collar: "Otro cuello",
+      collar: "Cuello doblado",
       zipper: "Cremallera",
       front: "Frente",
       back: "Espalda",
@@ -279,6 +327,76 @@ const es: Dictionary = {
   },
   ui: {
     backToTop: "Volver arriba",
+  },
+  bag: {
+    title: "Cesta",
+    add: "Añadir a la cesta",
+    added: "En su cesta — ver",
+    empty: "Su cesta está vacía.",
+    quantity: "Cantidad",
+    increase: "Añadir uno",
+    decrease: "Quitar uno",
+    remove: "Quitar",
+    subtotal: "Subtotal",
+    note: "Los pedidos se abrirán pronto. Su cesta se guarda en este dispositivo; no se reserva ni se cobra nada.",
+    open: "Cesta",
+    count: "{n} en la cesta",
+  },
+  client: {
+    title: "Private Client",
+    preferences: "Preferencias guardadas",
+    preferencesText: "Idioma, moneda, apariencia y modo de visualización se recuerdan en este dispositivo.",
+    orders: "Pedidos",
+    ordersEmpty: "Sus pedidos y su seguimiento aparecerán aquí cuando se abran los pedidos.",
+    saved: "Piezas guardadas",
+  },
+  journal: {
+    eyebrow: "Diario",
+    title: "El Diario ELYSIUM",
+    intro: "La maison con sus propias palabras: filosofía, historias de colección, inspiración y, pronto, campañas.",
+    read: "Leer la historia",
+    minutes: "{n} min de lectura",
+    back: "Todas las historias",
+    campaignSoon: "Las historias de campaña aparecerán aquí con la primera campaña.",
+    categories: {
+      philosophy: "Filosofía",
+      collection: "Colección",
+      inspiration: "Inspiración",
+      campaign: "Campañas",
+    },
+    timelineTitle: "Cronología de colecciones",
+    timeline: [
+      {
+        when: "2026",
+        title: "Nace la maison",
+        text: "ELYSIUM comienza: no en una sala de juntas, sino con una ambición.",
+      },
+      {
+        when: "Otoño — Invierno 2026",
+        title: "Capítulo I — Ambición",
+        text: "Una silueta entallada, dos firmas: Black y White / Scarlet.",
+      },
+      {
+        when: "Después",
+        title: "Capítulo II",
+        text: "En preparación.",
+      },
+    ],
+  },
+  modes: {
+    quiet: "Quiet Luxury",
+    quietOn: "Modo Quiet Luxury activado",
+    quietOff: "Modo Quiet Luxury desactivado",
+    quietHint: "Una vista serena: sin pétalos, sin movimiento ambiental, sin efectos de cursor.",
+    sound: "Paisaje sonoro",
+    soundOn: "Paisaje sonoro activado",
+    soundOff: "Paisaje sonoro desactivado",
+    soundHint: "Un sonido ambiental suave, desactivado por defecto.",
+  },
+  cursor: {
+    view: "Ver",
+    zoom: "Ampliar",
+    drag: "Arrastrar",
   },
   install: {
     eyebrow: "La aplicación",

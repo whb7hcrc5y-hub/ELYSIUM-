@@ -2,8 +2,8 @@
 Concept-render retouch for ELYSIUM Black / ELYSIUM White (stage 2).
 
 The design team supplied concept renders (design/source/). Per the brief:
-  - ELYSIUM White: add the bordeaux lining; recolour the sakura embroidery from
-    pink to crimson / bordeaux (no pink).
+  - ELYSIUM White / Scarlet: add the scarlet lining; recolour the sakura
+    embroidery from pink to scarlet (no pink).
 (ELYSIUM Black now uses the studio image supplied in stage 3, untouched.)
 The lining is painted only inside a hand-traced interior region and takes its
 shading from the original pixels. Output is saved at native resolution, lossless;
@@ -44,7 +44,7 @@ mk = np.asarray(m.filter(ImageFilter.GaussianBlur(1.2))).astype(float)/255
 L = lum(a); region = mk > 0.5
 lo, hi = np.percentile(L[region], 2), np.percentile(L[region], 98)
 t = np.clip((L-lo)/(hi-lo), 0, 1)[..., None]
-dark, light = hex2('#3a0712'), hex2('#a3233f')
+dark, light = hex2('#5a0610'), hex2('#d41f30')  # scarlet lining
 lining = dark + (light-dark) * (t**1.15)
 a = a*(1-mk[...,None]) + lining*mk[...,None]
 
@@ -55,9 +55,9 @@ pink = ((h > 290) | (h < 12)) & (s > 0.06)
 xs = np.arange(a.shape[1])[None, :]
 pink &= (xs < 540)
 w = np.clip((s-0.06)/0.18, 0, 1) * pink
-nh = np.full_like(h, 352/360*255)
+nh = np.full_like(h, 356/360*255)  # scarlet
 ns = np.clip(s*2.4+0.35, 0, 1)*255
-nv = np.clip(v*0.66, 0, 1)*255
+nv = np.clip(v*0.84, 0, 1)*255
 rec = np.asarray(Image.fromarray(np.stack([nh,ns,nv],-1).astype(np.uint8),'HSV').convert('RGB')).astype(float)
 a = a*(1-w[...,None]) + rec*w[...,None]
 out = Image.fromarray(a.clip(0,255).astype(np.uint8))

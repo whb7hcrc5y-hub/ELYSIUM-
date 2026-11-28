@@ -41,7 +41,7 @@ export function ProductCard({
   return (
     <article className={cn("group relative", className)}>
       <div className="relative overflow-hidden" style={{ background: product.backdrop }}>
-        <Link href={href} className="block" aria-label={copy.name} tabIndex={-1}>
+        <Link href={href} className="block" aria-label={copy.name} tabIndex={-1} data-cursor="view">
           {front && (
             <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
               <div className="relative" style={{ aspectRatio: "4 / 5" }}>
@@ -102,7 +102,7 @@ export function ProductCard({
         <h3 className="type-display-m mt-3 transition-colors duration-500 group-hover:text-accent-text">{copy.name}</h3>
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
           <PriceTag
-            prices={product.prices}
+            price={product.price}
             tbaLabel={dict.products.priceTba}
             className="type-body text-muted-foreground"
           />

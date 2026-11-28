@@ -13,7 +13,7 @@ const { mode, version } = siteConfig.intro;
 
 export const introInitScript = `(function(){try{var m=${JSON.stringify(mode)},k=${JSON.stringify(
   storageKeys.intro,
-)},v=${JSON.stringify(String(version))},play=false;if(m==="always")play=true;else if(m==="session")play=sessionStorage.getItem(k)!==v;else if(m==="first-visit")play=localStorage.getItem(k)!==v;if(play){var d=document.documentElement;d.setAttribute("data-intro","pending");setTimeout(function(){if(d.getAttribute("data-intro")==="pending")d.removeAttribute("data-intro")},8000)}}catch(e){}})();`;
+)},v=${JSON.stringify(String(version))},play=false;if(m==="always")play=true;else if(m==="session")play=sessionStorage.getItem(k)!==v;else if(m==="first-visit")play=localStorage.getItem(k)!==v;if(document.documentElement.getAttribute("data-quiet")==="on")play=false;if(play){var d=document.documentElement;d.setAttribute("data-intro","pending");setTimeout(function(){if(d.getAttribute("data-intro")==="pending")d.removeAttribute("data-intro")},8000)}}catch(e){}})();`;
 
 /** Persist that the intro was seen, according to the configured policy. */
 export function markIntroSeen(): void {
