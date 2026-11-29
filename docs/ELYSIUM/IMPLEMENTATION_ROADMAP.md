@@ -1,58 +1,56 @@
-# ELYSIUM — Implementation Roadmap
+# ELYSIUM — Implementation Roadmap (revised)
 
-Based on the audit (CURRENT_ARCHITECTURE.md, EXISTING_FEATURES.md,
-TECHNICAL_RISKS.md). Each step extends existing systems instead of rewriting
-them; the extension point is named for every step.
+Supersedes the first roadmap. Includes the global-expansion scope and the
+owner's constraint: **photography is the final development stage**.
+No phase starts before the owner approves this documentation.
 
-## Phase 0 — Launch hygiene (no backend required)
+## Phase 0 — Foundations and hygiene
 
-| Step                                                                                                                                             | Extends                          | Fixes    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------- | -------- |
-| Set the production domain (`NEXT_PUBLIC_SITE_URL`) in the build/hosting config                                                                   | `src/config/site.ts`             | R1       |
-| Add a test runner (unit: currency/rates, negotiate, stores; e2e: key routes in 5 locales) and CI running `npm run check`, `npm run build`, tests | `package.json` scripts           | R5       |
-| Complete static `_redirects` from the route list instead of a hand-written array                                                                 | `scripts/build-static.mjs:24`    | R7       |
-| Localise `global-not-found` (or detect language client-side)                                                                                     | `src/app/global-not-found.tsx`   | R13      |
-| Legal pages (privacy, terms, imprint) and a consent decision for cookies/localStorage                                                            | new routes under `app/[locale]/` | R18      |
-| Documentation clean-up (`public/media/README.md`, unused source image)                                                                           | docs, `design/source/`           | R15, R16 |
+| Step                                                            | Extends                                                    | Ref      |
+| --------------------------------------------------------------- | ---------------------------------------------------------- | -------- |
+| Production domain (`NEXT_PUBLIC_SITE_URL`)                      | `src/config/site.ts`                                       | R1       |
+| Test runner (unit + e2e) and CI (`npm run check`, build, tests) | `package.json`                                             | R5       |
+| Complete static `_redirects`, localized global 404              | `scripts/build-static.mjs`, `src/app/global-not-found.tsx` | R7, R13  |
+| Legal pages + consent decision                                  | new routes                                                 | R18      |
+| Docs/asset clean-up                                             | `public/media/README.md`, `design/source/`                 | R15, R16 |
 
-## Phase 1 — Real product content
+## Phase 1 — Experience completion (no photography)
 
-| Step                                                                                                                                                           | Extends                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Replace images with photography: add files under `public/images/products/<slug>/original/`, add jobs in `scripts/process-images.mjs`, set `kind: "photograph"` | `products.ts`, image pipeline                  |
-| White / Scarlet: front, folded collar, details (the collar demo switches from illustration to photos automatically when both `front` and `collar` exist)       | `components/product/collar-demo.tsx`           |
-| Confirmed sizes, materials, care → product data and dictionaries                                                                                               | `products.ts`, `dictionaries/*.ts`             |
-| Optional: 360° frames / GLB model / zipper frames (viewer modes appear automatically)                                                                          | `products.ts` `turntable` / `model` / `zipper` |
-| Bump service-worker `VERSION` with every asset replacement                                                                                                     | `public/sw.js` (R10)                           |
+| Step                                                                                               | Spec                 |
+| -------------------------------------------------------------------------------------------------- | -------------------- |
+| Design tokens v2 and full light/dark audit (all surfaces, incl. new forms, dialogs, notifications) | DESIGN_SYSTEM §A     |
+| Brand icon update — **blocked until the source artwork is confirmed**                              | DESIGN_SYSTEM §B     |
+| Sakura price presentation                                                                          | DESIGN_SYSTEM §C     |
+| Campaign hero layout with art-directed slots (current studio image stays)                          | DESIGN_SYSTEM §D     |
+| Localisation: 15 languages, script-aware detection, RTL, CJK/Arabic fonts, plurals, sitemap        | INTERNATIONALIZATION |
+| 360° engine extensions (progressive frames, fallback, per-colour)                                  | PRODUCT_360_VIEWER   |
+| Image pipeline v2 (masters off-git, hashed names, larger widths, tiles)                            | IMAGE_PIPELINE       |
+| Sakura touch engine (sweep, opt-in shake, adaptive budgets)                                        | SAKURA_TOUCH         |
 
-## Phase 2 — Backend foundation (requires decisions, see report)
+## Phase 2 — Backend foundation (decisions required)
 
-| Step                                                                       | Extends                                                                                  |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Choose hosting with a Node runtime (static export cannot run server logic) | `next.config.ts` server mode, `src/proxy.ts`                                             |
-| Database + data access layer for products, prices, stock                   | replace reads of `src/content/products.ts` behind the same `Product` type                |
-| Server-side price authority (BYN) and stock                                | `Product.price`, `src/lib/currency/*`                                                    |
-| Authentication (Private Client) and session refresh in Proxy               | `src/proxy.ts`, `app/[locale]/account`                                                   |
-| Merge device wishlist/bag into the account on sign-in                      | `wishlist-store.ts`, `bag-store.ts`, `src/lib/commerce/types.ts` (`Customer`, `BagLine`) |
-| Security headers incl. page CSP with nonces                                | `next.config.ts`, inline scripts in layouts (R8)                                         |
+Node hosting, database, authentication (Private Client), server price
+authority, page CSP with nonces, wishlist/bag merge on sign-in.
+Refs: R2, R3, R8; `src/lib/commerce/types.ts`.
 
-## Phase 3 — Commerce
+## Phase 3 — Commerce and shipping
 
-| Step                                                                                              | Extends                                                                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Checkout and payment provider (BYN settlement; EUR/USD as display or real price lists — decision) | `BagView`, `src/lib/commerce/types.ts` (`Order`)                          |
-| Orders, order history, tracking                                                                   | `Order`, `Shipment`, `TrackingEvent` types; account "Orders" section      |
-| Transactional email                                                                               | new integration                                                           |
-| Authenticity verification (serial per garment)                                                    | `app/[locale]/authenticity`, `public/brand/product-tag.svg` (serial line) |
-| Search (two products today; becomes useful with a larger catalogue)                               | `app/[locale]/search`                                                     |
+Checkout and payments (provider UNKNOWN), orders, shipping system (destination
+status, address forms, carrier adapters, quotes, DAP/DDP, customs, tracking,
+notifications, returns), authenticity verification, search.
+Ref: SHIPPING_SYSTEM.md.
 
 ## Phase 4 — Content operations
 
-| Step                                                                                | Extends                                                              |
-| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| CMS for journal, products, dictionaries (or keep TypeScript if the team edits code) | `src/content/journal.ts`, `content/products.ts` shapes are CMS-ready |
-| Campaign photography → gallery, journal, hero                                       | `app/[locale]/gallery`, `content/journal.ts` (`image`)               |
-| Analytics with consent                                                              | layout                                                               |
+CMS decision, journal/campaign workflow, analytics with consent, admin
+interface (themes per DESIGN_SYSTEM §A).
 
-Each phase should end with `npm run check`, `npm run build`, the test suite,
-and `npm run build:static` if the static target is kept.
+## Phase 5 — Final photography (last)
+
+Supplied by the owner: product photography per colourway (front raised/folded,
+back, sides, details), 360° sequences, optional GLB, campaign images. Then:
+pipeline run, `kind: "photograph"`, hotspot and sakura settle coordinates,
+hero crops, service-worker cache refresh.
+
+Every phase ends with: `npm run check`, `npm run build`, tests,
+`npm run build:static` (if the static target is kept), visual review.
