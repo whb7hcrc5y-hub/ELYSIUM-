@@ -26,20 +26,27 @@ production build, static build, e2e of every route in every locale, light/dark
 screenshot matrix, accessibility (keyboard, screen reader, contrast, reduced
 motion), performance budgets (LCP, CLS = 0, sakura frame time).
 
-## Decisions required from the owner (all UNKNOWN today)
+## Owner decisions
 
-| Area             | Decision                                                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Hosting & domain | Provider with Node runtime; production domain                                                                    |
-| Data & accounts  | Database; authentication method; guest checkout                                                                  |
-| Payments         | Provider; settlement currency; fixed vs converted EUR/USD prices                                                 |
-| Shipping         | Ship-from location; carriers; destination list with status; DAP/DDP policy; returns policy                       |
-| Customs          | HS codes, country of origin, materials                                                                           |
-| Product data     | Sizes, stock, materials, care, weights and packed dimensions                                                     |
-| Localisation     | Portuguese variant (PT/BR); Traditional Chinese region (TW/HK); translation provider; machine translation policy |
-| Currencies       | List beyond BYN/EUR/USD per market                                                                               |
-| Brand icon       | Source file of the "sticker-inspired" composition                                                                |
-| Themes           | Keep always-graphite header/footer or follow light/dark                                                          |
-| Legal            | Privacy, terms, cookies/consent per market                                                                       |
-| Content          | CMS or code-based content                                                                                        |
-| Admin            | Scope of the admin interface                                                                                     |
+Preliminary decisions of 2026-11-29 are recorded in **OWNER_DECISIONS.md**
+(D1–D13). Additional documents created from them: BACKEND_ARCHITECTURE.md,
+DATA_MODEL.md, ADMIN_PANEL.md, AUTHENTICITY_SYSTEM.md, CURRENCY_SYSTEM.md,
+LEGAL_AND_COMPLIANCE.md.
+
+## Still UNKNOWN (blocking the marked items)
+
+| Item                                                             | Blocks                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------ |
+| Production domain                                                | SEO URLs, email links, QR URLs on printed tags   |
+| Seller legal entity and country                                  | payment provider choice, legal texts, VAT/duties |
+| Payment provider(s) and charge currency                          | checkout                                         |
+| Ship-from location, warehouse, carriers, destination list, rates | shipping quotes, international orders            |
+| HS codes, origin, composition, packed weight/dimensions          | international orders (gate)                      |
+| Size chart, sizes, stock                                         | adding to a real cart                            |
+| Supabase region / data residency, backup plan                    | production database                              |
+| Email provider                                                   | order emails, password recovery                  |
+| Translation vendor / reviewers                                   | publishing non-English commercial texts          |
+| Brand sticker source file                                        | brand icon update                                |
+| Legal texts per market                                           | publishing legal pages, opening sales            |
+| Admin users and roles                                            | admin go-live                                    |
+| Web analytics provider                                           | analytics beyond sales data                      |

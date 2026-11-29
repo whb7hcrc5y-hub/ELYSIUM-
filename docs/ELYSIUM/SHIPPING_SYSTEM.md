@@ -8,6 +8,21 @@ and `TrackingEvent` types only). Existing reusable pieces are listed in §3.
 > Rule: no carrier, rate, delivery time, customs fee or country list is
 > assumed here. Every such value comes from the owner or from a carrier API.
 
+## Owner decisions applied (D6, D7 — OWNER_DECISIONS.md)
+
+- International scope, multiple carriers, tracking, statuses, international
+  returns — architecture not limited to one country.
+- **DAP is the default incoterm.** DDP is enabled per route only after the
+  owner confirms duties can be calculated and paid (`destinations.ddp_enabled`,
+  default `false`).
+- Ship-from country, warehouse, carriers, destination list and rates are
+  **configured in the admin panel** (DATA_MODEL.md: `ship_from_locations`,
+  `destinations`, `carriers`, `shipping_services`, `manual_rates`) — never in
+  code. All currently UNKNOWN.
+- **International orders are blocked** when the route's mandatory data
+  (HS code, origin, composition, packed weight/dimensions) is missing for any
+  item (readiness gate, BACKEND_ARCHITECTURE.md §7).
+
 ## 1. Purpose
 
 Ship ELYSIUM orders internationally with honest coverage: every destination

@@ -35,9 +35,12 @@
 2. Add tokens for: overlay scrims (replace `bg-black/45`), on-image text
    (replace `text-white/*`), media backdrops, focus ring, form states
    (default/hover/focus/error/disabled), notification types.
-3. Decide per region whether it follows the theme or keeps a fixed tone —
-   **owner decision (UNKNOWN):** keep the always-graphite header/footer as a
-   brand choice, or make them follow light/dark.
+3. **Decided (D11):** header, footer, bottom navigation and every other
+   component follow the active theme. The fixed `tone-graphite` on
+   `site-header.tsx`, `site-footer.tsx`, `bottom-nav.tsx`, `product-viewer.tsx`,
+   `quick-view.tsx` and `back-to-top.tsx` will be replaced by theme tokens;
+   `.tone-graphite`/`.tone-wine` remain only for deliberately toned editorial
+   sections, and must have a light-theme mapping too.
 4. Intro splash and petal colours become tokens (brand-fixed set).
 5. Audit checklist per surface: navigation, product cards, product page,
    galleries/lightbox, search, cart/bag, account, forms, dialogs (quick view,
@@ -63,10 +66,12 @@ Stage: Phase 1.
 
 ### Specification and open questions
 
-- **UNKNOWN:** the brief refers to an existing _"sticker-inspired emblem
-  composition"_. No sticker-style asset exists in the repository; the only
-  emblem is the phoenix/rhombus above. The owner must supply or identify the
-  source artwork before any change.
+- **Decided (D10):** keep the brand sticker composition — sakura from the
+  upper-left and lower-right corners, deep burgundy → black gradient, no
+  replacement symbol. The **source file will be supplied by the owner**; until
+  then the existing emblem in `public/brand/` and `public/icons/` stays in use.
+  The generator (`scripts/generate-brand.mjs`) will import the supplied
+  vector as the master and derive all sizes from it.
 - Requested changes once the source is confirmed: sakura extending from the
   upper-left and lower-right corners; smooth burgundy → black linear
   background; gender-neutral (suitable for men's and women's lines).

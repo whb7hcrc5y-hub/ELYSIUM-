@@ -3,16 +3,23 @@
 This document indexes the new direction and states the governing rules. The
 detailed specifications are:
 
-| Area                                            | Document                  |
-| ----------------------------------------------- | ------------------------- |
-| Worldwide shipping                              | SHIPPING_SYSTEM.md        |
-| 15-language localisation, RTL                   | INTERNATIONALIZATION.md   |
-| 360° viewer, optional 3D                        | PRODUCT_360_VIEWER.md     |
-| HD image delivery                               | IMAGE_PIPELINE.md         |
-| Sakura touch interaction                        | SAKURA_TOUCH.md           |
-| Themes, brand icon, price design, campaign hero | DESIGN_SYSTEM.md          |
-| Sequencing                                      | IMPLEMENTATION_ROADMAP.md |
-| Everything in one place                         | MASTER_SPECIFICATION.md   |
+| Area                                                | Document                  |
+| --------------------------------------------------- | ------------------------- |
+| Worldwide shipping                                  | SHIPPING_SYSTEM.md        |
+| 15-language localisation, RTL                       | INTERNATIONALIZATION.md   |
+| 360° viewer, optional 3D                            | PRODUCT_360_VIEWER.md     |
+| HD image delivery                                   | IMAGE_PIPELINE.md         |
+| Sakura touch interaction                            | SAKURA_TOUCH.md           |
+| Themes, brand icon, price design, campaign hero     | DESIGN_SYSTEM.md          |
+| Owner decisions (2026-11-29)                        | OWNER_DECISIONS.md        |
+| Backend, auth, guest checkout, payments abstraction | BACKEND_ARCHITECTURE.md   |
+| Database schema                                     | DATA_MODEL.md             |
+| Admin panel                                         | ADMIN_PANEL.md            |
+| Authenticity serials and QR                         | AUTHENTICITY_SYSTEM.md    |
+| Currencies                                          | CURRENCY_SYSTEM.md        |
+| Legal pages and consent                             | LEGAL_AND_COMPLIANCE.md   |
+| Sequencing                                          | IMPLEMENTATION_ROADMAP.md |
+| Everything in one place                             | MASTER_SPECIFICATION.md   |
 
 ## Governing rules
 

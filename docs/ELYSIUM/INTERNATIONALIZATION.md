@@ -15,6 +15,19 @@
 | RTL                        | **Not supported** — no `dir` attribute anywhere                                                         | `grep dir=` in `src/` returns nothing relevant                                   |
 | Fonts                      | Cormorant Garamond and Inter Tight with `latin`, `latin-ext`, `cyrillic`; Bodoni Moda `latin`           | `src/app/fonts.ts`                                                               |
 
+## Owner decisions applied (D8)
+
+- Primary language **English**; 15 languages mandatory.
+- Portuguese launches as **pt-BR** (route `pt-br` or `pt` — see below);
+  **pt-PT** must be addable as a separate locale.
+- Traditional Chinese launches as **zh-TW**; **zh-HK** addable separately.
+- Machine translation allowed **as a first draft only**; commercial, legal and
+  marketing texts require human review (`translations.status`:
+  machine → draft → reviewed).
+- **RTL for Arabic** is mandatory.
+- **All interface text** goes through the localisation system (no hard-coded
+  UI strings; product/journal/legal content in the DB per locale).
+
 ## 1. Purpose
 
 Serve the 15 priority languages without rewriting components, and allow more
@@ -54,7 +67,9 @@ Registry entry gains `dir: "ltr" | "rtl"`, `script`, `fontStack`.
 ### Required changes (when implementation is approved)
 
 1. **Negotiation:** match full tags with script/region
-   (`zh-Hans`/`zh-CN`/`zh-SG` → `zh-hans`; `zh-Hant`/`zh-TW`/`zh-HK` → `zh-hant`);
+   (`zh-Hans`/`zh-CN`/`zh-SG` → `zh-cn`; `zh-Hant`/`zh-TW` → `zh-tw`;
+   `zh-HK` → `zh-tw` until `zh-hk` exists; `pt-BR`/`pt` → `pt-br`, `pt-PT` →
+   `pt-br` until `pt-pt` exists);
    keep base-language fallback. File: `src/i18n/negotiate.ts`.
 2. **Dictionaries:** keep TS-typed files or move to JSON with a generated type;
    split by namespace (common, product, checkout, journal) and load only what a
@@ -71,15 +86,20 @@ Registry entry gains `dir: "ltr" | "rtl"`, `script`, `fontStack`.
    (e.g. bag count, reading time) — currently strings use a single form.
 6. **Metadata/SEO:** hreflang per locale incl. script subtags, `x-default`,
    sitemap per locale (not present today), correct absolute domain (R1).
-7. **Content:** journal, product copy and legal texts per locale; machine
-   translation policy — **UNKNOWN** (owner decision).
-8. **Currency:** list beyond BYN/EUR/USD per market — **UNKNOWN**.
+7. **Content:** journal, product copy and legal texts per locale in the DB
+   with review status; machine translation as draft only (D8).
+8. **Currency:** BYN, EUR, USD, AZN, TRY, CNY, GBP, PLN, CHF, JPY — see
+   CURRENCY_SYSTEM.md.
+9. **Translation storage:** UI strings move to the `translations` table
+   (admin-editable, review workflow); a build/export step generates the typed
+   key list so missing keys still fail type checks; runtime falls back to
+   English only for keys not yet reviewed — never to an empty string.
 
 ## 4. Dependencies
 
 No library is strictly required (current custom system works). An ICU message
 format library may be considered for plurals/gender (decision pending).
-Translation vendor or process: **UNKNOWN**.
+Translation vendor and reviewers: **UNKNOWN**; process decided (machine draft → human review).
 
 ## 5. Required assets
 
