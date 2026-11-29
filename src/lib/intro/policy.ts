@@ -9,6 +9,8 @@ import { siteConfig, storageKeys } from "@/config/site";
  * Without JavaScript the flag is never set and the splash stays hidden. If the
  * app fails to hydrate, a failsafe timer releases the page after 8 seconds.
  */
+/** Dispatched (e.g. from the footer) to play the opening again on demand. */
+export const REPLAY_INTRO_EVENT = "elysium:replay-intro";
 const { mode, version } = siteConfig.intro;
 
 export const introInitScript = `(function(){try{var m=${JSON.stringify(mode)},k=${JSON.stringify(

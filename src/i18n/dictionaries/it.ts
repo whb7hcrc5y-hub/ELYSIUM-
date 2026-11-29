@@ -326,6 +326,7 @@ const it: Dictionary = {
     browse: "Sfoglia il catalogo",
   },
   ui: {
+    replayIntro: "Rivedi l’apertura",
     backToTop: "Torna su",
   },
   bag: {
@@ -384,6 +385,7 @@ const it: Dictionary = {
     ],
   },
   modes: {
+    volume: "Volume",
     quiet: "Quiet Luxury",
     quietOn: "Modalità Quiet Luxury attiva",
     quietOff: "Modalità Quiet Luxury disattiva",

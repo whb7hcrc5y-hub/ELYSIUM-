@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-import { useSound } from "@/components/providers/modes-store";
-
 /**
  * Optional ambient soundscape, synthesised with the Web Audio API (no audio
  * files): a slow, quiet chord in A with a soft breath of filtered noise that
- * rises and falls like wind through branches. Off by default; when the
- * visitor has enabled it before, it resumes on their next interaction.
+ * rises and falls like wind through branches. Composed in code for this
+ * project — no third-party recording, so no licence question.
+ * Off by default, started only by the visitor, never resumed automatically.
  */
 function createSoundscape() {
   const AudioCtx =
@@ -74,10 +72,11 @@ function createSoundscape() {
 
   return {
     ctx,
-    start: async () => {
+    start: async (level: number) => {
       await ctx.resume();
-      fadeTo(0.06, 2.5);
+      fadeTo(level, 2.5);
     },
+    setLevel: (level: number) => fadeTo(level, 0.25),
     pause: () => fadeTo(0, 0.6),
     dispose: () => {
       fadeTo(0, 0.4);
@@ -91,37 +90,74 @@ function createSoundscape() {
   };
 }
 
-export function Soundscape() {
-  const enabled = useSound();
+// ── Engine lifetime: one per page load, independent of React ───────────────
+// Navigation, colour, currency or language changes never restart the sound:
+// the engine lives here, not in a component that may remount.
 
-  useEffect(() => {
-    if (!enabled) return;
-    let engine: ReturnType<typeof createSoundscape> | null = null;
-    const start = () => {
-      try {
-        engine ??= createSoundscape();
-        void engine.start();
-      } catch {
-        /* Web Audio unavailable */
-      }
-    };
-    // Browsers only allow audio after a gesture: start now if we are inside
-    // one (the toggle click), otherwise on the next interaction.
-    start();
-    const onGesture = () => {
-      if (engine?.ctx.state !== "running") start();
-    };
-    const onVisibility = () => (document.hidden ? engine?.pause() : engine && start());
-    window.addEventListener("pointerdown", onGesture);
-    window.addEventListener("keydown", onGesture);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      window.removeEventListener("pointerdown", onGesture);
-      window.removeEventListener("keydown", onGesture);
-      document.removeEventListener("visibilitychange", onVisibility);
-      engine?.dispose();
-    };
-  }, [enabled]);
+const VOLUME_KEY = "elysium-sound-volume";
+const BASE_GAIN = 0.06; // master level at volume 1 (quiet ambience)
+type Engine = ReturnType<typeof createSoundscape>;
 
-  return null;
+let engine: Engine | null = null;
+let playing = false;
+let volume = readVolume();
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
+
+function readVolume(): number {
+  if (typeof window === "undefined") return 0.7;
+  try {
+    const v = Number.parseFloat(localStorage.getItem(VOLUME_KEY) ?? "");
+    return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.7;
+  } catch {
+    return 0.7;
+  }
 }
+
+function onVisibility() {
+  if (!engine || !playing) return;
+  if (document.hidden) engine.pause();
+  else void engine.start(BASE_GAIN * volume);
+}
+
+/**
+ * Start / stop. Must be called from a user gesture (browser autoplay rules).
+ * "Playing" is deliberately not persisted: after a full page load the sound is
+ * off until the visitor turns it on again — it never starts by itself.
+ */
+export function setSoundPlaying(on: boolean) {
+  if (on === playing) return;
+  playing = on;
+  if (on) {
+    try {
+      engine ??= createSoundscape();
+      void engine.start(BASE_GAIN * volume);
+      document.addEventListener("visibilitychange", onVisibility);
+    } catch {
+      playing = false; // Web Audio unavailable
+    }
+  } else if (engine) {
+    document.removeEventListener("visibilitychange", onVisibility);
+    engine.dispose();
+    engine = null;
+  }
+  emit();
+}
+
+export function setSoundVolume(v: number) {
+  volume = Math.min(1, Math.max(0, v));
+  try {
+    localStorage.setItem(VOLUME_KEY, String(volume));
+  } catch {
+    /* ignore */
+  }
+  if (engine && playing) engine.setLevel(BASE_GAIN * volume);
+  emit();
+}
+
+export function subscribeSound(onChange: () => void) {
+  listeners.add(onChange);
+  return () => listeners.delete(onChange);
+}
+export const getSoundPlaying = () => playing;
+export const getSoundVolume = () => volume;

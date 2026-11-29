@@ -1,9 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { QUIET_KEY, SOUND_KEY } from "@/lib/modes/modes";
-
-const soundListeners = new Set<() => void>();
+import {
+  getSoundPlaying,
+  getSoundVolume,
+  setSoundPlaying,
+  setSoundVolume,
+  subscribeSound,
+} from "@/components/app/soundscape";
+import { QUIET_KEY } from "@/lib/modes/modes";
 
 function readQuiet() {
   return document.documentElement.getAttribute("data-quiet") === "on";
@@ -29,27 +34,17 @@ export function useQuiet(): boolean {
   return useSyncExternalStore(subscribeQuiet, readQuiet, () => false);
 }
 
-function readSound() {
-  try {
-    return localStorage.getItem(SOUND_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function subscribeSound(onChange: () => void) {
-  soundListeners.add(onChange);
-  return () => soundListeners.delete(onChange);
-}
-
+/** Soundscape state lives in the audio engine (components/app/soundscape.tsx). */
 export function setSound(on: boolean) {
-  try {
-    localStorage.setItem(SOUND_KEY, on ? "1" : "0");
-  } catch {
-    /* ignore */
-  }
-  soundListeners.forEach((l) => l());
+  setSoundPlaying(on);
 }
 
 export function useSound(): boolean {
-  return useSyncExternalStore(subscribeSound, readSound, () => false);
+  return useSyncExternalStore(subscribeSound, getSoundPlaying, () => false);
 }
+
+export function useSoundVolume(): number {
+  return useSyncExternalStore(subscribeSound, getSoundVolume, () => 0.7);
+}
+
+export { setSoundVolume };

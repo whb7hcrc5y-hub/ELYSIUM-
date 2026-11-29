@@ -10,7 +10,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { InstallHint } from "@/components/app/install-hint";
 import { ServiceWorkerRegistrar } from "@/components/app/service-worker";
-import { Soundscape } from "@/components/app/soundscape";
 import { BackToTop } from "@/components/ui/back-to-top";
 import { LuxeCursor } from "@/components/ui/luxe-cursor";
 import { siteConfig } from "@/config/site";
@@ -97,7 +96,6 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           <BottomNav label={dict.nav.label} items={dict.nav.items} />
           <BackToTop label={dict.ui.backToTop} />
           <LuxeCursor labels={dict.cursor} />
-          <Soundscape />
           <InstallHint t={dict.install} />
           <ServiceWorkerRegistrar />
         </AppProviders>

@@ -5,7 +5,7 @@
  *   the app still opens without a connection.
  * - RSC/data requests and other origins pass straight through.
  */
-const VERSION = "elysium-v4";
+const VERSION = "elysium-v5";
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
 

@@ -1,66 +1,102 @@
 "use client";
 
 import { useAnimate, type AnimationSequence } from "framer-motion";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/site";
-import { markIntroSeen } from "@/lib/intro/policy";
+import { markIntroSeen, REPLAY_INTRO_EVENT } from "@/lib/intro/policy";
+import { INTRO_ART_RATIO, INTRO_BLOSSOMS, INTRO_GROUND } from "./intro-frames.generated";
+import { startIntroPetals } from "./intro-petals";
 
 const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
 
-/** A handful of petals that drift through the opening (start %, drift px, size px, delay s). */
-const INTRO_PETALS: Array<{
-  left: number;
-  top: number;
-  dx: number;
-  dy: number;
-  size: number;
-  at: number;
-  rot: number;
-}> = [
-  { left: 72, top: 8, dx: -140, dy: 420, size: 18, at: 0.2, rot: 220 },
-  { left: 86, top: 22, dx: -220, dy: 360, size: 12, at: 0.55, rot: -180 },
-  { left: 18, top: 4, dx: 90, dy: 460, size: 14, at: 0.9, rot: 260 },
-  { left: 58, top: -4, dx: -60, dy: 520, size: 24, at: 1.25, rot: -240 },
-  { left: 34, top: 12, dx: 120, dy: 380, size: 10, at: 1.6, rot: 200 },
-  { left: 92, top: 48, dx: -260, dy: 260, size: 16, at: 1.9, rot: -160 },
-];
-
 /*
- * The wave: a white field with a band that runs pink → rose → deep bordeaux.
- * On a 300%-wide background, moving the position from 100% to 0% carries the
- * band across the wordmark from E to M; its pink edge leads, so every letter
- * blushes first, deepens to bordeaux, then returns to white.
+ * Lite variant (reduced motion, Quiet Luxury, low-end devices, Save-Data):
+ * the original wordmark with a pink → bordeaux wave.
  */
 const WAVE_GRADIENT =
   "linear-gradient(90deg, #ffffff 0%, #ffffff 24%, #f3e2e6 28%, #3d0a17 38%, #6e1630 44%, #a63a57 50%, #d98ca0 56%, #f6cdd7 62%, #ffffff 70%, #ffffff 100%)";
 
+type Variant = "full" | "lite";
+
+/** The three frames of the opening (owner's artwork; see scripts/make-intro-frames.py). */
+const FRAMES = [1, 2, 3].map((i) => ({
+  src: `/brand/intro/frame-${i}.webp`,
+  srcSet: `/brand/intro/frame-${i}-960.webp 960w, /brand/intro/frame-${i}.webp 1672w`,
+}));
+
+/** Resolves when every frame is decoded (or rejects after `ms`). */
+function preloadFrames(ms: number): Promise<void> {
+  const decode = (f: (typeof FRAMES)[number]) => {
+    const img = new Image();
+    img.sizes = "(max-width: 640px) 132vw, 100vw";
+    img.srcset = f.srcSet;
+    img.src = f.src;
+    return img.decode();
+  };
+  return Promise.race([
+    Promise.all(FRAMES.map(decode)).then(() => undefined),
+    new Promise<void>((_, reject) => window.setTimeout(() => reject(new Error("timeout")), ms)),
+  ]);
+}
+
+function prefersLite(): boolean {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  if (document.documentElement.getAttribute("data-quiet") === "on") return true;
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData) return true;
+  if ((nav.deviceMemory ?? 8) <= 2) return true;
+  if ((navigator.hardwareConcurrency ?? 8) <= 2) return true;
+  return false;
+}
+
 /**
- * Full-screen opening sequence. Visibility is decided before first paint by
- * `introInitScript` (see lib/intro/policy.ts); this component only animates
- * and then releases the page. Skippable via button or Escape.
+ * ELYSIUM Sakura — the opening sequence, shown once (first visit; replayable
+ * from the footer). Visibility is decided before first paint by
+ * `introInitScript` (lib/intro/policy.ts).
+ *
+ * Full variant — three frames of the same artwork, cross-dissolving:
+ *   1. ELYSIUM in sakura branches with the first few blossoms.
+ *   2. About half the blossoms open.
+ *   3. Full bloom (the artwork itself); petals detach, fall at different
+ *      depths and settle beneath the name.
+ *   (Optional) a professionally filmed scene — `siteConfig.intro.sceneVideo`;
+ *   empty until real footage exists.
+ *   Then the curtain parts onto the home page.
+ * Any key, click, tap, scroll or the Skip button ends it at once.
  */
 export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline: string }) {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const exitingRef = useRef(false);
   const sequenceRef = useRef<{ stop: () => void } | null>(null);
+  const stopPetalsRef = useRef<() => void>(() => {});
+  const timersRef = useRef<number[]>([]);
+  const [run, setRun] = useState<{ id: number; variant: Variant } | null>(null);
+
+  const cleanupRun = useCallback(() => {
+    sequenceRef.current?.stop();
+    stopPetalsRef.current();
+    stopPetalsRef.current = () => {};
+    timersRef.current.forEach((t) => window.clearTimeout(t));
+    timersRef.current = [];
+  }, []);
 
   const release = useCallback(() => {
     document.documentElement.removeAttribute("data-intro");
     markIntroSeen();
+    setRun(null);
   }, []);
 
   const exit = useCallback(
     async (fast: boolean) => {
       if (exitingRef.current || !scope.current) return;
       exitingRef.current = true;
-      sequenceRef.current?.stop();
+      cleanupRun();
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       try {
         if (reduce) {
-          await animate(scope.current, { opacity: 0 }, { duration: 0.35 });
+          await animate("[data-intro-stage]", { opacity: 0 }, { duration: 0.35 });
         } else {
-          // The Reveal: content dissolves, then the curtain parts from the centre.
           const curtain = { duration: fast ? 0.65 : 1.05, ease: EASE_CURTAIN, delay: fast ? 0.05 : 0.25 };
           await Promise.all([
             animate(
@@ -76,50 +112,87 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
         release();
       }
     },
-    [animate, release, scope],
+    [animate, cleanupRun, release, scope],
   );
 
+  // Decide whether to play (first visit, or a replay request) and which variant.
   useEffect(() => {
     const root = document.documentElement;
-    if (root.getAttribute("data-intro") !== "pending" || !scope.current) return;
-    root.setAttribute("data-intro", "playing");
+    const begin = () => {
+      exitingRef.current = false;
+      root.setAttribute("data-intro", "playing");
+      const variant: Variant = prefersLite() ? "lite" : "full";
+      if (variant === "full") {
+        // The frames (~90 kB together) are fetched only when the intro plays;
+        // on a slow connection the light variant plays instead of a half-loaded scene.
+        void preloadFrames(2500)
+          .then(() => setRun({ id: Date.now(), variant }))
+          .catch(() => setRun({ id: Date.now(), variant: "lite" }));
+        return;
+      }
+      setRun({ id: Date.now(), variant });
+    };
+    const frame = requestAnimationFrame(() => {
+      if (root.getAttribute("data-intro") === "pending") begin();
+    });
+    const onReplay = () => {
+      if (root.getAttribute("data-intro") === "playing") return;
+      root.setAttribute("data-intro", "pending");
+      begin();
+    };
+    window.addEventListener(REPLAY_INTRO_EVENT, onReplay);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(REPLAY_INTRO_EVENT, onReplay);
+    };
+  }, []);
 
+  // Play the chosen variant once its content is mounted.
+  useEffect(() => {
+    if (!run || !scope.current) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sequence: AnimationSequence = reduce
-      ? [
-          ["[data-intro-word]", { opacity: [0, 1] }, { duration: 0.4 }],
-          ["[data-intro-tagline]", { opacity: [0, 1] }, { duration: 0.4, at: 0 }],
-          ["[data-intro-word]", { opacity: 1 }, { duration: 0.7 }],
-        ]
-      : [
-          [
-            "[data-intro-word]",
-            {
-              opacity: [0, 1],
-              filter: ["blur(14px)", "blur(0px)"],
-              letterSpacing: ["0.55em", "0.24em"],
-              paddingLeft: ["0.55em", "0.24em"],
-            },
-            { duration: 1.3, ease: EASE_LUXE },
-          ],
-          ["[data-intro-line]", { scaleX: [0, 1], opacity: [0, 1] }, { duration: 1.1, ease: EASE_LUXE, at: 0.45 }],
-          [
-            "[data-intro-frame]",
-            { strokeDashoffset: [1, 0], opacity: [0, 0.55] },
-            { duration: 2.2, ease: EASE_LUXE, at: 0.2 },
-          ],
-          [
-            "[data-intro-word]",
-            { backgroundPosition: ["100% 0%", "0% 0%"] },
-            { duration: 2.3, ease: [0.42, 0, 0.3, 1], at: 0.5 },
-          ],
-          ["[data-intro-tagline]", { opacity: [0, 1], y: [10, 0] }, { duration: 0.9, ease: EASE_LUXE, at: 1.1 }],
-          ...INTRO_PETALS.map((p, i): AnimationSequence[number] => [
-            `[data-intro-petal="${i}"]`,
-            { opacity: [0, 0.9, 0.9, 0], x: [0, p.dx], y: [0, p.dy], rotate: [0, p.rot] },
-            { duration: 2.6, ease: "linear", at: p.at },
-          ]),
-        ];
+    const video = siteConfig.intro.sceneVideo;
+
+    const sequence: AnimationSequence =
+      run.variant === "lite"
+        ? reduce
+          ? [
+              ["[data-intro-word]", { opacity: [0, 1] }, { duration: 0.4 }],
+              ["[data-intro-tagline]", { opacity: [0, 1] }, { duration: 0.4, at: 0 }],
+              ["[data-intro-word]", { opacity: 1 }, { duration: 0.9 }],
+            ]
+          : [
+              [
+                "[data-intro-word]",
+                { opacity: [0, 1], filter: ["blur(14px)", "blur(0px)"] },
+                { duration: 1.2, ease: EASE_LUXE },
+              ],
+              [
+                "[data-intro-word]",
+                { backgroundPosition: ["100% 0%", "0% 0%"] },
+                { duration: 2.3, ease: [0.42, 0, 0.3, 1], at: 0.4 },
+              ],
+              ["[data-intro-tagline]", { opacity: [0, 1], y: [10, 0] }, { duration: 0.9, ease: EASE_LUXE, at: 1 }],
+            ]
+        : [
+            // 1 · branches with the first blossoms, out of the dark
+            [
+              "[data-intro-frame='1']",
+              { opacity: [0, 1], filter: ["blur(10px)", "blur(0px)"] },
+              { duration: 1.6, ease: EASE_LUXE, at: 0.15 },
+            ],
+            ["[data-intro-art]", { scale: [1.06, 1] }, { duration: 8.4, ease: [0.25, 0.1, 0.25, 1], at: 0 }],
+            ["[data-intro-tagline]", { opacity: [0, 1], y: [10, 0] }, { duration: 0.9, ease: EASE_LUXE, at: 1.4 }],
+            // 2 · half in bloom
+            ["[data-intro-frame='2']", { opacity: [0, 1] }, { duration: 1.5, ease: "easeInOut", at: 2.3 }],
+            // 3 · full bloom
+            ["[data-intro-frame='3']", { opacity: [0, 1] }, { duration: 1.6, ease: "easeInOut", at: 4.1 }],
+            ...(video
+              ? ([["[data-intro-video]", { opacity: [0, 0.92] }, { duration: 1.4, at: 5 }]] as AnimationSequence)
+              : []),
+            // hold while petals fall and settle (started below)
+            ["[data-intro-tagline]", { opacity: 1 }, { duration: 0.1, at: 8.6 }],
+          ];
 
     const controls = animate(sequence);
     sequenceRef.current = controls;
@@ -128,21 +201,52 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
       if (active) void exit(false);
     });
 
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") void exit(true);
-    };
-    window.addEventListener("keydown", onKey);
+    if (run.variant === "full" && !reduce) {
+      // Petals detach from the blossoms once the bloom is complete.
+      timersRef.current.push(
+        window.setTimeout(() => {
+          const canvas = scope.current?.querySelector<HTMLCanvasElement>("[data-intro-petals]");
+          const art = scope.current?.querySelector<HTMLElement>("[data-intro-art]");
+          if (!canvas || !art) return;
+          const c = canvas.getBoundingClientRect();
+          const a = art.getBoundingClientRect();
+          const at = (x: number, y: number) => ({ x: a.left - c.left + x * a.width, y: a.top - c.top + y * a.height });
+          stopPetalsRef.current = startIntroPetals(canvas, {
+            sources: INTRO_BLOSSOMS.map(([x, y]) => at(x, y)),
+            groundY: at(0, INTRO_GROUND).y,
+            left: at(0.12, 0).x,
+            right: at(0.88, 0).x,
+          });
+        }, 4600),
+      );
+    }
+
+    // Never hold anyone hostage: any interaction ends the intro at once.
+    const skip = () => void exit(true);
+    const arm = window.setTimeout(() => {
+      window.addEventListener("pointerdown", skip, { once: true });
+      window.addEventListener("wheel", skip, { once: true, passive: true });
+      window.addEventListener("touchmove", skip, { once: true, passive: true });
+      window.addEventListener("keydown", skip, { once: true });
+    }, 250);
     return () => {
       active = false;
-      window.removeEventListener("keydown", onKey);
-      // If the effect is torn down mid-sequence (e.g. React re-running effects
-      // in development), hand the intro back so the next run starts cleanly.
+      window.clearTimeout(arm);
+      window.removeEventListener("pointerdown", skip);
+      window.removeEventListener("wheel", skip);
+      window.removeEventListener("touchmove", skip);
+      window.removeEventListener("keydown", skip);
       if (!exitingRef.current) {
-        controls.stop();
+        // Torn down mid-sequence (e.g. React re-running effects in development):
+        // hand the intro back so the next run starts cleanly.
+        cleanupRun();
+        const root = document.documentElement;
         if (root.getAttribute("data-intro") === "playing") root.setAttribute("data-intro", "pending");
       }
     };
-  }, [animate, exit, scope]);
+  }, [animate, cleanupRun, exit, run, scope]);
+
+  const video = siteConfig.intro.sceneVideo;
 
   return (
     <div
@@ -151,87 +255,117 @@ export function IntroSplash({ skipLabel, tagline }: { skipLabel: string; tagline
       role="dialog"
       aria-modal="true"
       aria-label={siteConfig.name}
+      data-variant={run?.variant}
     >
-      {/* Two curtain halves: they part at the end of the Reveal */}
-      <div data-intro-curtain="top" aria-hidden className="absolute inset-x-0 top-0 h-[50.5%] bg-[#070606]" />
-      <div data-intro-curtain="bottom" aria-hidden className="absolute inset-x-0 bottom-0 h-[50.5%] bg-[#070606]" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        {INTRO_PETALS.map((p, i) => (
-          <svg
-            key={i}
-            data-intro-petal={i}
-            viewBox="-10 -12 20 24"
-            className="absolute"
-            style={{ left: `${p.left}%`, top: `${p.top}%`, width: p.size, height: p.size * 1.2, opacity: 0 }}
-          >
-            <defs>
-              <linearGradient id={`intro-petal-${i}`} x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stopColor="#c4456c" />
-                <stop offset="0.5" stopColor="#ee9ab0" />
-                <stop offset="1" stopColor="#fbd6df" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0 11 C -7 5, -7 -7, -2.5 -11 Q -1 -10.5 0 -8.6 Q 1 -10.5 2.5 -11 C 7 -7, 7 5, 0 11 Z"
-              fill={`url(#intro-petal-${i})`}
-            />
-          </svg>
-        ))}
-      </div>
-      <div data-intro-content className="relative flex flex-col items-center px-6">
-        {/* Gold rhombus drawn around the wordmark */}
-        <svg
+      <div key={run?.id ?? 0} data-intro-stage className="absolute inset-0 flex flex-col items-center justify-center">
+        {/* Two curtain halves: they part at the end */}
+        <div
+          data-intro-curtain="top"
           aria-hidden
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute -inset-x-[12%] -inset-y-[60%] h-[220%] w-[124%]"
-        >
-          <path
-            data-intro-frame
-            d="M50 1 L99 50 L50 99 L1 50 Z"
-            pathLength={1}
-            fill="none"
-            stroke="#c2a575"
-            strokeWidth="0.6"
-            vectorEffect="non-scaling-stroke"
-            style={{ strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 }}
-          />
-        </svg>
-        <h2
-          data-intro-word
-          className="font-wordmark text-[clamp(2.5rem,11.5vw,8.75rem)] leading-none font-normal uppercase select-none"
-          style={{
-            opacity: 0,
-            letterSpacing: "0.24em",
-            paddingLeft: "0.24em",
-            backgroundImage: WAVE_GRADIENT,
-            backgroundSize: "300% 100%",
-            backgroundPosition: "100% 0%",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
-        >
-          {siteConfig.name}
-        </h2>
-        <span
-          data-intro-line
-          aria-hidden
-          className="mt-8 block h-px w-24 origin-center bg-white/40 sm:mt-10 sm:w-32"
-          style={{ opacity: 0 }}
+          className={`absolute inset-x-0 top-0 h-[50.5%] ${run?.variant === "full" ? "bg-black" : "bg-[#0b0909]"}`}
         />
-        <p data-intro-tagline className="type-eyebrow mt-6 text-white/60" style={{ opacity: 0 }}>
-          {tagline}
-        </p>
-      </div>
+        <div
+          data-intro-curtain="bottom"
+          aria-hidden
+          className={`absolute inset-x-0 bottom-0 h-[50.5%] ${run?.variant === "full" ? "bg-black" : "bg-[#0b0909]"}`}
+        />
 
-      <button
-        type="button"
-        onClick={() => void exit(true)}
-        className="type-eyebrow absolute right-[max(var(--gutter),env(safe-area-inset-right))] bottom-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] text-white/55 transition-colors duration-500 hover:text-white"
-      >
-        {skipLabel}
-      </button>
+        <div
+          data-intro-content
+          className={
+            run?.variant === "full"
+              ? "absolute inset-0 flex items-center justify-center overflow-hidden"
+              : "relative flex w-full flex-col items-center px-4 sm:px-8"
+          }
+        >
+          {run?.variant === "full" && (
+            <>
+              <div
+                data-intro-art
+                className="relative w-[132vw] max-w-none sm:w-[max(100vw,calc(100dvh*var(--intro-ratio)))]"
+                style={{
+                  aspectRatio: INTRO_ART_RATIO,
+                  ["--intro-ratio" as string]: INTRO_ART_RATIO,
+                  // feathered edges: the artwork melts into the curtain instead of showing a frame
+                  maskImage: "radial-gradient(ellipse 52% 50% at 50% 50%, #000 72%, transparent 100%)",
+                  WebkitMaskImage: "radial-gradient(ellipse 52% 50% at 50% 50%, #000 72%, transparent 100%)",
+                }}
+              >
+                {FRAMES.map((f, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- pre-decoded frames, no optimiser needed
+                  <img
+                    key={f.src}
+                    data-intro-frame={i + 1}
+                    src={f.src}
+                    srcSet={f.srcSet}
+                    sizes="(max-width: 640px) 132vw, 100vw"
+                    alt={i === 2 ? siteConfig.name : ""}
+                    aria-hidden={i === 2 ? undefined : true}
+                    decoding="sync"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full select-none"
+                    style={{ opacity: 0 }}
+                  />
+                ))}
+              </div>
+              <canvas data-intro-petals aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+              {video && (
+                <video
+                  data-intro-video
+                  aria-hidden
+                  className="pointer-events-none absolute right-[2%] bottom-0 h-[70%] w-auto"
+                  style={{ opacity: 0 }}
+                  muted
+                  playsInline
+                  autoPlay
+                  loop
+                  poster={video.poster}
+                >
+                  <source src={video.src} type={video.type} />
+                </video>
+              )}
+            </>
+          )}
+          {run?.variant === "lite" && (
+            <h2
+              data-intro-word
+              className="font-wordmark text-[clamp(2.5rem,11.5vw,8.75rem)] leading-none font-normal uppercase select-none"
+              style={{
+                opacity: 0,
+                letterSpacing: "0.24em",
+                paddingLeft: "0.24em",
+                backgroundImage: WAVE_GRADIENT,
+                backgroundSize: "300% 100%",
+                backgroundPosition: "100% 0%",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              {siteConfig.name}
+            </h2>
+          )}
+          <p
+            data-intro-tagline
+            className={
+              run?.variant === "full"
+                ? "type-eyebrow absolute inset-x-0 bottom-[22%] text-center text-white/60 sm:bottom-[16%]"
+                : "type-eyebrow relative mt-6 text-white/60"
+            }
+            style={{ opacity: 0 }}
+          >
+            {tagline}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void exit(true)}
+          className="type-eyebrow absolute right-[max(var(--gutter),env(safe-area-inset-right))] bottom-[max(2rem,calc(env(safe-area-inset-bottom)+1.25rem))] text-white/55 transition-colors duration-500 hover:text-white"
+        >
+          {skipLabel}
+        </button>
+      </div>
     </div>
   );
 }

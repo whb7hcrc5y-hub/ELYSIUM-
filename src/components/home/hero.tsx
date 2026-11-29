@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnimatedWordmark } from "@/components/brand/animated-wordmark";
 import { Emblem } from "@/components/brand/emblem";
 import { ResponsiveImage } from "@/components/media/responsive-image";
+import { FallenPetals } from "@/components/sakura/fallen-petals";
 import { SectionSakura } from "@/components/sakura/section-sakura";
 import { Parallax } from "@/components/ui/parallax";
 import { Reveal } from "@/components/ui/reveal";
@@ -26,6 +27,7 @@ export function Hero({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <Reveal className="flex flex-col items-center text-center">
           <Emblem variant="framed" className="w-14 md:w-20" />
           <AnimatedWordmark as="p" className="mt-6 text-[clamp(3.1rem,15.5vw,14.5rem)] md:mt-8" />
+          <FallenPetals className="-mt-1 w-[min(46vw,15rem)] md:-mt-2" />
           <div className="type-eyebrow mt-6 flex items-center gap-4 text-muted-foreground md:mt-8">
             <span className="text-foreground">{t.issue}</span>
             <span aria-hidden className="h-px w-8 bg-[color:var(--gold)]" />

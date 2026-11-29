@@ -324,6 +324,7 @@ const en = {
     browse: "Browse the catalog",
   },
   ui: {
+    replayIntro: "Replay the opening",
     backToTop: "Back to top",
   },
   bag: {
@@ -382,6 +383,7 @@ const en = {
     ],
   },
   modes: {
+    volume: "Volume",
     quiet: "Quiet Luxury",
     quietOn: "Quiet Luxury mode on",
     quietOff: "Quiet Luxury mode off",

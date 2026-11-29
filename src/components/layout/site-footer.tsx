@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Emblem } from "@/components/brand/emblem";
+import { ReplayIntroButton } from "@/components/brand/replay-intro";
 import { primaryNavigation } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -94,7 +95,13 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
           <span>
             © {siteConfig.established} {siteConfig.name}. {t.rights}
           </span>
-          <span className="type-eyebrow">{dict.intro.tagline}</span>
+          <span className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <ReplayIntroButton
+              label={dict.ui.replayIntro}
+              className="type-caption link-luxe text-subtle-foreground hover:text-foreground"
+            />
+            <span className="type-eyebrow">{dict.intro.tagline}</span>
+          </span>
         </div>
       </div>
     </footer>

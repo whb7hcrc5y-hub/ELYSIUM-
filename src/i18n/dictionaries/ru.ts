@@ -324,6 +324,7 @@ const ru: Dictionary = {
     browse: "Перейти в каталог",
   },
   ui: {
+    replayIntro: "Показать вступление снова",
     backToTop: "Наверх",
   },
   bag: {
@@ -382,6 +383,7 @@ const ru: Dictionary = {
     ],
   },
   modes: {
+    volume: "Громкость",
     quiet: "Quiet Luxury",
     quietOn: "Режим Quiet Luxury включён",
     quietOff: "Режим Quiet Luxury выключен",
